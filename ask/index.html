@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>Design Talk SOURCE</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* The phone page behind the reception QR code: one question, one tap.
+     Design Talk look, same as the tablets: white paper, ink frames, light blue fills, square corners. */
+  --paper:#FFFFFF;
+  --wash:#F2F6FA;
+  --ink:#141414;
+  --ink-soft:#4B5158;
+  --line-soft:#CFD8E0;
+  --brand:#C6DDF1;
+  --brand-deep:#B3D0EA;
+  --focus:#1B5E9B;
+  --font-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:"Questrial", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+p{margin:0}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+main{width:100%;max-width:640px;margin:0 auto;padding:30px 20px 18px}
+main > * + *{margin-top:18px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.12;margin:10px 0 0}
+h1:focus{outline:none}
+.lede{font-size:18px;color:var(--ink-soft)}
+
+.opts > * + *{margin-top:12px}
+.opt{display:block;width:100%;min-height:72px;padding:14px 18px;border:1px solid var(--ink);border-radius:0;background:#FFFFFF;text-align:left;font-size:21px;line-height:1.25}
+.opt:active{background:var(--brand)}
+.opt[aria-pressed="true"]{background:var(--brand);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt[disabled]{cursor:default}
+.opt[disabled][aria-pressed="false"]{color:#858B92;border-color:var(--line-soft);background:#FFFFFF}
+
+.notice{border:1px solid var(--line-soft);background:var(--wash);padding:12px 14px;font-size:17px}
+.error{border:1px solid #A3352A;background:#FBECEA;color:#7A241C;padding:12px 14px;font-size:17px}
+
+.rows > * + *{margin-top:18px}
+.top{display:flex;align-items:baseline;justify-content:space-between;min-height:28px}
+.label{font-size:19px;line-height:1.25;padding-right:12px}
+.label small{display:block;margin-top:2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.pct{flex:0 0 auto;font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.track{margin-top:8px;height:16px;border:1px solid var(--ink);background:#FFFFFF}
+.fill{height:100%;width:0;background:var(--brand)}
+.mine .fill{background:var(--brand-deep)}
+.count{font-size:16px;color:var(--ink-soft)}
+.link{background:none;border:0;padding:8px 0;min-height:44px;font-size:16px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.foot{max-width:640px;margin:0 auto;padding:18px 20px calc(22px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8A9097}
+
+@media (max-width:360px){
+  h1{font-size:30px}
+  .opt{font-size:19px;min-height:66px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .opt{transition:background-color .12s ease}
+  .fill{transition:width .7s ease}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer class="foot">Design Talk SOURCE</footer>
+
+<script src="../config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Where this page saves to (same as the tablet page) ---------- */
+
+  var CFG = window.DT_SOURCE || {};
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  var LIVE = !LOCAL || /[?&]api=live(&|$)/.test(window.location.search);
+  var API = LIVE ? CFG.api : "http://127.0.0.1:8769/rest/v1/rpc/";
+  var KEY = LIVE ? CFG.key : "local-test";
+  var NS = "dtsource.poll.";
+
+  /* What shows until the server answers. The database holds the real copy;
+     if the wording is changed there, this page follows it. */
+  var poll = {
+    open: true,
+    eyebrow: "Community Insights",
+    question: "What is your biggest challenge as a design business owner?",
+    options: [
+      { k: "time", t: "Managing my time", n: 0 },
+      { k: "profit", t: "Profitability", n: 0 },
+      { k: "clients", t: "Client management", n: 0 },
+      { k: "team", t: "Building my team", n: 0 }
+    ],
+    total: 0,
+    mine: null
+  };
+
+  var app = document.getElementById("app");
+  var loaded = false;     /* true once the server has answered */
+  var view = "ask";       /* ask | results */
+  var busy = false;       /* an answer is on its way */
+  var picked = null;      /* the option that was just tapped */
+  var changing = false;   /* they tapped "Change my answer" */
+  var note = "";          /* a line shown above the options or the results */
+  var noteKind = "notice";
+
+  /* ---------- Small helpers ---------- */
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function read(name) { try { return window.localStorage.getItem(NS + name); } catch (e) { return null; } }
+  function write(name, value) { try { window.localStorage.setItem(NS + name, value); } catch (e) { /* this visit only */ } }
+  function uuid() {
+    try { if (window.crypto && window.crypto.randomUUID) { return window.crypto.randomUUID(); } } catch (e) { /* fall through */ }
+    var b = new Uint8Array(16), i;
+    try { window.crypto.getRandomValues(b); } catch (e2) { for (i = 0; i < 16; i++) { b[i] = Math.floor(Math.random() * 256); } }
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (i = 0; i < 16; i++) { h.push((b[i] + 256).toString(16).slice(1)); }
+    return h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" + h.slice(6, 8).join("") + "-" + h.slice(8, 10).join("") + "-" + h.slice(10).join("");
+  }
+
+  /* A random id kept on this phone, so answering twice changes the answer instead of adding one.
+     It says nothing about who the person is. */
+  var device = read("device");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(device || "")) {
+    device = uuid();
+    write("device", device);
+  }
+  if (read("answered") === "1") { view = "results"; }
+
+  function call(fn, body) {
+    return new Promise(function (resolve, reject) {
+      if (!API || !KEY) { reject(new Error("not configured")); return; }
+      var ctrl = null, done = false;
+      try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      var timer = window.setTimeout(function () {
+        if (done) { return; }
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e2) { /* already finished */ } }
+        reject(new Error("timeout"));
+      }, 12000);
+      fetch(API + fn, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": KEY },
+        body: JSON.stringify(body),
+        cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) { throw new Error("http " + res.status); }
+        return res.json();
+      }).then(function (json) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); resolve(json);
+      }).catch(function (err) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); reject(err);
+      });
+    });
+  }
+
+  /* Whole percentages that always add up to 100. */
+  function percents(options) {
+    var total = 0, i;
+    for (i = 0; i < options.length; i++) { total += Number(options[i].n) || 0; }
+    if (!total) { return options.map(function () { return 0; }); }
+    var raw = options.map(function (o) { return (Number(o.n) || 0) * 100 / total; });
+    var out = raw.map(function (v) { return Math.floor(v); });
+    var left = 100 - out.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, idx) { return { i: idx, r: v - Math.floor(v) }; })
+      .sort(function (a, b) { return (b.r - a.r) || (a.i - b.i); });
+    for (i = 0; i < left && i < order.length; i++) { out[order[i].i]++; }
+    return out;
+  }
+  function totalOf(options) {
+    var t = 0;
+    for (var i = 0; i < options.length; i++) { t += Number(options[i].n) || 0; }
+    return t;
+  }
+
+  function take(res) {
+    if (!res || !Array.isArray(res.options) || !res.options.length || !res.question) { return false; }
+    poll = {
+      open: res.open !== false,
+      eyebrow: res.eyebrow || "",
+      question: res.question,
+      options: res.options,
+      total: Number(res.total) || 0,
+      mine: res.mine || null
+    };
+    loaded = true;
+    return true;
+  }
+
+  /* ---------- What is on the screen ---------- */
+
+  function head() {
+    return '<div><p class="eyebrow">Design Talk SOURCE' + (poll.eyebrow ? " &middot; " + esc(poll.eyebrow) : "") + "</p>" +
+      '<h1 tabindex="-1">' + esc(poll.question) + "</h1></div>";
+  }
+  function noteHtml() {
+    return note ? '<p class="' + noteKind + '" role="status">' + esc(note) + "</p>" : "";
+  }
+
+  function askHtml() {
+    var chosen = picked || poll.mine;
+    return head() +
+      '<p class="lede">Tap one answer. No name needed.</p>' +
+      noteHtml() +
+      '<div class="opts">' + poll.options.map(function (o) {
+        return '<button class="opt" type="button" data-k="' + esc(o.k) + '" aria-pressed="' + (o.k === chosen ? "true" : "false") + '"' +
+          (busy ? " disabled" : "") + ">" + esc(o.t) + "</button>";
+      }).join("") + "</div>" +
+      (poll.mine && !busy ? '<button class="link" type="button" data-act="back">Back to the answers</button>' : "");
+  }
+
+  function resultsHtml() {
+    var pct = percents(poll.options), total = totalOf(poll.options);
+    var rows = poll.options.map(function (o, i) {
+      var mine = loaded && o.k === poll.mine;
+      return '<div class="res' + (mine ? " mine" : "") + '">' +
+        '<div class="top"><span class="label">' + esc(o.t) + (mine ? "<small>Your answer</small>" : "") + "</span>" +
+        '<span class="pct">' + (loaded && total ? pct[i] + "%" : "") + "</span></div>" +
+        '<div class="track"><div class="fill" style="width:' + (loaded ? pct[i] : 0) + '%"></div></div></div>';
+    }).join("");
+    var count = !loaded ? "One moment." :
+      (total === 0 ? "No answers yet." : total + (total === 1 ? " answer" : " answers") + " so far.") +
+      " See them build on the screen in the lounge.";
+    return head() + noteHtml() +
+      '<div class="rows">' + rows + "</div>" +
+      '<p class="count">' + esc(count) + "</p>" +
+      (loaded && poll.open ? '<button class="link" type="button" data-act="change">' + (poll.mine ? "Change my answer" : "Add my answer") + "</button>" : "");
+  }
+
+  function render() {
+    app.innerHTML = view === "results" ? resultsHtml() : askHtml();
+  }
+
+  /* ---------- Talking to the server ---------- */
+
+  function refresh() {
+    return call("source_poll", { p_device: device }).then(function (res) {
+      if (!take(res)) { return; }
+      if (busy) { return; }                       /* an answer is on its way: its reply decides the view */
+      if (!poll.open) {
+        view = "results";
+        if (!note) { note = "This question is now closed. Thank you for taking part."; noteKind = "notice"; }
+      } else if (poll.mine) {
+        write("answered", "1");
+        if (!changing) { view = "results"; }      /* unless they asked to change it, show the answers */
+      } else {
+        /* No answer from this phone is counted (first visit, or the setup-day tests were cleared): ask. */
+        write("answered", "0");
+        view = "ask";
+      }
+      render();
+    }).catch(function () {
+      /* The options are already on the screen; a tap will try again. */
+    });
+  }
+
+  function answer(k) {
+    if (busy) { return; }
+    busy = true; picked = k; note = "";
+    render();
+    call("source_poll_vote", { p_device: device, p_choice: k }).then(function (res) {
+      busy = false; picked = null;
+      var had = take(res);
+      if (res && res.ok === true && had) {
+        write("answered", "1");
+        changing = false;
+        view = "results";
+        note = "Thank you. Your answer is in."; noteKind = "notice";
+      } else if (res && res.error === "closed") {
+        view = "results";
+        note = "This question is now closed. Thank you for taking part."; noteKind = "notice";
+      } else if (res && res.error === "bad_choice") {
+        view = "ask";
+        note = "The options have just changed. Please choose again."; noteKind = "notice";
+      } else if (res && res.error === "busy") {
+        view = "ask";
+        note = "A lot of answers are coming in. Give it a moment and tap again."; noteKind = "notice";
+      } else {
+        view = "ask";
+        note = "That did not go through. Please tap again."; noteKind = "error";
+      }
+      render();
+    }).catch(function () {
+      busy = false; picked = null;
+      view = "ask";
+      note = "That did not go through. Check your connection and tap again."; noteKind = "error";
+      render();
+    });
+  }
+
+  app.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== app && !(t.getAttribute && (t.getAttribute("data-k") || t.getAttribute("data-act")))) { t = t.parentNode; }
+    if (!t || t === app) { return; }
+    var act = t.getAttribute("data-act");
+    if (act === "change") { changing = true; view = "ask"; note = ""; render(); window.scrollTo(0, 0); return; }
+    if (act === "back") { changing = false; view = "results"; note = ""; render(); window.scrollTo(0, 0); return; }
+    var k = t.getAttribute("data-k");
+    if (k) { answer(k); }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && !busy) { refresh(); }
+  });
+
+  render();
+  refresh();
+})();
+</script>
+</body>
+</html>

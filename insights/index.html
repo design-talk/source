@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>SOURCE Community Insights</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* The big screen in the lounge: the reception question and its live answers.
+     Drawn on a 1920 x 1080 sheet that is scaled to fit whatever screen it is on.
+     Design Talk look, same as the tablets: white paper, ink frames, light blue fills, square corners. */
+  --paper:#FFFFFF;
+  --ink:#141414;
+  --ink-soft:#4B5158;
+  --brand:#C6DDF1;
+  --brand-deep:#B3D0EA;   /* the bars: a touch deeper than the tablets' fill, so they carry across a room */
+  --font-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:"Questrial", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink)}
+html.idle,html.idle *{cursor:none}
+p{margin:0}
+[hidden]{display:none !important}
+
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--paper);transform-origin:0 0;font-family:var(--font-body)}
+.inner{position:absolute;left:110px;top:84px;width:1700px;transform-origin:0 0}
+.eyebrow{font-size:27px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--font-display);font-weight:500;font-size:86px;line-height:1.08;margin:22px 0 0;text-wrap:balance}
+
+.cols{display:flex;align-items:flex-start;margin-top:64px}
+.left{flex:1 1 auto;min-width:0;margin-right:96px}
+.noqr .left{margin-right:0}
+.row + .row{margin-top:36px}
+.top{display:flex;align-items:baseline;justify-content:space-between;min-height:62px}
+.label{font-size:46px;line-height:1.3;padding-right:24px}
+.pct{flex:0 0 auto;font-family:var(--font-display);font-weight:500;font-size:60px;line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.track{margin-top:14px;height:40px;border:2px solid var(--ink);background:#FFFFFF}
+.fill{height:100%;width:0;background:var(--brand-deep);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+
+.scan{flex:0 0 404px;border:2px solid var(--ink);padding:34px 30px 30px;text-align:center}
+.qr{width:300px;height:300px;margin:0 auto}
+.qr svg{display:block;width:100%;height:100%}
+.scan-h{font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.16;margin-top:24px}
+.count{font-size:28px;line-height:1.3;color:var(--ink-soft);margin-top:14px;font-variant-numeric:lining-nums}
+.count.under{font-size:34px;margin-top:36px}
+
+/* A small amber dot, bottom right, only when the answers have not refreshed for a minute. For staff. */
+.dot{position:absolute;right:26px;bottom:24px;width:14px;height:14px;border-radius:50%;background:#D69A2D}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="inner" id="inner">
+    <p class="eyebrow" id="eyebrow">Design Talk SOURCE &middot; Community Insights</p>
+    <h1 id="question">What is your biggest challenge as a design business owner?</h1>
+    <div class="cols" id="cols">
+      <div class="left">
+        <div class="rows" id="rows"></div>
+        <p class="count under" id="count-under" hidden></p>
+      </div>
+      <aside class="scan" id="scan">
+        <div class="qr">
+<!-- qr:start -->
+<svg role="img" aria-label="QR code that opens the question on a phone" shape-rendering="crispEdges" viewBox="0 0 35 35" class="segno"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#141414" d="M3 3.5h7m2 0h1m1 0h1m2 0h1m1 0h4m2 0h7m-29 1h1m5 0h1m3 0h1m4 0h1m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m4 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m6 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h3m2 0h2m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m2 0h2m-18 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1m1 0h1m-22 1h4m1 0h4m2 0h1m2 0h2m2 0h3m2 0h1m2 0h1m-29 1h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h2m5 0h3m-27 1h4m4 0h1m3 0h1m4 0h1m1 0h1m1 0h1m3 0h2m-28 1h1m2 0h2m1 0h5m3 0h1m2 0h1m3 0h3m1 0h1m1 0h2m-27 1h4m1 0h1m5 0h2m4 0h3m-22 1h2m1 0h2m1 0h1m1 0h2m3 0h2m2 0h1m2 0h3m1 0h5m-29 1h2m1 0h1m3 0h1m1 0h1m5 0h1m1 0h1m1 0h2m4 0h1m1 0h1m-28 1h3m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m2 0h1m3 0h1m-24 1h1m2 0h1m3 0h4m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m1 0h2m2 0h4m1 0h1m2 0h2m1 0h2m1 0h1m3 0h2m-26 1h2m3 0h1m2 0h2m1 0h1m2 0h2m1 0h2m2 0h1m2 0h2m-29 1h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h5m1 0h1m-19 1h1m1 0h1m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m-29 1h7m5 0h1m3 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m2 0h3m3 0h1m3 0h4m-28 1h1m1 0h3m1 0h1m2 0h2m4 0h3m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m2 0h6m-28 1h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m5 0h1m2 0h3m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h3m4 0h1m1 0h1m2 0h2m2 0h1m2 0h1"/></svg>
+<!-- qr:end -->
+        </div>
+        <p class="scan-h">Scan to add<br>your answer</p>
+        <p class="count" id="count"></p>
+      </aside>
+    </div>
+  </div>
+  <i class="dot" id="dot" hidden></i>
+</div>
+
+<script src="../config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Where the answers come from (same place as the tablet page) ---------- */
+
+  var CFG = window.DT_SOURCE || {};
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  var LIVE = !LOCAL || /[?&]api=live(&|$)/.test(window.location.search);
+  var API = LIVE ? CFG.api : "http://127.0.0.1:8769/rest/v1/rpc/";
+  var KEY = LIVE ? CFG.key : "local-test";
+
+  var W = 1920, H = 1080, TOP = 84, BOTTOM = 70, INNER_W = 1700;
+  var EVERY = 5000;                                   /* ask for fresh counts this often */
+  var SHOW_QR = !/[?&]qr=0(&|$)/.test(window.location.search);   /* add ?qr=0 to the address to hide the scan box */
+
+  function $(id) { return document.getElementById(id); }
+  var stage = $("stage"), inner = $("inner"), rowsEl = $("rows");
+
+  /* What shows until the first answer from the server. The database holds the real copy. */
+  var poll = {
+    eyebrow: "Community Insights",
+    question: "What is your biggest challenge as a design business owner?",
+    options: [
+      { k: "time", t: "Managing my time", n: 0 },
+      { k: "profit", t: "Profitability", n: 0 },
+      { k: "clients", t: "Client management", n: 0 },
+      { k: "team", t: "Building my team", n: 0 }
+    ]
+  };
+  var loaded = false, built = "", lastOk = 0, started = Date.now();
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* Whole percentages that always add up to 100. */
+  function percents(options) {
+    var total = 0, i;
+    for (i = 0; i < options.length; i++) { total += Number(options[i].n) || 0; }
+    if (!total) { return { total: 0, pct: options.map(function () { return 0; }) }; }
+    var raw = options.map(function (o) { return (Number(o.n) || 0) * 100 / total; });
+    var out = raw.map(function (v) { return Math.floor(v); });
+    var left = 100 - out.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, idx) { return { i: idx, r: v - Math.floor(v) }; })
+      .sort(function (a, b) { return (b.r - a.r) || (a.i - b.i); });
+    for (i = 0; i < left && i < order.length; i++) { out[order[i].i]++; }
+    return { total: total, pct: out };
+  }
+
+  /* ---------- Fitting the sheet to the screen ---------- */
+
+  function fitStage() {
+    var w = window.innerWidth || W, h = window.innerHeight || H;
+    var s = Math.min(w / W, h / H);
+    stage.style.transform = "translate(" + ((w - W * s) / 2) + "px," + ((h - H * s) / 2) + "px) scale(" + s + ")";
+  }
+  /* If the question is long or there are more options, the block is made a little smaller so it still fits. */
+  function fitInner() {
+    var avail = H - TOP - BOTTOM, k = 1, i, h;
+    inner.style.transform = "none";
+    inner.style.width = INNER_W + "px";
+    for (i = 0; i < 4; i++) {
+      h = inner.offsetHeight;
+      if (h * k <= avail + 0.5) { break; }
+      k = k * (avail / (h * k)) * 0.985;
+      inner.style.width = (INNER_W / k) + "px";
+    }
+    inner.style.transform = k < 1 ? "scale(" + k + ")" : "none";
+  }
+
+  /* ---------- Drawing ---------- */
+
+  function build() {
+    var key = JSON.stringify([poll.eyebrow, poll.question, poll.options.map(function (o) { return [o.k, o.t]; })]);
+    if (key === built) { return; }
+    built = key;
+    $("eyebrow").innerHTML = "Design Talk SOURCE" + (poll.eyebrow ? " &middot; " + esc(poll.eyebrow) : "");
+    $("question").textContent = poll.question;
+    rowsEl.innerHTML = poll.options.map(function (o) {
+      return '<div class="row"><div class="top"><span class="label">' + esc(o.t) + '</span><span class="pct"></span></div>' +
+        '<div class="track"><div class="fill"></div></div></div>';
+    }).join("");
+  }
+
+  function paint() {
+    build();
+    var p = percents(poll.options);
+    var rows = rowsEl.children, i;
+    for (i = 0; i < rows.length; i++) {
+      rows[i].querySelector(".pct").textContent = loaded && p.total ? p.pct[i] + "%" : "";
+      rows[i].querySelector(".fill").style.width = (loaded ? p.pct[i] : 0) + "%";
+    }
+    var count = !loaded ? "" :
+      (p.total === 0 ? "Be the first to answer" : p.total + (p.total === 1 ? " answer so far" : " answers so far"));
+    $("count").textContent = count;
+    $("count-under").textContent = count;
+    fitInner();
+  }
+
+  /* ---------- Fresh counts ---------- */
+
+  function call(fn, body) {
+    return new Promise(function (resolve, reject) {
+      if (!API || !KEY) { reject(new Error("not configured")); return; }
+      var ctrl = null, done = false;
+      try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      var timer = window.setTimeout(function () {
+        if (done) { return; }
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e2) { /* already finished */ } }
+        reject(new Error("timeout"));
+      }, 10000);
+      fetch(API + fn, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": KEY },
+        body: JSON.stringify(body),
+        cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) { throw new Error("http " + res.status); }
+        return res.json();
+      }).then(function (json) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); resolve(json);
+      }).catch(function (err) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); reject(err);
+      });
+    });
+  }
+
+  var asking = false;
+  function refresh() {
+    if (asking) { return; }
+    asking = true;
+    call("source_poll", {}).then(function (res) {
+      asking = false;
+      if (res && Array.isArray(res.options) && res.options.length && res.question) {
+        poll = { eyebrow: res.eyebrow || "", question: res.question, options: res.options };
+        loaded = true;
+        lastOk = Date.now();
+        paint();
+      }
+      trouble();
+    }).catch(function () {
+      asking = false;
+      trouble();   /* the last counts stay on the screen */
+    });
+  }
+  function trouble() {
+    $("dot").hidden = (Date.now() - (lastOk || started)) < 60000;
+  }
+
+  /* ---------- Staying on, full screen ---------- */
+
+  var wake = null;
+  function keepAwake() {
+    try {
+      if (!("wakeLock" in navigator) || wake || document.visibilityState !== "visible") { return; }
+      navigator.wakeLock.request("screen").then(function (w) {
+        wake = w;
+        w.addEventListener("release", function () { wake = null; });
+      }).catch(function () { /* the screen's own settings decide */ });
+    } catch (e) { /* same */ }
+  }
+  function fullScreen() {
+    var d = document, el = d.documentElement;
+    try {
+      if (d.fullscreenElement || d.webkitFullscreenElement) {
+        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      } else {
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      }
+    } catch (e) { /* press F11 instead */ }
+  }
+  var idleTimer = null;
+  function awake() {
+    document.documentElement.className = document.documentElement.className.replace(/\bidle\b/g, "").trim();
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(function () { document.documentElement.className += " idle"; }, 3000);
+  }
+
+  if (!SHOW_QR) {
+    $("scan").hidden = true;
+    $("count-under").hidden = false;
+    $("cols").className += " noqr";
+  }
+  window.addEventListener("resize", fitStage);
+  document.addEventListener("click", function () { fullScreen(); keepAwake(); });
+  document.addEventListener("mousemove", awake);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { keepAwake(); refresh(); }
+  });
+  try { if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitInner); } } catch (e) { /* sizes are close enough */ }
+
+  fitStage();
+  paint();
+  awake();
+  keepAwake();
+  refresh();
+  window.setInterval(refresh, EVERY);
+})();
+</script>
+</body>
+</html>
