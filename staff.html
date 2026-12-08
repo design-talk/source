@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SOURCE live counts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--blue:#C6DDF1;--line:#D9DDE1;--mute:#5E666E;--font-display:"Playfair Display",Georgia,serif;--font-body:"Questrial","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+h1{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.1;margin:4px 0 6px}
+h2{font-family:var(--font-display);font-weight:500;font-size:22px;margin:28px 0 8px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
+.lede{color:var(--mute);margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=password],input[type=text]{font:inherit;padding:12px 14px;border:1px solid var(--ink);min-width:260px;flex:1 1 260px;border-radius:0}
+.btn{font:inherit;padding:12px 18px;border:1px solid var(--ink);background:#FFFFFF;color:var(--ink);cursor:pointer;border-radius:0}
+.btn.fill{background:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 4px}
+.tile{border:1px solid var(--ink);padding:12px 14px}
+.tile b{display:block;font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.1}
+.tile span{font-size:13px;color:var(--mute)}
+.alert{border:1px solid #C0503F;background:#FBEFEC;padding:10px 14px;margin:8px 0}
+.fine{border:1px solid #58A876;background:#EEF7F1;padding:10px 14px;margin:8px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:400;background:#F6F8FA}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#58A876;margin-right:6px}
+.dot.amber{background:#D69A2D}.dot.red{background:#C0503F}.dot.none{background:#B9C0C7}
+.small{font-size:13px;color:var(--mute)}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Design Talk SOURCE &middot; organisers only</p>
+  <h1>Live counts</h1>
+
+  <section id="gate">
+    <p class="lede">Enter the organiser code. It is different from the tablet setup code.</p>
+    <form class="row" id="gate-form" autocomplete="off">
+      <input type="password" id="code" placeholder="Organiser code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn fill" type="submit">Open</button>
+    </form>
+    <p class="small"><label><input type="checkbox" id="keep"> Keep me signed in on this device</label></p>
+    <p class="alert" id="gate-note" hidden></p>
+  </section>
+
+  <section id="board" hidden>
+    <p class="lede" id="stamp">Loading.</p>
+    <div class="tiles" id="tiles"></div>
+    <div id="alerts"></div>
+
+    <h2>Brands</h2>
+    <div class="scroll"><table id="brands"></table></div>
+
+    <h2>Tablets</h2>
+    <p class="small">Every tablet checks in about every 4 minutes. "Waiting" is entries saved on the tablet that have not reached the database yet; they send by themselves when the Wi-Fi is back.</p>
+    <div class="scroll"><table id="tablets"></table></div>
+
+    <h2>Take a copy</h2>
+    <p class="small">Every entry with contact details, as one file. Keep it private. The tidy one-tab-per-brand workbook is made separately.</p>
+    <div class="row">
+      <button class="btn" type="button" id="csv">Download every entry (CSV)</button>
+      <button class="btn" type="button" id="refresh">Refresh now</button>
+      <button class="btn" type="button" id="out">Sign out</button>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.DT_SOURCE || {};
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  var LIVE = !LOCAL || /[?&]api=live(&|$)/.test(window.location.search);
+  var API = LIVE ? CFG.api : "http://127.0.0.1:8769/rest/v1/rpc/";
+  var KEY = LIVE ? CFG.key : "local-test";
+  var NAME = "dtsource.admin";
+  var code = "";
+  var timer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function call(fn, body) {
+    return fetch(API + fn, { method: "POST", headers: { "Content-Type": "application/json", "apikey": KEY }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.json(); });
+  }
+  function clock(iso) {
+    if (!iso) { return ""; }
+    try { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return String(iso); }
+  }
+  function ago(iso, nowIso) {
+    if (!iso) { return { text: "never", mins: 99999 }; }
+    var mins = Math.max(0, Math.round((new Date(nowIso).getTime() - new Date(iso).getTime()) / 60000));
+    return { mins: mins, text: mins < 1 ? "just now" : (mins < 90 ? mins + " min ago" : Math.round(mins / 60) + " h ago") };
+  }
+
+  /* A link can carry the code after the # sign; it is taken off the address at once. */
+  (function () {
+    var m = /(?:^|[#&])admin=([^&]+)/.exec(window.location.hash || "");
+    if (m) {
+      try { code = decodeURIComponent(m[1]); } catch (e) { code = ""; }
+      try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e2) { /* stays */ }
+    }
+    if (!code) {
+      try { code = window.sessionStorage.getItem(NAME) || window.localStorage.getItem(NAME) || ""; } catch (e3) { code = ""; }
+    }
+  })();
+
+  function show(stats) {
+    var now = stats.now;
+    var real = 0, tests = 0, withTablet = {}, waiting = 0, seen = 0, names = {};
+    (stats.brands || []).forEach(function (b) { names[b.key] = b.name; });
+    function brandName(k) { return k ? (names[k] || k) : ""; }
+    (stats.devices || []).forEach(function (d) {
+      var a = ago(d.last_seen, now);
+      if (d.brand_key && a.mins <= 15) { withTablet[d.brand_key] = (withTablet[d.brand_key] || 0) + 1; }
+      if (a.mins <= 15) { seen++; }
+      waiting += Number(d.queued) || 0;
+    });
+    (stats.brands || []).forEach(function (b) { real += Number(b.real) || 0; tests += Number(b.test) || 0; });
+
+    $("stamp").textContent = "Updated " + clock(now) + ". Refreshes by itself every 30 seconds.";
+    $("tiles").innerHTML =
+      '<div class="tile"><b>' + real + '</b><span>entries from designers</span></div>' +
+      '<div class="tile"><b>' + seen + '</b><span>tablets checked in (last 15 min)</span></div>' +
+      '<div class="tile"><b>' + waiting + '</b><span>entries still waiting on tablets</span></div>' +
+      '<div class="tile"><b>' + (stats.designers || 0) + '</b><span>names loaded on every tablet</span></div>' +
+      '<div class="tile"><b>' + tests + '</b><span>test entries (kept apart)</span></div>';
+
+    var alerts = [];
+    (stats.devices || []).forEach(function (d) {
+      var a = ago(d.last_seen, now), who = (brandName(d.brand_key) || "no brand yet") + (d.label ? ", table " + d.label : "");
+      if (a.mins > 15 && a.mins < 600) { alerts.push("Tablet for " + esc(who) + " last checked in " + esc(a.text) + ". Check its Wi-Fi or that the page is open."); }
+      else if ((Number(d.queued) || 0) > 0 && a.mins <= 15) { alerts.push("Tablet for " + esc(who) + " has " + esc(d.queued) + " waiting. It is safe on the tablet and sends by itself."); }
+    });
+    var missing = (stats.brands || []).filter(function (b) { return !withTablet[b.key]; }).map(function (b) { return b.name; });
+    if (missing.length) { alerts.push("No tablet checked in for: " + esc(missing.join(", ")) + "."); }
+    if (Number(stats.other_rows) > 0) { alerts.push(esc(stats.other_rows) + " entries are for a brand that is not on the list. They are kept and show in the lists."); }
+    $("alerts").innerHTML = alerts.length
+      ? alerts.map(function (t) { return '<p class="alert">' + t + "</p>"; }).join("")
+      : '<p class="fine">Every brand has a tablet checked in and nothing is waiting.</p>';
+
+    $("brands").innerHTML = "<tr><th>Brand</th><th>Tablet</th><th class='n'>Entries</th><th class='n'>Tests</th><th>Last entry</th></tr>" +
+      (stats.brands || []).map(function (b) {
+        var n = withTablet[b.key] || 0;
+        return "<tr><td>" + esc(b.name) + "</td><td><span class='dot " + (n ? "" : "none") + "'></span>" + (n ? (n > 1 ? n + " tablets" : "checked in") : "none yet") +
+          "</td><td class='n'>" + esc(b.real) + "</td><td class='n'>" + esc(b.test) + "</td><td>" + esc(clock(b.last)) + "</td></tr>";
+      }).join("");
+
+    $("tablets").innerHTML = "<tr><th>Brand</th><th>Table</th><th>Last check-in</th><th class='n'>Waiting</th><th class='n'>Sent</th><th>Build</th><th>Tablet</th></tr>" +
+      ((stats.devices || []).length ? (stats.devices || []).map(function (d) {
+        var a = ago(d.last_seen, now);
+        var cls = a.mins <= 6 ? "" : (a.mins <= 15 ? "amber" : "red");
+        return "<tr><td>" + esc(brandName(d.brand_key) || "not picked yet") + "</td><td>" + esc(d.label || "") + "</td><td><span class='dot " + cls + "'></span>" + esc(a.text) +
+          "</td><td class='n'>" + esc(d.queued) + "</td><td class='n'>" + esc(d.sent) + "</td><td>" + esc(d.app_version || "") + "</td><td class='small'>" + esc(String(d.device_id || "").slice(0, 10)) + "</td></tr>";
+      }).join("") : "<tr><td colspan='7'>No tablet has checked in yet.</td></tr>");
+  }
+
+  function refresh() {
+    if (!code) { return; }
+    call("source_admin_stats", { p_admin: code }).then(function (res) {
+      if (!res || res.ok !== true) { signOut("That code was not accepted."); return; }
+      $("gate").hidden = true; $("board").hidden = false;
+      show(res);
+    }).catch(function () {
+      $("stamp").textContent = "No connection just now. Trying again by itself.";
+    });
+  }
+
+  function signOut(note) {
+    code = "";
+    try { window.sessionStorage.removeItem(NAME); window.localStorage.removeItem(NAME); } catch (e) { /* nothing kept */ }
+    window.clearInterval(timer);
+    $("board").hidden = true; $("gate").hidden = false;
+    $("gate-note").textContent = note || ""; $("gate-note").hidden = !note;
+  }
+
+  function start() {
+    $("gate-note").hidden = true;
+    window.clearInterval(timer);
+    timer = window.setInterval(refresh, 30000);
+    refresh();
+  }
+
+  $("gate-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    code = $("code").value.trim();
+    $("code").value = "";
+    if (!code) { return; }
+    try {
+      window.sessionStorage.setItem(NAME, code);
+      if ($("keep").checked) { window.localStorage.setItem(NAME, code); }
+    } catch (e2) { /* works for this visit anyway */ }
+    start();
+  });
+  $("refresh").addEventListener("click", refresh);
+  $("out").addEventListener("click", function () { signOut(""); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { refresh(); } });
+
+  $("csv").addEventListener("click", function () {
+    call("source_admin_export", { p_admin: code }).then(function (res) {
+      if (!res || res.ok !== true) { signOut("That code was not accepted."); return; }
+      var names = {};
+      (res.brands || []).forEach(function (b) { names[b.key] = b.name; });
+      function cell(v) {
+        var s = String(v == null ? "" : v);
+        if (/^[=+\-@]/.test(s)) { s = "'" + s; }           /* never let a typed value run as a formula */
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      var lines = [["Time", "Brand", "First name", "Last name", "Company", "Email", "Phone", "On the RSVP list", "Top tier", "Answers", "Project", "Test"].map(cell).join(",")];
+      (res.leads || []).forEach(function (l) {
+        if (l.voided) { return; }
+        var ans = (l.answers || []).filter(function (a) { return a && a.a !== "" && a.a != null; }).map(function (a) { return a.q + ": " + a.a; }).join("; ");
+        var when = l.tablet_time || l.received_at;
+        lines.push([when ? new Date(when).toLocaleString() : "", names[l.brand_key] || l.brand_key, l.first_name, l.last_name, l.firm, l.email, l.phone,
+          l.registered ? "Yes" : "No", l.top_tier ? "Yes" : "", ans, l.project, l.is_test ? "TEST" : ""].map(cell).join(","));
+      });
+      var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "SOURCE entries " + new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-") + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }).catch(function () { $("stamp").textContent = "Could not download just now. Try again in a moment."; });
+  });
+
+  if (code) { start(); }
+})();
+</script>
+</body>
+</html>

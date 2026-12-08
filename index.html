@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Design Talk SOURCE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One tablet screen in a single centred column.
+     Design Talk look: white paper, ink frames, light blue fills, square corners. */
+  --paper:#FFFFFF;
+  --wash:#F2F6FA;
+  --ink:#141414;
+  --ink-soft:#4B5158;
+  --line-soft:#CFD8E0;
+  --brand:#C6DDF1;
+  --brand-deep:#B3D0EA;
+  --focus:#1B5E9B;
+  --font-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:"Questrial", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,input,select,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none !important}
+
+.shell{min-height:100%;display:flex;flex-direction:column}
+
+/* Tablet screen */
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 20px 24px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--font-display);font-weight:500;font-size:clamp(34px,5.2vw,56px);line-height:1.08;margin:0;text-wrap:balance}
+h1:focus{outline:none}
+.lede{font-size:clamp(18px,2.2vw,22px);color:var(--ink-soft)}
+.hint{font-size:15px;color:var(--ink-soft)}
+.head{display:flex;flex-direction:column;gap:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 22px;border:1px solid var(--ink);border-radius:0;background:var(--brand);font-size:18px;line-height:1.2;text-align:center;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--brand-deep)}
+.btn.ghost{background:#FFFFFF}
+.btn.ghost:hover{background:var(--wash)}
+.btn.big{min-height:64px;padding:8px 34px;font-size:20px}
+.btn[disabled]{background:var(--wash);color:#858B92;border-color:var(--line-soft);cursor:not-allowed}
+.back{align-self:flex-start;background:none;border:0;padding:8px 0;font-size:16px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+.tools{display:flex;flex-wrap:wrap;gap:12px}
+.search{flex:1 1 280px;min-width:0;min-height:68px;padding:0 18px;border:1px solid var(--ink);border-radius:0;background:#FFFFFF;font-size:22px}
+.search::placeholder,.field input::placeholder{color:#7B8188}
+.search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.name{width:100%;min-height:78px;padding:12px 16px;border:1px solid var(--ink);border-radius:0;background:#FFFFFF;text-align:left;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.name:hover,.name:active{background:var(--brand)}
+.name[aria-pressed="true"]{background:var(--brand);box-shadow:inset 0 0 0 2px var(--ink)}
+.name b{font-weight:400;font-size:20px;line-height:1.2}
+.name span{font-size:14px;color:var(--ink-soft)}
+#names-region{display:flex;flex-direction:column;gap:12px}
+.empty{border:1px solid var(--line-soft);background:var(--wash);padding:18px;font-size:18px}
+
+/* The welcome and thank-you screens sit in the middle of the tablet. */
+main.stage{justify-content:center;padding-bottom:9vh}
+main.stage h1{font-size:clamp(40px,7.4vw,88px)}
+main.stage .lede{font-size:clamp(19px,2.5vw,26px)}
+main.stage .head{gap:14px}
+main.stage.typing{justify-content:flex-start;padding-bottom:24px}
+
+/* While someone is typing their name the keyboard covers half the screen:
+   the heading steps aside so the box and the matching names stay in view. */
+main.typing{padding-top:14px;gap:12px}
+main.typing .head{display:none}
+main.typing + .foot{display:none}
+main.typing .name{min-height:68px;padding:8px 14px}
+
+/* Questions */
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{border:1px solid var(--ink);background:#FFFFFF;padding:16px;display:flex;flex-direction:column;gap:12px}
+.qtext{font-size:20px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.opt{position:relative;min-height:64px;padding:12px 16px 12px 52px;border:1px solid var(--ink);border-radius:0;background:#FFFFFF;text-align:left;font-size:19px;line-height:1.25}
+.opt::before{content:"";position:absolute;left:16px;top:50%;width:22px;height:22px;margin-top:-11px;border:1px solid var(--ink);border-radius:50%;background:#FFFFFF}
+.opt.tick::before{border-radius:0}
+.opt[aria-pressed="true"]{background:var(--brand);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt[aria-pressed="true"]::before{background:var(--ink);box-shadow:inset 0 0 0 4px #FFFFFF}
+.row-yn{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.row-yn .qtext{flex:1 1 300px;min-width:0}
+.yn{flex:0 1 300px;display:flex;gap:10px;min-width:0}
+.yn .opt{flex:1 1 0;min-width:0;padding:12px 16px;text-align:center}
+.yn .opt::before{display:none}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:16px;color:var(--ink-soft)}
+.field label.qtext{font-size:20px;color:var(--ink)}
+.field input{width:100%;min-height:56px;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:#FFFFFF;font-size:19px}
+.url{font-size:20px;overflow-wrap:anywhere}
+.qrrow{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.qr{flex:0 0 auto;width:220px;height:220px;border:1px solid var(--ink);background:#FFFFFF}
+.qr svg{display:block;width:100%;height:100%}
+.qrtext{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px}
+/* The send button stays in view above the keyboard. */
+.send{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px;padding:14px 0;background:var(--paper);border-top:1px solid var(--line-soft)}
+
+/* Add your details */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.form .wide{grid-column:1 / -1}
+.error{border:1px solid #A3352A;background:#FBECEA;color:#7A241C;padding:12px 14px;font-size:17px}
+.notice{border:1px solid var(--line-soft);background:var(--wash);padding:12px 14px;font-size:17px}
+
+/* Staff */
+.facts{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:8px 20px;margin:0;border:1px solid var(--line-soft);background:var(--wash);padding:16px;font-size:17px}
+.facts dt{color:var(--ink-soft)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.backup{width:100%;min-height:260px;border:1px solid var(--ink);border-radius:0;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.4;background:#FFFFFF}
+
+/* Footer: a quiet line for staff. The dot shows whether everything has been sent. */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1120px;margin:0 auto;padding:10px 20px calc(12px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8A9097}
+.sync{display:inline-flex;align-items:center;gap:6px;min-height:24px;letter-spacing:0;font-size:12px}
+.sync i{width:9px;height:9px;border-radius:50%;background:#58A876}
+.sync.wait i{background:#D69A2D}
+.sync.stuck i{background:#C0503F}
+
+/* Pop-over: "Still there?" */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;padding:24px}
+.overlay .card{max-width:560px;width:100%;border:1px solid var(--ink);background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.overlay h2{font-family:var(--font-display);font-weight:500;font-size:36px;line-height:1.1;margin:0}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;max-width:calc(100% - 28px);background:var(--ink);color:#FFFFFF;padding:10px 16px;font-size:16px}
+
+@media (max-width:520px){
+  main{padding:22px 16px 20px}
+  .btn.big{width:100%}
+  .tools .btn{flex:1 1 100%}
+  .foot{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.name,.opt{transition:background-color .12s ease}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <main id="app"></main>
+  <footer class="foot" id="foot">
+    <span>Design Talk SOURCE</span>
+    <span class="sync" id="sync" aria-hidden="true"><i></i><span id="sync-n"></span></span>
+  </footer>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Where this page saves to ---------- */
+
+  var APP_BUILD = 1;
+  var CFG = window.DT_SOURCE || {};
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  var LIVE = !LOCAL || /[?&]api=live(&|$)/.test(window.location.search);
+  var API = LIVE ? CFG.api : "http://127.0.0.1:8769/rest/v1/rpc/";
+  var KEY = LIVE ? CFG.key : "local-test";
+  var NS = "dtsource.v1.";
+
+  var PROJECT = "List a project you are working on that we can help you with";
+
+  /* ---------- What this tablet remembers ---------- */
+
+  var mem = {};
+  var storageOk = true;
+  var passive = false;   /* true once a newer copy of this page has taken over on this tablet */
+  function load(name, fallback) {
+    var raw;
+    try { raw = window.localStorage.getItem(NS + name); }
+    catch (e) { return Object.prototype.hasOwnProperty.call(mem, name) ? mem[name] : fallback; }
+    if (raw == null) { return fallback; }
+    try { return JSON.parse(raw); }
+    catch (e2) {
+      /* Never throw away something unreadable: park it under another name. */
+      try { window.localStorage.setItem(NS + name + ".unreadable." + Date.now(), raw); } catch (e3) { /* nothing more to do */ }
+      return fallback;
+    }
+  }
+  function save(name, value) {
+    mem[name] = value;
+    if (passive) { return true; }   /* an older copy of the page never writes over the newer one */
+    try { window.localStorage.setItem(NS + name, JSON.stringify(value)); return true; }
+    catch (e) { storageOk = false; return false; }
+  }
+  (function () {
+    try { window.localStorage.setItem(NS + "probe", "1"); window.localStorage.removeItem(NS + "probe"); }
+    catch (e) { storageOk = false; }
+  })();
+
+  var setup = load("setup", null);       /* { code, deviceId, brandKey, brand, label } */
+  var config = load("config", null);     /* { version, minApp, event, brands, designers, at } */
+  var queue = load("queue", []);         /* rows waiting to be sent */
+  var sentLog = load("sent", []);        /* a copy of the last rows sent, as a safety net */
+  var badLog = load("bad", []);          /* rows the server would not take */
+  var counters = load("counters", { sent: 0 });
+  if (!Array.isArray(queue)) { queue = []; }
+  if (!Array.isArray(sentLog)) { sentLog = []; }
+  if (!Array.isArray(badLog)) { badLog = []; }
+  if (!counters || typeof counters.sent !== "number") { counters = { sent: 0 }; }
+
+  var PEOPLE = [];
+  var app = document.getElementById("app");
+  var overlay = document.getElementById("overlay");
+  var toastEl = document.getElementById("toast");
+  var syncEl = document.getElementById("sync");
+  var syncN = document.getElementById("sync-n");
+
+  var state = {
+    screen: "boot",
+    brand: null,
+    q: "",
+    person: null,
+    answers: {},
+    project: "",
+    pickKey: null,
+    thanksAt: 0,
+    busy: false,
+    note: ""
+  };
+
+  /* ---------- One page in charge per tablet ----------
+     If this page is opened a second time on the same tablet (a second tab, a setup square
+     scanned twice), only the newest copy stays in charge. The older copy stops saving and
+     sending, so it can never put an old brand or an old waiting list back over the new one. */
+  function goPassive() {
+    if (passive) { return; }
+    passive = true;
+    overlay.innerHTML = '<div class="card"><h2>Open in another tab</h2><p class="lede">This tablet has the SOURCE page open in a newer tab. Use that one, or carry on here.</p><button class="btn big" type="button">Use this tab</button></div>';
+    overlay.hidden = false;
+  }
+  (function () {
+    var claimed = false;
+    try {
+      if (navigator.locks && navigator.locks.request) {
+        claimed = true;
+        navigator.locks.request("dtsource-in-charge", { steal: true }, function () {
+          return new Promise(function () { /* held for as long as this copy is the one in use */ });
+        }).catch(function (err) { if (err && err.name === "AbortError") { goPassive(); } });
+      }
+    } catch (e) { claimed = false; }
+    if (!claimed) {
+      try {
+        var bc = new window.BroadcastChannel("dtsource-in-charge");
+        bc.onmessage = function () { goPassive(); };
+        bc.postMessage("newer copy opened");
+      } catch (e2) { /* then one tab is assumed */ }
+    }
+  })();
+
+  var lastTouch = Date.now();
+  var lastPing = 0;
+  var lastFlushTry = 0;
+  var lastSentAt = load("lastSentAt", 0);
+  var flushing = false;
+  var needConfig = false;
+  var needReload = false;
+  var codeRefused = false;
+  var wake = null;
+  var typingTimer = null;
+
+  /* ---------- Helpers ---------- */
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  /* Lower case, accents removed, punctuation turned into spaces,
+     so an accented name is found without typing the accent. */
+  function norm(s) {
+    var t = String(s == null ? "" : s).toLowerCase();
+    try { t = t.normalize("NFD").replace(/[̀-ͯ]/g, ""); } catch (e) { /* accents stay as typed */ }
+    return t.replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function normCode(s) { return String(s == null ? "" : s).replace(/[^A-Za-z0-9]/g, "").toUpperCase(); }
+  function uuid() {
+    try { if (window.crypto && window.crypto.randomUUID) { return window.crypto.randomUUID(); } } catch (e) { /* fall through */ }
+    var b = new Uint8Array(16), i;
+    try { window.crypto.getRandomValues(b); } catch (e2) { for (i = 0; i < 16; i++) { b[i] = Math.floor(Math.random() * 256); } }
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = [];
+    for (i = 0; i < 16; i++) { h.push((b[i] + 256).toString(16).slice(1)); }
+    return h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" + h.slice(6, 8).join("") + "-" + h.slice(8, 10).join("") + "-" + h.slice(10).join("");
+  }
+  function ev(name, fallback) {
+    var e = config && config.event;
+    return e && e[name] !== undefined && e[name] !== null && e[name] !== "" ? e[name] : fallback;
+  }
+  function brandByKey(k) {
+    var list = (config && config.brands) || [];
+    for (var i = 0; i < list.length; i++) { if (list[i].k === k) { return list[i]; } }
+    return null;
+  }
+  function isLink(b) { return b.items.length === 1 && b.items[0].t === "link"; }
+  function clock(ms) {
+    if (!ms) { return "Not yet"; }
+    try { return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return String(new Date(ms)); }
+  }
+  function toast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    window.clearTimeout(toast.t);
+    toast.t = window.setTimeout(function () { toastEl.hidden = true; }, ms || 3500);
+  }
+
+  function buildPeople() {
+    var rows = (config && config.designers) || [];
+    PEOPLE = rows.map(function (r) {
+      var full = norm((r[1] || "") + " " + (r[2] || ""));
+      return { id: r[0], first: r[1] || "", last: r[2] || "", firm: r[3] || "", full: full, words: full.split(" "), joined: full.replace(/ /g, "") };
+    });
+  }
+
+  function minLetters() { return Number(ev("min_letters", 2)) || 2; }
+  function maxShown() { return Number(ev("max_shown", 8)) || 8; }
+  function typedEnough() { return norm(state.q).replace(/ /g, "").length >= minLetters(); }
+
+  /* Every typed word has to start a word of the name: "av si" finds Avery Sinclair. */
+  function findPeople(q) {
+    var tokens = norm(q).split(" ").filter(Boolean);
+    if (!tokens.length) { return []; }
+    var out = PEOPLE.filter(function (p) {
+      return tokens.every(function (t) {
+        return p.words.some(function (w) { return w.indexOf(t) === 0; });
+      });
+    });
+    if (!out.length) {
+      /* Nothing starts that way: allow for a missing space, hyphen or apostrophe (ORourke, Mc Donald). */
+      var run = tokens.join("");
+      if (run.length >= 3) {
+        out = PEOPLE.filter(function (p) { return p.joined.indexOf(run) !== -1; });
+      }
+    }
+    out.sort(function (a, b) {
+      var af = a.full.indexOf(tokens[0]) === 0 ? 0 : 1;
+      var bf = b.full.indexOf(tokens[0]) === 0 ? 0 : 1;
+      return (af - bf) || a.full.localeCompare(b.full);
+    });
+    return out;
+  }
+
+  function canSend() {
+    if (isLink(state.brand)) { return true; }
+    if (state.project.trim()) { return true; }
+    for (var k in state.answers) {
+      if (Object.prototype.hasOwnProperty.call(state.answers, k) && state.answers[k] !== undefined) { return true; }
+    }
+    return false;
+  }
+
+  function qrSvg(rows) {
+    if (!rows || !rows.length) { return ""; }
+    var n = rows.length, quiet = 3, size = n + quiet * 2, d = "", x, y;
+    for (y = 0; y < n; y++) {
+      for (x = 0; x < n; x++) {
+        if (String(rows[y]).charAt(x) === "1") { d += "M" + (x + quiet) + " " + (y + quiet) + "h1v1h-1z"; }
+      }
+    }
+    return '<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="QR code for the sign-up page" shape-rendering="crispEdges">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#FFFFFF"/><path d="' + d + '" fill="#141414"/></svg>';
+  }
+
+  /* ---------- Talking to the server ---------- */
+
+  function call(fn, body, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      if (!API || !KEY) { reject(new Error("not configured")); return; }
+      var ctrl = null, timer = null, done = false;
+      try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      timer = window.setTimeout(function () {
+        if (done) { return; }
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e2) { /* already finished */ } }
+        reject(new Error("timeout"));
+      }, timeoutMs || 15000);
+      fetch(API + fn, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": KEY },
+        body: JSON.stringify(body),
+        cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) { throw new Error("http " + res.status); }
+        return res.json();
+      }).then(function (json) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); resolve(json);
+      }).catch(function (err) {
+        if (done) { return; }
+        done = true; window.clearTimeout(timer); reject(err);
+      });
+    });
+  }
+
+  function deviceInfo() {
+    return {
+      device_id: setup && setup.deviceId,
+      brand_key: setup && setup.brandKey,
+      label: (setup && setup.label) || "",
+      queued: queue.length,
+      sent: counters.sent,
+      app: String(APP_BUILD),
+      info: {
+        wake: !!wake,
+        full: !!document.fullscreenElement,
+        online: navigator.onLine !== false,
+        w: window.innerWidth,
+        h: window.innerHeight,
+        cfg: config ? config.version : 0,
+        people: PEOPLE.length,
+        bad: badLog.length,
+        store: storageOk
+      }
+    };
+  }
+
+  function noteServer(res) {
+    if (!res) { return; }
+    if (config && typeof res.version === "number" && res.version > (config.version || 0)) { needConfig = true; }
+    if (typeof res.min_app === "number" && res.min_app > APP_BUILD) { needReload = true; }
+  }
+
+  function applyConfig(res) {
+    config = {
+      version: typeof res.version === "number" ? res.version : 1,
+      event: res.event || {},
+      brands: Array.isArray(res.brands) ? res.brands : [],
+      designers: Array.isArray(res.designers) ? res.designers : [],
+      at: Date.now()
+    };
+    save("config", config);
+    buildPeople();
+    needConfig = false;
+    if (typeof res.min_app === "number" && res.min_app > APP_BUILD) { needReload = true; }
+    /* Keep this tablet's own brand up to date, but never lose it if it leaves the list. */
+    if (setup && setup.brandKey) {
+      var fresh = brandByKey(setup.brandKey);
+      if (fresh) { setup.brand = fresh; save("setup", setup); }
+      state.brand = setup.brand;
+    }
+  }
+
+  function fetchConfig(code) {
+    return call("source_setup", { p_code: code }, 20000).then(function (res) {
+      if (res && res.ok === true) { applyConfig(res); }
+      return res;
+    });
+  }
+
+  function refreshConfig(loud) {
+    if (passive || !setup || !setup.code) { return Promise.resolve(); }
+    needConfig = false;
+    return fetchConfig(setup.code).then(function (res) {
+      if (res && res.ok === true) {
+        if (loud) { toast(PEOPLE.length + " names loaded."); }
+        if (state.screen === "names" || state.screen === "staff") { render(false); }
+      } else if (loud) { toast("The setup code was not accepted."); }
+    }).catch(function () {
+      needConfig = true;
+      if (loud) { toast("No connection. Try again in a moment."); }
+    });
+  }
+
+  function ping() {
+    if (passive || !setup || !setup.code || !setup.deviceId) { return; }
+    lastPing = Date.now();
+    call("source_ping", { p_code: setup.code, p_device: deviceInfo() }, 12000).then(function (res) {
+      if (res && res.ok === true) { codeRefused = false; noteServer(res); }
+      else if (res && res.ok === false) { codeRefused = true; }
+      paintSync();
+    }).catch(function () { /* offline: the next check-in will get through */ });
+  }
+
+  function archive(lead) {
+    sentLog.push(lead);
+    if (sentLog.length > 800) { sentLog = sentLog.slice(sentLog.length - 800); }
+  }
+
+  /* Sends everything waiting. Rows stay on the tablet until the server says each one is saved. */
+  function flush(loud) {
+    if (passive || flushing || !setup || !setup.code) { return Promise.resolve(); }
+    if (!queue.length) { if (loud) { toast("Nothing is waiting. Everything has been sent."); } return Promise.resolve(); }
+    flushing = true;
+    lastFlushTry = Date.now();
+    var batch = queue.slice(0, 40);
+    return call("source_submit", { p_code: setup.code, p_leads: batch, p_device: deviceInfo() }, 20000).then(function (res) {
+      if (!res || res.ok !== true) {
+        if (res && res.ok === false && !res.error) { codeRefused = true; }
+        if (loud) { toast("The server did not take the rows. They are kept on this tablet."); }
+        return false;
+      }
+      codeRefused = false;
+      var saved = {}, bad = {}, keep = [], n = 0;
+      (res.saved || []).forEach(function (id) { saved[id] = true; });
+      (res.bad || []).forEach(function (id) { bad[id] = true; });
+      queue.forEach(function (l) {
+        if (saved[l.client_id]) { archive(l); n++; }
+        else if (bad[l.client_id]) { badLog.push(l); }
+        else { keep.push(l); }
+      });
+      queue = keep;
+      counters.sent += n;
+      lastSentAt = Date.now();
+      save("queue", queue); save("sent", sentLog); save("bad", badLog); save("counters", counters); save("lastSentAt", lastSentAt);
+      noteServer(res);
+      if (loud) { toast(queue.length ? n + " sent, " + queue.length + " still waiting." : "All sent."); }
+      return n > 0;
+    }).catch(function () {
+      if (loud) { toast("No connection. The rows are kept on this tablet and will send by themselves."); }
+      return false;
+    }).then(function (more) {
+      flushing = false;
+      paintSync();
+      if (state.screen === "staff") { render(false); }
+      if (more && queue.length) { return flush(loud); }
+    });
+  }
+
+  function paintSync() {
+    var n = queue.length;
+    var stuck = !storageOk || codeRefused || badLog.length > 0;
+    syncEl.className = "sync" + (stuck ? " stuck" : (n ? " wait" : ""));
+    syncN.textContent = n ? String(n) : "";
+  }
+
+  /* ---------- Keeping the screen on ---------- */
+
+  function keepAwake() {
+    try {
+      if (!("wakeLock" in navigator) || wake || document.visibilityState !== "visible") { return; }
+      navigator.wakeLock.request("screen").then(function (w) {
+        wake = w;
+        w.addEventListener("release", function () { wake = null; });
+      }).catch(function () { /* the tablet's own screen setting is the fallback */ });
+    } catch (e) { /* not supported */ }
+  }
+  function goFullScreen() {
+    try {
+      var el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) { el.requestFullscreen({ navigationUI: "hide" }).catch(function () { /* not allowed right now */ }); }
+    } catch (e) { /* not supported */ }
+  }
+
+  /* ---------- Building one saved row ---------- */
+
+  function buildLead(isTest) {
+    var b = state.brand, p = state.person, answers = [];
+    b.items.forEach(function (it, i) {
+      var a = state.answers[i];
+      if (it.t === "choice") { answers.push({ i: i, t: "choice", q: it.o.join(" / "), a: a === undefined ? "" : it.o[Number(a)] }); }
+      else if (it.t === "yesno") { answers.push({ i: i, t: "yesno", q: it.q, a: a === undefined ? "" : a }); }
+      else if (it.t === "tick") { answers.push({ i: i, t: "tick", q: it.q, a: a === "on" ? "Yes" : "" }); }
+      else if (it.t === "link") { answers.push({ i: i, t: "link", q: it.q, a: "Shown the sign-up link" }); }
+    });
+    return {
+      client_id: uuid(),
+      brand_key: b.k,
+      brand_name: b.n,
+      designer_id: p.id || null,
+      walk_in: !p.id,
+      first_name: p.first,
+      last_name: p.last,
+      firm: p.firm || "",
+      email: p.id ? "" : (p.email || ""),
+      phone: p.id ? "" : (p.phone || ""),
+      answers: answers,
+      project: state.project.trim(),
+      tablet_time: new Date().toISOString(),
+      device_id: setup.deviceId,
+      label: setup.label || "",
+      is_test: !!isTest,
+      app: APP_BUILD,
+      cfg: config ? config.version : 0
+    };
+  }
+
+  function keep(lead) {
+    queue.push(lead);
+    save("queue", queue);
+    paintSync();
+    flush(false);
+  }
+
+  /* ---------- Views: setting the tablet up ---------- */
+
+  function viewBoot() {
+    return '<div class="head"><p class="eyebrow">Design Talk SOURCE</p><h1 tabindex="-1">One moment</h1>' +
+      '<p class="lede">' + esc(state.note || "Getting this tablet ready.") + "</p></div>";
+  }
+
+  function viewCode() {
+    return '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; Tablet setup</p>' +
+      '<h1 tabindex="-1">Set up this tablet</h1>' +
+      '<p class="lede">Type the setup code. This is done once on each tablet.</p></div>' +
+      (storageOk ? "" : '<p class="error">This browser cannot save on the tablet, so nothing typed here would be kept. Open this page in Chrome, in a normal tab (not a private or secret one).</p>') +
+      '<form id="code-form" class="form" novalidate>' +
+        '<div class="field wide"><label for="code">Setup code</label>' +
+        '<input id="code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" value="' + esc(state.codeTyped || "") + '"></div>' +
+        '<p class="error wide" id="code-error" role="alert"' + (state.note ? "" : " hidden") + ">" + esc(state.note || "") + "</p>" +
+        '<div class="wide"><button class="btn big" type="submit"' + (state.busy ? " disabled" : "") + ">" + (state.busy ? "Checking" : "Continue") + "</button></div>" +
+      "</form>";
+  }
+
+  function viewBrandPick() {
+    var list = (config && config.brands) || [];
+    return (setup && setup.brand ? '<button class="back" type="button" data-act="staff">&larr; Back to the staff menu</button>' : "") +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; Tablet setup</p>' +
+      '<h1 tabindex="-1">Which brand is this tablet for?</h1>' +
+      '<p class="lede">' + PEOPLE.length + " designer names loaded. Tap the brand, then lock the tablet.</p></div>" +
+      '<div class="form"><div class="field"><label for="label">Table number (optional)</label>' +
+        '<input id="label" type="text" inputmode="numeric" autocomplete="off" maxlength="20" value="' + esc(state.labelTyped || "") + '"></div></div>' +
+      '<ul class="names">' + list.map(function (b) {
+        return '<li><button class="name" type="button" data-act="brand" data-k="' + esc(b.k) + '" aria-pressed="' + (state.pickKey === b.k ? "true" : "false") + '"><b>' + esc(b.n) + "</b></button></li>";
+      }).join("") + "</ul>" +
+      '<div class="send"><button class="btn big" type="button" id="lock" data-act="lock"' + (state.pickKey ? "" : " disabled") + ">" +
+        (state.pickKey && brandByKey(state.pickKey) ? "Lock this tablet to " + esc(brandByKey(state.pickKey).n) : "Lock this tablet") + "</button>" +
+        '<p class="hint">This can be changed later from the staff menu.</p></div>';
+  }
+
+  /* ---------- Views: what a designer sees ---------- */
+
+  function namesHtml() {
+    if (!typedEnough()) {
+      return '<p class="hint">Your name appears as you type. Tap it to continue.</p>';
+    }
+    var list = findPeople(state.q);
+    if (!list.length) {
+      return '<p class="empty">No name matches that. Check the spelling, or tap I\'m not on the list.</p>';
+    }
+    var max = maxShown();
+    return '<ul class="names">' + list.slice(0, max).map(function (p) {
+      return '<li><button class="name" type="button" data-act="pick" data-id="' + esc(p.id) + '"><b>' +
+        esc(p.first + " " + p.last) + "</b>" + (p.firm ? "<span>" + esc(p.firm) + "</span>" : "") + "</button></li>";
+    }).join("") + "</ul>" +
+      (list.length > max ? '<p class="hint">Keep typing to narrow it down.</p>' : "");
+  }
+
+  function viewNames() {
+    var b = state.brand;
+    return '<div class="head"><p class="eyebrow">Design Talk SOURCE</p>' +
+      '<h1 tabindex="-1">' + esc(b.n) + "</h1>" +
+      '<p class="lede">Start typing your name to connect with ' + esc(b.n) + ".</p></div>" +
+      '<div class="tools">' +
+        '<input class="search" id="name-search" type="search" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Start typing your name" aria-label="Start typing your name" value="' + esc(state.q) + '">' +
+        '<button class="btn ghost" type="button" data-act="walkin">I\'m not on the list</button>' +
+      "</div>" +
+      '<div id="names-region" aria-live="polite">' + namesHtml() + "</div>";
+  }
+
+  function itemHtml(it, i) {
+    if (it.t === "choice") {
+      return '<div class="q" role="group" aria-label="Choose one"><div class="opts">' + it.o.map(function (o, j) {
+        return '<button class="opt" type="button" data-act="answer" data-i="' + i + '" data-v="' + j + '" aria-pressed="false">' + esc(o) + "</button>";
+      }).join("") + "</div></div>";
+    }
+    if (it.t === "yesno") {
+      return '<div class="q row-yn"><p class="qtext" id="q' + i + '">' + esc(it.q) + "</p>" +
+        '<div class="yn" role="group" aria-labelledby="q' + i + '">' +
+        '<button class="opt" type="button" data-act="answer" data-i="' + i + '" data-v="Yes" aria-pressed="false">Yes</button>' +
+        '<button class="opt" type="button" data-act="answer" data-i="' + i + '" data-v="No" aria-pressed="false">No</button>' +
+        "</div></div>";
+    }
+    if (it.t === "tick") {
+      return '<div class="q"><div class="opts"><button class="opt tick" type="button" data-act="answer" data-i="' + i + '" data-v="on" aria-pressed="false">' + esc(it.q) + "</button></div></div>";
+    }
+    if (it.t === "link") {
+      var qr = qrSvg(it.qr);
+      return '<div class="q"><p class="qtext">' + esc(it.q) + "</p>" +
+        '<div class="qrrow">' + (qr ? '<div class="qr">' + qr + "</div>" : "") +
+        '<div class="qrtext">' + (qr ? "<p>Point your phone camera at the square to open the sign-up page on your own phone.</p>" : "") +
+        '<p class="url">' + esc(it.show || it.url) + "</p>" +
+        (it.open ? '<div><a class="btn ghost" href="' + esc(it.url) + '" target="_blank" rel="noopener">Open the sign-up page on this tablet</a></div>' : "") +
+        "</div></div></div>";
+    }
+    return '<div class="q field"><label class="qtext" for="project">' + esc(it.q || PROJECT) + "</label>" +
+      '<input id="project" type="text" autocomplete="off" autocorrect="off" maxlength="160" enterkeyhint="send" placeholder="Project name" value="' + esc(state.project) + '">' +
+      '<p class="hint">Type the project name in and we will follow up with you.</p></div>';
+  }
+
+  function viewQuestions() {
+    var b = state.brand, p = state.person;
+    var meta = [p.firm, p.id ? "" : "Added today"].filter(Boolean).join(" · ");
+    return '<button class="back" type="button" data-act="back">&larr; Not you? Search again</button>' +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; ' + esc(b.n) + "</p>" +
+      '<h1 tabindex="-1">' + esc(p.first + " " + p.last) + "</h1>" +
+      (meta ? '<p class="lede">' + esc(meta) + "</p>" : "") + "</div>" +
+      '<div class="qs">' + b.items.map(itemHtml).join("") + "</div>" +
+      '<div class="send"><button class="btn big" type="button" id="send" data-act="send">' +
+        (isLink(b) ? "Done" : "Send to " + esc(b.n)) + "</button>" +
+        '<p class="hint" id="send-hint">Tap an answer or add a project to send.</p></div>';
+  }
+
+  function viewWalkin() {
+    var b = state.brand, w = state.walk || {};
+    return '<button class="back" type="button" data-act="back">&larr; Back to the search</button>' +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; ' + esc(b.n) + "</p>" +
+      '<h1 tabindex="-1">Add your details</h1>' +
+      '<p class="lede">Only needed if your name is not on the list.</p></div>' +
+      '<form id="walk-form" class="form" novalidate>' +
+        '<div class="field"><label for="w-first">First name</label><input id="w-first" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" enterkeyhint="next" maxlength="80" value="' + esc(w.first || "") + '"></div>' +
+        '<div class="field"><label for="w-last">Last name</label><input id="w-last" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" enterkeyhint="next" maxlength="80" value="' + esc(w.last || "") + '"></div>' +
+        '<div class="field"><label for="w-firm">Company</label><input id="w-firm" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" enterkeyhint="next" maxlength="120"></div>' +
+        '<div class="field"><label for="w-email">Email</label><input id="w-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="160"></div>' +
+        '<div class="field"><label for="w-phone">Phone (optional)</label><input id="w-phone" type="tel" inputmode="tel" autocomplete="off" enterkeyhint="done" maxlength="40"></div>' +
+        '<p class="error wide" id="walk-error" role="alert" hidden></p>' +
+        '<div class="wide"><button class="btn big" type="submit">Continue</button></div>' +
+      "</form>";
+  }
+
+  function viewThanks() {
+    var b = state.brand, p = state.person, recap = ev("recap_line", "");
+    return '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; ' + esc(b.n) + "</p>" +
+      '<h1 tabindex="-1">Thank you, ' + esc(p.first) + ".</h1>" +
+      '<p class="lede">' + esc(b.n) + " has your details and will follow up with you.</p>" +
+      (recap ? '<p class="lede">' + esc(recap) + "</p>" : "") + "</div>" +
+      '<div><button class="btn big" type="button" data-act="next">Next designer</button></div>';
+  }
+
+  /* ---------- Views: staff ---------- */
+
+  function viewGate() {
+    return '<button class="back" type="button" data-act="home">&larr; Back to the tablet</button>' +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE</p><h1 tabindex="-1">Staff only</h1>' +
+      '<p class="lede">Type the setup code to open the staff menu.</p></div>' +
+      '<form id="gate-form" class="form" novalidate>' +
+        '<div class="field wide"><label for="gate">Setup code</label>' +
+        '<input id="gate" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>' +
+        '<p class="error wide" id="gate-error" role="alert" hidden></p>' +
+        '<div class="wide"><button class="btn big" type="submit">Open</button></div>' +
+      "</form>";
+  }
+
+  function viewStaff() {
+    var b = state.brand;
+    var problems = [];
+    if (!storageOk) { problems.push("This browser is not saving on the tablet. Open the page in Chrome in a normal tab."); }
+    if (codeRefused) { problems.push("The server no longer accepts this tablet's setup code. Rows are kept here until it is set up again."); }
+    if (badLog.length) { problems.push(badLog.length + " row" + (badLog.length === 1 ? "" : "s") + " could not be saved by the server. They are kept on this tablet: open the saved copy."); }
+    return '<button class="back" type="button" data-act="home">&larr; Back to the tablet</button>' +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; Staff menu</p>' +
+      '<h1 tabindex="-1">' + esc(b ? b.n : "No brand yet") + "</h1></div>" +
+      problems.map(function (t) { return '<p class="error">' + esc(t) + "</p>"; }).join("") +
+      '<dl class="facts">' +
+        "<dt>Table</dt><dd>" + esc((setup && setup.label) || "Not set") + "</dd>" +
+        "<dt>Names loaded</dt><dd>" + PEOPLE.length + "</dd>" +
+        "<dt>Waiting to send</dt><dd>" + queue.length + "</dd>" +
+        "<dt>Sent from this tablet</dt><dd>" + counters.sent + "</dd>" +
+        "<dt>Last sent</dt><dd>" + esc(clock(lastSentAt)) + "</dd>" +
+        "<dt>Connection</dt><dd>" + (navigator.onLine === false ? "Offline" : "Online") + "</dd>" +
+        "<dt>Screen stays on</dt><dd>" + (wake ? "Yes" : "Not confirmed: set the tablet's screen timeout to the longest setting") + "</dd>" +
+        "<dt>Page</dt><dd>Build " + APP_BUILD + ", list " + esc(config ? config.version : "none") + (LIVE ? "" : ", local test") + "</dd>" +
+        "<dt>Tablet id</dt><dd>" + esc(setup && setup.deviceId ? setup.deviceId : "") + "</dd>" +
+      "</dl>" +
+      '<div class="acts">' +
+        '<button class="btn" type="button" data-act="staff-send">Send waiting rows now</button>' +
+        '<button class="btn" type="button" data-act="staff-refresh">Refresh names and questions</button>' +
+        '<button class="btn ghost" type="button" data-act="staff-test">Send a test entry</button>' +
+        '<button class="btn ghost" type="button" data-act="staff-full">Full screen</button>' +
+        '<button class="btn ghost" type="button" data-act="staff-brand">Change brand or table</button>' +
+        '<button class="btn ghost" type="button" data-act="staff-backup">Show the saved copy</button>' +
+      "</div>";
+  }
+
+  function viewBackup() {
+    var data = { tablet: setup ? { id: setup.deviceId, brand: setup.brandKey, table: setup.label } : null, waiting: queue, not_saved: badLog, sent: sentLog };
+    return '<button class="back" type="button" data-act="staff">&larr; Back to the staff menu</button>' +
+      '<div class="head"><p class="eyebrow">Design Talk SOURCE &middot; Staff menu</p><h1 tabindex="-1">Saved copy</h1>' +
+      '<p class="lede">Everything this tablet holds: ' + queue.length + " waiting, " + badLog.length + " not saved, " + sentLog.length + " already sent.</p></div>" +
+      '<textarea class="backup" id="backup" readonly spellcheck="false">' + esc(JSON.stringify(data, null, 1)) + "</textarea>" +
+      '<div><button class="btn" type="button" data-act="backup-select">Select all</button></div>';
+  }
+
+  /* ---------- Rendering ---------- */
+
+  function setTyping(on) {
+    window.clearTimeout(typingTimer);
+    if (on) { app.classList.add("typing"); }
+    else { app.classList.remove("typing"); }
+  }
+
+  function render(focus) {
+    var html, s = state.screen;
+    if (s === "code") { html = viewCode(); }
+    else if (s === "brandpick") { html = viewBrandPick(); }
+    else if (s === "questions") { html = viewQuestions(); }
+    else if (s === "walkin") { html = viewWalkin(); }
+    else if (s === "thanks") { html = viewThanks(); }
+    else if (s === "gate") { html = viewGate(); }
+    else if (s === "staff") { html = viewStaff(); }
+    else if (s === "backup") { html = viewBackup(); }
+    else if (s === "names") { html = viewNames(); }
+    else { html = viewBoot(); }
+    if (s !== "names") { setTyping(false); }
+    if (s === "names" || s === "thanks" || s === "boot") { app.classList.add("stage"); } else { app.classList.remove("stage"); }
+    app.innerHTML = html;
+    if (s === "questions") { syncAnswers(); updateSend(); }
+    try { window.scrollTo(0, 0); } catch (e) { /* not needed to continue */ }
+    paintSync();
+    if (focus) {
+      var target = null;
+      if (s === "names") { target = document.getElementById("name-search"); }
+      else if (s === "code") { target = document.getElementById("code"); }
+      else if (s === "gate") { target = document.getElementById("gate"); }
+      else if (s === "walkin") { target = document.getElementById(state.walk && state.walk.first ? (state.walk.last ? "w-firm" : "w-last") : "w-first"); }
+      else { target = app.querySelector("h1"); }
+      if (target) { try { target.focus({ preventScroll: true }); } catch (e2) { /* focus is a nicety */ } }
+    }
+  }
+
+  function updateNames() {
+    var region = document.getElementById("names-region");
+    if (region) { region.innerHTML = namesHtml(); }
+  }
+
+  function syncAnswers() {
+    Array.prototype.forEach.call(app.querySelectorAll(".opt[data-i]"), function (el) {
+      var a = state.answers[el.getAttribute("data-i")];
+      el.setAttribute("aria-pressed", a !== undefined && String(a) === el.getAttribute("data-v") ? "true" : "false");
+    });
+  }
+
+  function updateSend() {
+    var btn = document.getElementById("send");
+    var hint = document.getElementById("send-hint");
+    var ok = canSend();
+    if (btn) { btn.disabled = !ok; }
+    if (hint) { hint.hidden = ok; }
+  }
+
+  function resetVisit() {
+    state.person = null;
+    state.answers = {};
+    state.project = "";
+    state.q = "";
+    state.walk = null;
+  }
+
+  function goHome(focus) {
+    overlay.hidden = true;
+    setTyping(false);
+    resetVisit();
+    if (setup && setup.brand) {
+      state.brand = setup.brand;
+      state.screen = "names";
+    } else if (setup && setup.code && config) {
+      state.screen = "brandpick";
+    } else {
+      state.screen = "code";
+    }
+    try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* nothing focused */ }
+    render(!!focus);
+  }
+
+  function choose(p) {
+    state.person = p;
+    state.answers = {};
+    state.project = "";
+    state.screen = "questions";
+    render(true);
+  }
+
+  function send() {
+    if (!canSend() || state.screen !== "questions") { return; }
+    var lead = buildLead(false);
+    state.screen = "thanks";
+    state.thanksAt = Date.now();
+    render(true);
+    keep(lead);
+  }
+
+  function submitWalkin() {
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var first = val("w-first"), last = val("w-last"), firm = val("w-firm"), email = val("w-email"), phone = val("w-phone");
+    var err = document.getElementById("walk-error");
+    var msg = "";
+    if (!first || !last) { msg = "Add your first and last name."; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg = "Add an email like name@studio.com so the brand can reach you."; }
+    if (msg) {
+      if (err) { err.textContent = msg; err.hidden = false; }
+      return;
+    }
+    state.person = { id: null, first: first, last: last, firm: firm, email: email, phone: phone };
+    state.answers = {};
+    state.project = "";
+    state.screen = "questions";
+    render(true);
+  }
+
+  /* ---------- Setting up and locking ---------- */
+
+  function lockBrand(k, label) {
+    var b = brandByKey(k);
+    if (!b || !setup) { return false; }
+    setup.brandKey = b.k;
+    setup.brand = b;
+    setup.label = String(label || "").trim().slice(0, 20);
+    save("setup", setup);
+    state.brand = b;
+    state.pickKey = null;
+    goHome(false);
+    toast("This tablet is set up for " + b.n + (setup.label ? ", table " + setup.label : "") + ".");
+    ping();
+    return true;
+  }
+
+  function beginSetup(code, brandKey, label, saved) {
+    code = String(code || "").trim();
+    if (normCode(code).length < 6) {
+      state.screen = "code"; state.busy = false; state.codeTyped = code;
+      state.note = code ? "That code is too short." : "";
+      render(true);
+      return;
+    }
+    state.busy = true; state.note = ""; state.codeTyped = saved ? "" : code;
+    if (state.screen !== "code") { state.screen = "boot"; state.note = saved ? "Getting the names and questions." : "Checking the setup code."; }
+    render(false);
+    fetchConfig(code).then(function (res) {
+      state.busy = false;
+      if (!res || res.ok !== true) {
+        state.screen = "code";
+        state.codeTyped = saved ? "" : code;
+        state.note = saved ? "This tablet needs its setup code again." : "That code is not right. Check it and try again.";
+        render(true);
+        return;
+      }
+      var old = setup || {};
+      setup = { code: code, deviceId: old.deviceId || ("t-" + uuid().slice(0, 13)), brandKey: old.brandKey || null, brand: old.brand || null, label: old.label || "" };
+      save("setup", setup);
+      codeRefused = false;
+      state.note = ""; state.codeTyped = "";
+      if (brandKey && brandByKey(brandKey)) { lockBrand(brandKey, label); return; }
+      state.pickKey = setup.brandKey && brandByKey(setup.brandKey) ? setup.brandKey : null;
+      state.labelTyped = label || setup.label || "";
+      state.screen = "brandpick";
+      render(true);
+    }).catch(function () {
+      state.busy = false;
+      if (saved) {
+        /* Keep trying by itself: the code is never put on screen. */
+        state.screen = "boot";
+        state.note = "No connection yet. Check the Wi-Fi. Trying again by itself.";
+        render(false);
+        window.setTimeout(function () {
+          if (state.screen === "boot" && setup && setup.code && !config) { beginSetup(setup.code, setup.brandKey || "", setup.label || "", true); }
+        }, 8000);
+        return;
+      }
+      state.screen = "code";
+      state.note = "No connection. Check the Wi-Fi and try again.";
+      render(true);
+    });
+  }
+
+  /* A setup link carries the code after the # sign, so it never reaches a server log. */
+  function readSetupLink() {
+    var h = "";
+    try { h = (window.location.hash || "").replace(/^#/, ""); } catch (e) { return null; }
+    if (!h || h.indexOf("setup=") === -1) { return null; }
+    var out = {};
+    h.split("&").forEach(function (pair) {
+      var i = pair.indexOf("=");
+      if (i > 0) { try { out[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1)); } catch (e) { /* skip a broken part */ } }
+    });
+    try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e2) { /* the link just stays as typed */ }
+    return out.setup ? { code: out.setup, brand: out.brand || "", table: out.table || "" } : null;
+  }
+
+  /* ---------- Events ---------- */
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el || !app.contains(el)) { return; }
+    var act = el.getAttribute("data-act");
+
+    if (act === "pick") {
+      var id = el.getAttribute("data-id");
+      for (var i = 0; i < PEOPLE.length; i++) {
+        if (PEOPLE[i].id === id) { choose(PEOPLE[i]); break; }
+      }
+    } else if (act === "walkin") {
+      /* Whatever they already typed becomes the start of their details. */
+      var parts = String(state.q || "").trim().split(/\s+/).filter(Boolean).map(function (w) {
+        return w === w.toLowerCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+      });
+      state.walk = { first: parts[0] || "", last: parts.slice(1).join(" ") };
+      state.screen = "walkin";
+      render(true);
+    } else if (act === "back") {
+      resetVisit();
+      state.screen = "names";
+      render(true);
+      setTyping(true);
+    } else if (act === "next" || act === "home") {
+      goHome(false);
+    } else if (act === "answer") {
+      var qi = el.getAttribute("data-i");
+      var v = el.getAttribute("data-v");
+      state.answers[qi] = (state.answers[qi] !== undefined && String(state.answers[qi]) === v) ? undefined : v;
+      syncAnswers();
+      updateSend();
+    } else if (act === "send") {
+      send();
+    } else if (act === "brand") {
+      state.pickKey = el.getAttribute("data-k");
+      Array.prototype.forEach.call(app.querySelectorAll('[data-act="brand"]'), function (bEl) {
+        bEl.setAttribute("aria-pressed", bEl.getAttribute("data-k") === state.pickKey ? "true" : "false");
+      });
+      var lockBtn = document.getElementById("lock");
+      var picked = brandByKey(state.pickKey);
+      if (lockBtn && picked) { lockBtn.disabled = false; lockBtn.textContent = "Lock this tablet to " + picked.n; }
+    } else if (act === "lock") {
+      var lab = document.getElementById("label");
+      if (state.pickKey) { lockBrand(state.pickKey, lab ? lab.value : ""); keepAwake(); }
+    } else if (act === "staff") {
+      state.screen = "staff"; render(true);
+    } else if (act === "staff-send") {
+      flush(true);
+    } else if (act === "staff-refresh") {
+      refreshConfig(true);
+    } else if (act === "staff-test") {
+      if (!state.brand) { toast("Pick a brand first."); return; }
+      state.person = { id: null, first: "Test", last: "Entry", firm: "Design Talk staff", email: "", phone: "" };
+      state.answers = {};
+      state.project = "Test from the staff menu";
+      var test = buildLead(true);
+      resetVisit();
+      keep(test);
+      toast("Test entry saved. It is marked as a test and left off the brand lists.");
+      render(false);
+    } else if (act === "staff-full") {
+      goFullScreen(); keepAwake();
+    } else if (act === "staff-brand") {
+      state.pickKey = setup && setup.brandKey && brandByKey(setup.brandKey) ? setup.brandKey : null;
+      state.labelTyped = (setup && setup.label) || "";
+      state.screen = "brandpick";
+      render(true);
+    } else if (act === "staff-backup") {
+      state.screen = "backup"; render(true);
+    } else if (act === "backup-select") {
+      var ta = document.getElementById("backup");
+      if (ta) { try { ta.focus(); ta.select(); } catch (e3) { /* select by hand */ } }
+    }
+  });
+
+  app.addEventListener("input", function (e) {
+    if (e.target.id === "name-search") {
+      state.q = e.target.value;
+      updateNames();
+    } else if (e.target.id === "project") {
+      state.project = e.target.value;
+      updateSend();
+    }
+  });
+
+  app.addEventListener("focusin", function (e) {
+    if (e.target.id === "name-search") {
+      setTyping(true);
+      try { window.scrollTo(0, 0); } catch (e2) { /* fine */ }
+    }
+  });
+  app.addEventListener("focusout", function (e) {
+    if (e.target.id === "name-search") {
+      /* Wait a moment, so a tap on a name or a button lands before anything moves. */
+      window.clearTimeout(typingTimer);
+      typingTimer = window.setTimeout(function () {
+        if (state.screen === "names" && !state.q && document.activeElement !== document.getElementById("name-search")) { setTyping(false); }
+      }, 300);
+    }
+  });
+
+  app.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") { return; }
+    var id = e.target.id;
+    if (id === "name-search") {
+      /* Enter with exactly one name showing picks it. */
+      e.preventDefault();
+      var found = typedEnough() ? findPeople(state.q) : [];
+      if (found.length === 1) { choose(found[0]); }
+    } else if (id === "project") {
+      e.preventDefault();
+      if (canSend()) { send(); }
+    } else if (/^w-(first|last|firm|email)$/.test(id)) {
+      /* Enter moves to the next box instead of sending a half-filled form. */
+      e.preventDefault();
+      var order = ["w-first", "w-last", "w-firm", "w-email", "w-phone"];
+      var next = document.getElementById(order[order.indexOf(id) + 1]);
+      if (next) { next.focus(); }
+    }
+  });
+
+  app.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (e.target.id === "walk-form") { submitWalkin(); }
+    else if (e.target.id === "code-form") {
+      if (state.busy) { return; }
+      var c = document.getElementById("code");
+      beginSetup(c ? c.value : "", "", "");
+    } else if (e.target.id === "gate-form") {
+      var g = document.getElementById("gate");
+      var err = document.getElementById("gate-error");
+      if (setup && setup.code && g && normCode(g.value) === normCode(setup.code)) {
+        state.screen = "staff"; render(true);
+      } else if (err) { err.textContent = "That code is not right."; err.hidden = false; }
+    }
+  });
+
+  /* Staff door: five quick taps on the line at the bottom of the screen. */
+  var taps = [];
+  document.getElementById("foot").addEventListener("click", function () {
+    var now = Date.now();
+    taps = taps.filter(function (t) { return now - t < 3000; });
+    taps.push(now);
+    if (taps.length >= 5) {
+      taps = [];
+      if (setup && setup.code) { state.screen = "gate"; render(true); }
+    }
+  });
+
+  overlay.addEventListener("click", function () {
+    /* An older copy of the page starts again from what is saved, and takes charge. */
+    if (passive) { window.location.reload(); return; }
+    overlay.hidden = true; lastTouch = Date.now();
+  });
+
+  ["pointerdown", "keydown", "input", "touchstart"].forEach(function (name) {
+    document.addEventListener(name, function () {
+      lastTouch = Date.now();
+      if (!wake) { keepAwake(); }
+      if (ev("fullscreen", false) === true && state.screen === "names") { goFullScreen(); }
+    }, { capture: true, passive: true });
+  });
+  document.addEventListener("contextmenu", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t !== "INPUT" && t !== "TEXTAREA") { e.preventDefault(); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { keepAwake(); flush(false); }
+  });
+  window.addEventListener("online", function () { flush(false); });
+  /* A setup link opened while the page is already showing still sets the tablet up. */
+  window.addEventListener("hashchange", function () {
+    if (passive) { return; }
+    var again = readSetupLink();
+    if (again) { state.screen = "boot"; beginSetup(again.code, again.brand, again.table); }
+  });
+
+  var link = readSetupLink();
+
+  /* The tablet's Back button should not leave the page. */
+  try {
+    window.history.pushState(null, "", window.location.href);
+    window.addEventListener("popstate", function () {
+      try { window.history.pushState(null, "", window.location.href); } catch (e) { /* fine */ }
+      if (state.screen === "walkin" || state.screen === "questions") { goHome(false); }
+    });
+  } catch (e) { /* not supported */ }
+
+  /* ---------- The clock: clears a half-finished visit, sends, checks in ---------- */
+
+  function inVisit() {
+    return state.screen === "walkin" || state.screen === "questions" || (state.screen === "names" && !!state.q);
+  }
+  function canInterrupt(now) {
+    return state.screen === "names" && !state.q && now - lastTouch > 15000 && overlay.hidden;
+  }
+
+  window.setInterval(function () {
+    if (passive) { return; }
+    var now = Date.now();
+    var idleMs = (Number(ev("idle_seconds", 75)) || 75) * 1000;
+    var warnMs = 15000;
+    var thanksMs = (Number(ev("thanks_seconds", 8)) || 8) * 1000;
+    var idle = now - lastTouch;
+
+    if (state.screen === "thanks") {
+      if (now - state.thanksAt > thanksMs) { goHome(false); }
+    } else if (inVisit()) {
+      if (idle > idleMs + warnMs) {
+        goHome(false);
+      } else if (idle > idleMs) {
+        var left = Math.max(1, Math.ceil((idleMs + warnMs - idle) / 1000));
+        /* Built once, then only the number changes, so the button never moves under a finger. */
+        if (overlay.hidden || !document.getElementById("idleLine")) {
+          overlay.innerHTML = '<div class="card"><h2>Still there?</h2><p class="lede" id="idleLine"></p><button class="btn big" type="button">I\'m still here</button></div>';
+          overlay.hidden = false;
+        }
+        document.getElementById("idleLine").textContent = "This screen clears in " + left + " second" + (left === 1 ? "" : "s") + ".";
+      } else if (!overlay.hidden) {
+        overlay.hidden = true;
+      }
+    } else if (state.screen === "gate" || state.screen === "staff" || state.screen === "backup") {
+      if (idle > 180000) { goHome(false); }
+    } else if (state.screen === "names" && idle > 20000 && app.classList.contains("typing")) {
+      goHome(false);
+    }
+
+    if (!setup || !setup.code) { return; }
+    if (queue.length && !flushing && now - lastFlushTry > 20000) { flush(false); }
+    if (now - lastPing > 240000) { ping(); }
+    if (needConfig && canInterrupt(now)) { refreshConfig(false); }
+    if (needReload && canInterrupt(now) && navigator.onLine !== false) {
+      var lastReload = load("reloadAt", 0);
+      if (now - lastReload > 600000) {
+        save("reloadAt", now);
+        window.location.reload();
+      }
+    }
+  }, 1000);
+
+  /* ---------- Start ---------- */
+
+  if ("serviceWorker" in navigator && (!LOCAL || /[?&]sw=1(&|$)/.test(window.location.search))) {
+    try { navigator.serviceWorker.register("sw.js").catch(function () { /* the page still works without it */ }); } catch (e) { /* same */ }
+  }
+  try { if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () { /* optional */ }); } } catch (e) { /* optional */ }
+
+  buildPeople();
+  if (setup && setup.brand) { state.brand = setup.brand; }
+  paintSync();
+  keepAwake();
+
+  if (link) {
+    beginSetup(link.code, link.brand, link.table);
+  } else if (!setup || !setup.code) {
+    state.screen = "code";
+    render(true);
+  } else if (!config) {
+    beginSetup(setup.code, setup.brandKey || "", setup.label || "", true);
+  } else {
+    goHome(false);
+    ping();
+    flush(false);
+    /* A tablet that was switched off overnight picks up any new names on its first check-in. */
+  }
+
+  window.DT_SOURCE_DEBUG = LOCAL ? { state: state, flush: flush, ping: ping, queue: function () { return queue; }, setup: function () { return setup; }, passive: function () { return passive; } } : undefined;
+})();
+</script>
+</body>
+</html>
