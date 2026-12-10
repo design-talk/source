@@ -1378,8 +1378,8 @@ function viewMaster(D) {
         reveal(fig, 1),
         reveal(h("h1", { class: "lede" }, "connections between designers and brands, ", h("em", null, "in one day.")), 2),
         reveal(h("p", { class: "small", style: { "margin-top": "14px", "max-width": "40ch" } }, "A connection is one designer leaving their details with one brand on its tablet." +
-          (F.entries > F.connections ? " " + fmt(F.entries) + " forms were sent in all: " + (F.entries - F.connections === 1 ? "1 was" : fmt(F.entries - F.connections) + " were") +
-            " a designer sending a second form to the same brand." : "")), 3),
+          (F.entries > F.connections ? " " + fmt(F.entries) + " forms were sent in all. " + (F.entries - F.connections === 1 ? "1 was a second form from a designer who had already sent one to that brand."
+            : fmt(F.entries - F.connections) + " were second forms from designers who had already sent one to that brand.") : "")), 3),
         REDUCE ? null : h("button", { class: "btn sm only-s", type: "button", onclick: () => theatre(D, null) }, icon(IC.play), "Replay the day")),
       kpiRow(kp)));
   watch(hero, () => cFig.to(F.connections));
