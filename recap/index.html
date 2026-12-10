@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Design Talk SOURCE: the day in numbers</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;--ink:#141414;--ink-soft:#4B5158;--mute:#6A727A;--line:#D9E0E6;--line-soft:#EBEFF3;--wash:#F4F7FA;
+  --blue:#C6DDF1;--blue-deep:#B3D0EA;--blue-faint:#E8F1F9;--blue-mid:#7FAFDB;--blue-ink:#1B5E9B;--blue-night:#12406C;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:"Questrial","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  --max:1180px;--pad:clamp(18px,4vw,40px);--bar:56px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+[hidden]{display:none !important}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px}
+
+/* ---------- top bar: translucent, content passes under it ---------- */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:var(--bar);
+  padding:8px var(--pad);padding-top:max(8px,env(safe-area-inset-top));
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.stuck{border-bottom-color:var(--line)}
+.mark{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.mark b{font-weight:400;color:var(--blue-ink)}
+.crumb{font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb a{text-decoration:none;border-bottom:1px solid var(--line)}
+.crumb a:hover{border-bottom-color:var(--ink)}
+.sp{flex:1}
+.acts{display:flex;gap:8px;align-items:center}
+.btn{font-size:14px;letter-spacing:.02em;line-height:1.2;padding:10px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  cursor:pointer;border-radius:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s,transform .1s ease-out;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--blue)}
+.btn.fill:hover{background:var(--ink)}
+.btn.quiet{border-color:transparent;padding-inline:10px}
+.btn.quiet:hover{background:var(--wash);color:var(--ink)}
+.btn.sm{font-size:13px;padding:7px 12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn svg{width:15px;height:15px;flex:none}
+.ribbon{position:relative;z-index:41;background:var(--ink);color:#fff;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 18px}
+.eyebrow i{font-style:normal;color:var(--blue-ink)}
+.figure{font-family:var(--font-display);font-weight:500;font-variant-numeric:lining-nums;font-size:clamp(6.5rem,23vw,17rem);
+  line-height:.84;letter-spacing:-.045em;margin:0 0 0 -.035em;display:block;white-space:nowrap}
+.lede{font-family:var(--font-display);font-weight:500;font-size:clamp(1.45rem,3.1vw,2.45rem);line-height:1.16;letter-spacing:-.015em;
+  margin-top:20px;max-width:24ch;text-wrap:balance}
+.lede em{font-style:italic}
+.small{font-size:14px;color:var(--ink-soft)}
+.fine{font-size:13px;color:var(--mute);line-height:1.45}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(36px,7vw,84px) 0 clamp(36px,6vw,72px);isolation:isolate}
+.hero .aura,.gate .aura{position:absolute;inset:-25% -12% 8%;z-index:-2;pointer-events:none;filter:blur(54px);
+  background:
+    radial-gradient(38% 46% at 16% 26%,rgba(198,221,241,.95),transparent 70%),
+    radial-gradient(34% 42% at 86% 16%,rgba(179,208,234,.72),transparent 70%),
+    radial-gradient(46% 50% at 64% 80%,rgba(198,221,241,.5),transparent 72%);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(3%,-3%,0) scale(1.08)}}
+.brandname{font-family:var(--font-display);font-weight:500;font-size:clamp(2.6rem,8.2vw,6.4rem);line-height:.98;letter-spacing:-.035em;
+  margin:0 0 clamp(18px,3vw,34px);text-wrap:balance;max-width:16ch}
+.hero-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,56px);align-items:end}
+.hero-grid .figure{font-size:clamp(5.5rem,17vw,12.5rem)}
+.hero-grid .lede{margin:0 0 .5em;max-width:20ch}
+@media screen and (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-grid .lede{margin-top:12px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);margin-top:clamp(30px,5vw,60px)}
+.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi{border-top:1px solid var(--ink);padding:14px 0 4px}
+.kpi b{display:block;font-family:var(--font-display);font-weight:500;font-variant-numeric:lining-nums;
+  font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.03em}
+.kpi b small{font-size:.5em;letter-spacing:0;margin-left:.08em}
+.kpi span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--ink-soft);max-width:24ch}
+@media (max-width:760px){.kpis,.kpis.three{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+.note{margin-top:clamp(26px,4vw,44px);border-left:2px solid var(--ink);padding:4px 0 4px 18px;max-width:60ch}
+.note p{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.4;white-space:pre-line}
+.note cite{display:block;margin-top:8px;font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- sections ---------- */
+.blk{padding:clamp(56px,9vw,116px) 0 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(22px,3vw,38px)}
+.sec-head .eyebrow{grid-column:1/-1;margin-bottom:4px}
+.sec-head h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4.1vw,3.1rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.sec-head p{color:var(--ink-soft);max-width:54ch;font-size:16px}
+.sec-head .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;align-items:start}.sec-head .tools{justify-content:flex-start;margin-top:8px}}
+[data-rv]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+[data-rv].in{opacity:1;transform:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,40px);margin-top:26px}
+.fact{border-top:1px solid var(--line);padding:12px 0 0}
+.fact b{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.15;font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.fact span{display:block;font-size:14px;color:var(--ink-soft);margin-top:4px}
+@media (max-width:640px){.facts{grid-template-columns:1fr;row-gap:14px}}
+
+/* ---------- charts ---------- */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font-body);fill:var(--mute);font-size:12px}
+.chart .axis{stroke:#C4CCD3;stroke-width:1}
+.chart .grid{stroke:var(--line-soft);stroke-width:1}
+.chart .sess{fill:var(--wash)}
+.chart .sesslab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mute)}
+.chart .area{fill:var(--blue-ink);opacity:.1}
+.chart .line{fill:none;stroke:var(--blue-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{fill:var(--blue-ink);stroke:#fff;stroke-width:2}
+.chart .col{fill:var(--blue-ink)}
+.chart .col.hot,.chart .col:hover{fill:var(--blue-night)}
+.chart .lab{fill:var(--ink);font-size:13px}
+.chart .cross{stroke:var(--ink);stroke-width:1;opacity:0;pointer-events:none}
+.chart .hit{fill:transparent}
+.chart .grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i,0)*28ms)}
+.chart.in .grow{transform:none}
+.chart .draw{transition:stroke-dashoffset 2s var(--ease-io)}
+.chart .fade{opacity:0;transition:opacity 1s ease .5s}
+.chart.in .fade{opacity:1}
+.chart .area.fade{transition-delay:.9s}
+.chart.in .area.fade{opacity:.1}
+.numbtn{margin-top:10px;font-size:13px;color:var(--ink-soft);background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;cursor:pointer}
+.numbtn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+table.nums{border-collapse:collapse;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+table.nums th,table.nums td{text-align:left;padding:5px 22px 5px 0;border-bottom:1px solid var(--line-soft);font-weight:400}
+table.nums th{color:var(--ink-soft);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+table.nums td:last-child,table.nums th:last-child{text-align:right;padding-right:0}
+.tip{position:fixed;z-index:120;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;padding:9px 12px;font-size:13px;line-height:1.35;
+  max-width:260px;box-shadow:0 12px 28px -14px rgba(20,20,20,.55);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip b{display:block;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:1.1;font-variant-numeric:lining-nums}
+.tip span{display:block;color:rgba(255,255,255,.74)}
+
+/* segmented control with a sprung thumb */
+.seg{position:relative;display:inline-flex;border:1px solid var(--ink);padding:2px;background:#fff}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:0;width:0;background:var(--blue);pointer-events:none}
+.seg button{position:relative;background:none;border:0;padding:7px 14px;font-size:13px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:transform .1s ease-out}
+.seg button:active{transform:scale(.96)}
+
+/* ranked bars */
+.lb{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.lb li{border-bottom:1px solid var(--line)}
+.lb a{display:grid;grid-template-columns:2em minmax(8ch,17rem) minmax(0,1fr) 1.3em;align-items:center;gap:0 14px;padding:11px 6px 11px 0;
+  text-decoration:none;transition:background .2s,transform .1s ease-out;-webkit-tap-highlight-color:transparent}
+.lb a:hover{background:var(--wash)}
+.lb a:active{transform:scale(.995)}
+.lb .rk{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.lb .nm{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .tr{display:flex;align-items:center;gap:10px;min-width:0}
+.lb .br{height:10px;background:var(--blue-ink);border-radius:0 3px 3px 0;width:0;min-width:2px;flex:none;transition:width 1.1s var(--ease-out);transition-delay:calc(var(--i,0)*24ms)}
+.lb .vl{font-variant-numeric:tabular-nums;font-size:15px}
+.lb .go{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;color:var(--blue-ink)}
+.lb a:hover .go,.lb a:focus-visible .go{opacity:1;transform:none}
+.lb li.zero .nm,.lb li.zero .vl{color:var(--mute)}
+.lb li.zero .br{background:#C4CCD3}
+@media (max-width:640px){
+  .lb a{grid-template-columns:1.6em minmax(0,1fr) 1.2em;grid-template-areas:"rk nm go" ". tr tr";row-gap:7px;padding:12px 2px 13px 0}
+  .lb .rk{grid-area:rk}.lb .nm{grid-area:nm;font-size:16px}.lb .tr{grid-area:tr}.lb .go{grid-area:go;opacity:.6;transform:none}
+}
+
+/* heat grid */
+.heat{display:grid;gap:2px;align-items:center;font-size:13px}
+.heat .hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;color:var(--ink-soft)}
+.heat .hh{font-size:11px;color:var(--mute);white-space:nowrap;padding-bottom:4px;letter-spacing:.04em}
+.heat .hc{height:20px;background:var(--wash);border-radius:1px;opacity:0;transition:opacity .6s ease;transition-delay:calc(var(--c,0)*26ms)}
+.heat.in .hc{opacity:1}
+.heat .hc:hover,.heat .hc:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+.scale{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--mute)}
+.scale i{display:block;width:150px;height:8px;background:linear-gradient(90deg,#E8F1F9,#B9D4EC,#7FAFDB,#3478B4,#1B5E9B,#12406C)}
+@media (max-width:640px){.heat{font-size:11.5px}.heat .hc{height:15px}.heat .hl{padding-right:6px}}
+
+/* meter list */
+.q{padding:22px 0 20px;border-top:1px solid var(--line)}
+.q:first-child{border-top-color:var(--ink)}
+.q .qn{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.q h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.25;margin-bottom:12px;max-width:40ch}
+.mt{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr) 7.5ch;gap:6px 18px;align-items:center;padding:6px 0}
+.mt .ml{font-size:16px;line-height:1.3}
+.mt .tk{height:10px;background:var(--blue-faint);border-radius:0 3px 3px 0}
+.mt .fl{display:block;height:100%;background:var(--blue-ink);border-radius:0 3px 3px 0;width:0;transition:width 1.3s var(--ease-out);transition-delay:calc(var(--i,0)*90ms)}
+.mt .mv{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right}
+.mt .mv small{color:var(--mute);font-size:13px;margin-left:6px}
+.mt.none .ml,.mt.none .mv{color:var(--mute)}
+.mt.none .tk{background:var(--wash)}.mt.none .fl{background:#B4BDC6}
+@media (max-width:700px){.mt{grid-template-columns:minmax(0,1fr) 7.5ch}.mt .ml{grid-column:1/-1}}
+
+/* people */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.pc{border:1px solid var(--ink);padding:18px 18px 14px;background:#fff;display:flex;flex-direction:column;gap:4px;
+  transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.pc:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(20,20,20,.45)}
+.pc .po{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pc .pn{font-family:var(--font-display);font-weight:500;font-size:22px;line-height:1.15;margin-top:2px}
+.pc .pf{color:var(--ink-soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.chip{font-size:12px;letter-spacing:.03em;padding:3px 9px;background:var(--blue);line-height:1.4}
+.chip.o{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-soft)}
+.pc .pp{font-size:14px;color:var(--ink-soft)}
+.pc .pa{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px}
+.lnk{color:var(--blue-ink);text-decoration:none;border-bottom:1px solid rgba(27,94,155,.35);overflow-wrap:anywhere}
+.lnk:hover{border-bottom-color:var(--blue-ink)}
+.find{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.find input{font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--ink);border-radius:0;min-width:0;flex:1 1 240px;max-width:380px;background:#fff}
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--ink)}
+table.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;text-align:left;padding:12px 16px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.tbl th button:hover{color:var(--ink)}
+.tbl td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.tbl td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .nm{font-size:16px}
+.tbl .fm{display:block;color:var(--ink-soft);font-size:14px}
+.tbl .chips{margin:0}
+.tbl tr.off{display:none}
+.empty{padding:22px 0;color:var(--ink-soft);border-top:1px solid var(--ink)}
+@media (max-width:760px){
+  .tbl thead{display:none}
+  .tbl tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tbl td{display:block;border:0;padding:2px 0}
+  .tbl td.t{font-size:13px}
+  .tbl td:empty{display:none}
+}
+
+/* dark band */
+.band{background:var(--ink);color:#fff;margin-top:clamp(56px,9vw,116px);padding:clamp(48px,8vw,104px) 0;position:relative;overflow:hidden}
+.band .eyebrow{color:var(--blue)}
+.band h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.9rem,4.1vw,3.1rem);line-height:1.06;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
+.band p.sub{color:rgba(255,255,255,.72);max-width:56ch;margin-top:16px;font-size:16px}
+.band .kpi{border-top-color:rgba(255,255,255,.35)}
+.band .kpi b{color:var(--blue)}
+.band .kpi span{color:rgba(255,255,255,.72)}
+.band .spark{margin-top:clamp(26px,4vw,46px)}
+.band .spark svg{display:block;width:100%;height:auto}
+.quote{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.8vw,2.1rem);line-height:1.3;max-width:30ch;text-wrap:balance}
+.quote + .fine{color:rgba(255,255,255,.6);margin-top:14px}
+
+/* organiser pieces */
+.org{background:var(--wash);border-bottom:1px solid var(--line);font-size:14px}
+.org .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.org b{font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;color:var(--blue-ink)}
+.org textarea{font:inherit;font-size:14px;width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--ink);border-radius:0;resize:vertical;background:#fff}
+.org .grow{flex:1 1 100%}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 clamp(16px,3vw,36px);border-top:1px solid var(--ink)}
+.lk{border-bottom:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lk .ln{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .ls{font-size:13px;color:var(--mute)}
+.lk .la{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin-top:2px}
+.lk button.lnk{background:none;border:0;border-bottom:1px solid rgba(27,94,155,.35);padding:0;cursor:pointer;font-size:14px}
+.callout{border:1px solid var(--ink);padding:16px 18px;margin-top:18px;max-width:72ch;font-size:15px}
+.callout b{font-weight:400;font-family:var(--font-display);font-size:18px}
+.why{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.why li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:4px 24px}
+.why li b{font-weight:400;font-size:17px}
+.why li span{color:var(--ink-soft);font-size:15px}
+@media (max-width:640px){.why li{grid-template-columns:1fr}}
+
+/* gate and plain states */
+.gate{min-height:calc(100vh - var(--bar));display:grid;place-items:center;padding:40px var(--pad);position:relative;overflow:hidden;isolation:isolate}
+.gate .card{max-width:520px;width:100%}
+.gate h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin-bottom:14px}
+.gate form{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.gate input[type=password]{font:inherit;padding:12px 14px;border:1px solid var(--ink);border-radius:0;flex:1 1 240px;min-width:0;background:rgba(255,255,255,.8)}
+.gate .err{border:1px solid #B5473A;background:#FBEFEC;padding:10px 14px;margin-top:12px;font-size:15px}
+.load{min-height:70vh;display:grid;place-items:center;text-align:center}
+.load p.big{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.foot{padding:clamp(48px,7vw,88px) 0 calc(36px + env(safe-area-inset-bottom));color:var(--mute);font-size:13px;line-height:1.5}
+.foot .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.foot p{max-width:70ch}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;font-size:14px;z-index:130;opacity:0;
+  transition:opacity .25s,transform .35s var(--ease-out);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- the replay ---------- */
+.th{position:fixed;inset:0;z-index:100;background:#0D0E10;color:#fff;display:flex;flex-direction:column;opacity:0;transition:opacity .45s ease;overflow:hidden}
+.th.on{opacity:1}
+.th .th-top{display:flex;align-items:center;gap:14px;padding:14px var(--pad);padding-top:max(14px,env(safe-area-inset-top))}
+.th .mark{color:#fff}.th .mark b{color:var(--blue)}
+.th .btn{border-color:rgba(255,255,255,.5);color:#fff}
+.th .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.th .th-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);padding:0 var(--pad) 8px;align-items:center;max-width:1400px;width:100%;margin:0 auto}
+.th .clock{font-family:var(--font-display);font-weight:500;font-size:clamp(3.2rem,9vw,7.5rem);line-height:.95;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.th .clock small{font-size:.32em;letter-spacing:.12em;margin-left:.3em;color:var(--blue)}
+.th .sess{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);min-height:1.5em;margin-bottom:10px}
+.th .tally{display:flex;gap:clamp(18px,4vw,48px);margin-top:clamp(16px,3vw,34px);flex-wrap:wrap}
+.th .tally div{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;min-width:9ch}
+.th .tally b{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,4.6vw,3.6rem);line-height:1;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em}
+.th .tally span{font-size:13px;color:rgba(255,255,255,.7)}
+.th .race{list-style:none;margin:0;padding:0;align-self:center;position:relative}
+.th .race li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:12px;align-items:center;height:30px;will-change:transform}
+.th .race .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;color:rgba(255,255,255,.86)}
+.th .race .tr{display:flex;align-items:center;gap:8px;min-width:0}
+.th .race .br{height:9px;background:var(--blue);border-radius:0 3px 3px 0;width:0;min-width:1px;flex:none}
+.th .race .vl{font-size:13px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.86)}
+.th .tick{list-style:none;margin:0;padding:0;align-self:center;height:min(56vh,440px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  -webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.th .tick li{padding:9px 0;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:14px;align-items:baseline;animation:tickin .7s var(--ease-out) both}
+.th .tick li time{font-size:12px;letter-spacing:.08em;color:var(--blue);font-variant-numeric:tabular-nums;min-width:7.2ch}
+.th .tick li b{font-family:var(--font-display);font-weight:500;font-size:clamp(1.05rem,2.2vw,1.5rem)}
+.th .tick li span{color:rgba(255,255,255,.6);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes tickin{from{opacity:0;transform:translateY(16px)}}
+.th .th-line{padding:0 var(--pad) max(16px,env(safe-area-inset-bottom));max-width:1400px;width:100%;margin:0 auto}
+.th .th-line svg{display:block;width:100%;height:auto}
+.th .th-line .axis{stroke:rgba(255,255,255,.25)}
+.th .th-line text{fill:rgba(255,255,255,.55);font-size:11px;font-family:var(--font-body)}
+.th .th-line .area{fill:var(--blue);opacity:.16}
+.th .th-line .line{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}
+.th .th-line .ghost{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+.th .th-line .head{stroke:#fff;stroke-width:1}
+.th .done{position:absolute;inset:auto 0 22%;text-align:center;font-family:var(--font-display);font-style:italic;font-size:clamp(1.2rem,3vw,2rem);opacity:0;transition:opacity .8s;pointer-events:none}
+@media (max-width:820px){
+  .th .th-main{grid-template-columns:1fr;align-content:center;gap:18px}
+  .th .race li{height:26px;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr)}
+  .th .race .nm{font-size:12.5px}
+  .th .tick{height:34vh}
+}
+
+/* ---------- motion and device preferences ---------- */
+@media (hover:none){.lb .go{opacity:.6;transform:none}}
+@media (pointer:coarse){.btn{min-height:44px}.seg button{min-height:40px}.lk .la{gap:10px 18px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;transition-delay:0s !important}
+  [data-rv]{opacity:1;transform:none}
+  .btn:active,.seg button:active,.lb a:active{transform:none}
+}
+@media (prefers-reduced-transparency:reduce){.bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--line:#7C8A95;--mute:#3B444C;--ink-soft:#2A3138}.bar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:var(--ink)}}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar .hide-s{display:none}
+  .mark{letter-spacing:.14em;font-size:11px}
+  .btn{padding:9px 12px}
+}
+
+/* ---------- paper: Save as PDF ---------- */
+@page{size:letter;margin:13mm 13mm 15mm}
+@media print{
+  :root{--pad:0px}
+  html,body{background:#fff}
+  body{font-size:10.5pt;overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.ribbon,.org,.tip,.toast,.th,.numbtn,.find,.no-print,.lb .go,.foot .screen{display:none !important}
+  .wrap{max-width:none}
+  [data-rv]{opacity:1 !important;transform:none !important}
+  .hero{padding:0 0 18pt;overflow:visible}
+  .hero .aura{animation:none;inset:-10% -5% 20%;opacity:.8}
+  .figure{font-size:92pt}
+  .hero-grid .figure{font-size:76pt}
+  .brandname{font-size:40pt;margin-bottom:12pt}
+  .lede{font-size:17pt}
+  .kpis{margin-top:20pt;gap:0 18pt;grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .kpis.three{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .kpi b{font-size:25pt}.kpi span{font-size:9pt}
+  .blk{padding-top:26pt}
+  .sec-head{grid-template-columns:minmax(0,5fr) minmax(0,7fr) !important;margin-bottom:12pt;break-after:avoid}
+  .sec-head h2{font-size:21pt}.sec-head p{font-size:9.5pt}
+  .eyebrow{font-size:7.5pt;margin-bottom:8pt}
+  .chart,.q,.pc,.fact,.kpi,.lb li,.tbl tr,.why li,.lk,.facts,.note,.callout{break-inside:avoid}
+  .lb a{padding:5pt 0;grid-template-columns:2em minmax(8ch,15rem) minmax(0,1fr) !important;grid-template-areas:none !important}
+  .lb .rk,.lb .nm,.lb .tr{grid-area:auto !important}
+  .lb .nm{font-size:10.5pt}.lb .vl{font-size:9.5pt}.lb .br{height:7pt}
+  .heat{font-size:8pt}.heat .hc{height:11pt;opacity:1 !important}
+  .mt{padding:3pt 0;grid-template-columns:minmax(0,20rem) minmax(0,1fr) 7.5ch !important}
+  .mt .ml{font-size:10.5pt;grid-column:auto !important}.mt .mv{font-size:9.5pt}
+  .q{padding:11pt 0 9pt}.q h3{font-size:12.5pt;margin-bottom:6pt}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8pt}
+  .pc{padding:10pt 10pt 8pt;box-shadow:none !important;transform:none !important}
+  .pc .pn{font-size:13pt}.pc .pf,.pc .pp,.pc .pa{font-size:8.5pt}.chip{font-size:7.5pt;padding:2pt 5pt}
+  .tbl-wrap{overflow:visible}
+  table.tbl{font-size:8.6pt}
+  .tbl thead{display:table-header-group !important}
+  .tbl tr{display:table-row !important;padding:0 !important}
+  .tbl tr.off{display:table-row !important}
+  .tbl td{display:table-cell !important;padding:5pt 8pt 5pt 0 !important;border-bottom:1px solid var(--line) !important}
+  .tbl th{padding:6pt 8pt 5pt 0;font-size:7pt}
+  .tbl .nm{font-size:9.5pt}.tbl .fm{font-size:8.4pt}
+  .lnk{border-bottom:0}
+  .band{margin-top:26pt;padding:22pt 18pt;break-inside:avoid;background:var(--wash) !important;color:var(--ink) !important;border-top:1px solid var(--ink)}
+  .band .eyebrow{color:var(--ink-soft)}.band h2{font-size:21pt}
+  .band p.sub,.band .kpi span,.quote + .fine{color:var(--ink-soft) !important}
+  .band .kpi{border-top-color:var(--ink)}.band .kpi b{color:var(--ink)}
+  .band .spark path.a{fill:var(--blue) !important;opacity:.6 !important}.band .spark path.l{stroke:var(--blue-ink) !important}
+  .quote{font-size:15pt}
+  .facts{margin-top:12pt}.fact b{font-size:13pt}.fact span{font-size:9pt}
+  .foot{padding:18pt 0 0;font-size:8pt}
+  .only-screen{display:none !important}
+  body:not(.pdf-people) .people-sec{display:none !important}
+  a[href]{text-decoration:none}
+}
+/* when the page is asked to stand still (files made on the organisers' PC) */
+.static *,.static *::before,.static *::after{animation:none !important;transition:none !important}
+@media (max-width:640px){.hide-s{display:none}}
+.hours{position:relative;height:1.4em;font-size:11px;color:rgba(255,255,255,.55);margin-top:6px}
+.hours span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.hours span:first-child{transform:none}
+.spark path.a{fill:var(--blue);opacity:.16}
+.spark path.l{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke}
+.th .done.on{opacity:1}
+.th .race li{position:absolute;left:0;right:0;top:0;transition:transform .6s var(--ease-out),opacity .45s ease}
+.th .race .br{transition:width .5s var(--ease-out)}
+.th .th-top .sp{flex:1}
+.th .th-left{min-width:0}
+.th .lead{font-family:var(--font-display);font-size:clamp(1.1rem,2.2vw,1.6rem);letter-spacing:-.01em;margin-bottom:clamp(10px,2vw,22px);color:rgba(255,255,255,.86)}
+.foot .screen{flex-basis:100%}
+.foot .lnk{background:none;border:0;border-bottom:1px solid currentColor;padding:0;color:inherit;font:inherit;cursor:pointer}
+@media print{
+  .chart .grow{transform:none !important;transition:none !important}
+  .chart .fade{opacity:1 !important;transition:none !important}
+  .chart .area.fade{opacity:.1 !important}
+  .chart .line{stroke-dasharray:none !important;stroke-dashoffset:0 !important;transition:none !important}
+  .lb .br,.mt .fl{transition:none !important}
+  .chart .cross,.chart .hit{display:none}
+}
+.gate .aura{inset:-10%;z-index:-1}
+.gate label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.msg{min-height:70vh;display:grid;place-items:center;padding:40px var(--pad)}
+.msg div{max-width:34rem}
+.msg h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* the day's shape beside the headline */
+h1,h2,h3,.fact b,.lede,.quote,.pc .pn,.callout b{font-variant-numeric:lining-nums}
+.hero-top{position:relative}
+.shape{position:absolute;z-index:-1;pointer-events:none;left:55%;right:calc((100% - 100vw)/2);top:4%;bottom:0;border-bottom:1px solid var(--line);
+  clip-path:inset(-40px 100% -40px 0);transition:clip-path 2.4s var(--ease-io) .2s}
+.hero.in .shape{clip-path:inset(-40px 0 -40px 0)}
+.shape svg{display:block;width:100%;height:100%}
+.shape path.a{fill:url(#silg)}
+.shape path.l{fill:none;stroke:var(--blue-ink);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.7}
+.shape .pk{position:absolute;width:0;height:0}
+.shape .pk i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue-ink);box-shadow:0 0 0 2px #fff}
+.shape .pk b{position:absolute;bottom:13px;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:400;font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.shape .pk.r b{transform:none;left:auto;right:-6px}
+.shape .t0,.shape .t1{position:absolute;top:100%;margin-top:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.shape .t0{left:0}.shape .t1{right:16px}
+.shape.soft{left:calc((100% - 100vw)/2);top:auto;height:78%;border-bottom:0;opacity:.6}
+.shape.soft path.l{display:none}
+@media screen and (max-width:900px){
+  .shape{left:calc((100% - 100vw)/2);top:auto;height:46%;border-bottom:0;opacity:.55}
+  .shape path.l,.shape .pk,.shape .t0,.shape .t1{display:none}
+}
+/* dark band: words on the left, a short list on the right */
+.band .split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.band .mini-h{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.band .mini{list-style:none;margin:0;padding:0}
+.band .mini li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr) 4ch;gap:14px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px}
+.band .mini li span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band .mini .tk{display:block;height:8px}
+.band .mini i{display:block;height:100%;background:var(--blue);border-radius:0 3px 3px 0;width:0;transition:width 1.1s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+.band .mini b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.band .split{grid-template-columns:1fr}}
+@media print{
+  .shape{clip-path:none !important;right:0;left:55%}
+  .shape.soft{left:0}
+  .shape .t1{right:0}
+  .band .mini li{border-top-color:var(--line)}
+  .band .mini i{background:var(--blue-ink);transition:none !important}
+  .band .mini-h{color:var(--ink-soft)}
+}
+.org .org-acts{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}
+.org .org-note{flex:1 1 100%;display:flex;gap:10px;align-items:flex-end}
+.org .org-note textarea{min-height:0;flex:1}
+@media (max-width:640px){.org .org-note{flex-direction:column;align-items:stretch}}
+.q .qb{margin-top:8px}
+.only-s{display:none}
+@media (max-width:640px){.btn.only-s{display:inline-flex;margin-top:18px}}
+@media print{.only-s{display:none !important}}
+.print-foot{display:none}
+@media print{
+  .hero .aura{display:none}
+  .sec-head .tools{display:none}
+  .heat .hide-s{display:none}
+  .lb a{padding:3.4pt 0}
+  table.tbl{table-layout:fixed;width:100%}
+  .tbl th:nth-child(1){width:17%}.tbl th:nth-child(2){width:28%}.tbl th:nth-child(3){width:27%}.tbl th:nth-child(4){width:19%}.tbl th:nth-child(5){width:9%}
+  .tbl td{overflow-wrap:anywhere}
+  .foot{display:none}
+  .tail{break-inside:avoid}
+  .print-foot{display:block;margin-top:9pt;font-size:7.6pt;color:var(--mute);line-height:1.45}
+  .q .qb{font-size:8.5pt}
+}
+@media print{
+  .sec-head{break-inside:avoid}
+  .blk{padding-top:22pt}
+  .tbl th{white-space:normal;letter-spacing:.06em;vertical-align:bottom}
+}
+.th .tick li time{white-space:nowrap;flex:none}
+.th .tick li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.th .tick li span{min-width:0;flex:1 1 0}
+@media (max-width:640px){
+  .th .th-top{gap:8px}
+  .th .th-top .mark{display:none}
+  .th .th-top .sp{display:none}
+  .th .th-top .btn{flex:1;justify-content:center;min-height:44px}
+  .th .tick li{flex-wrap:wrap;row-gap:0;column-gap:12px}
+  .th .tick li span{flex:1 1 100%;padding-left:calc(7.2ch + 12px);font-size:13px}
+  .btn.only-s{min-height:44px}
+}
+@media print{
+  .band{margin-top:18pt;padding:15pt 16pt 14pt}
+  .band h2{max-width:none}
+  .band p.sub{margin-top:6pt;font-size:9.5pt;max-width:none}
+  .band .spark{margin-top:8pt}
+  .band .spark svg{height:50pt}
+  .band .kpis{margin-top:10pt}
+  .band .kpi b{font-size:19pt}
+  .band .qbox{margin-top:12pt !important}
+  .band .quote{font-size:13pt;max-width:none}
+  .quote + .fine{margin-top:3pt}
+  .band .split{gap:14pt}
+}
+@media print{
+  .band.bb .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:18pt;align-items:start}
+  .band.bb .eyebrow{grid-column:1 / -1}
+  .band.bb h2{grid-column:1;grid-row:2}
+  .band.bb p.sub{grid-column:1;grid-row:3}
+  .band.bb .spark{grid-column:2;grid-row:2 / span 2;margin-top:0;align-self:end}
+  .band.bb .kpis{grid-column:1 / -1}
+  .band.bb .qbox{grid-column:1 / -1}
+}
+@media print{
+  .band .hours span{color:var(--mute) !important}
+  .band{padding:13pt 16pt 12pt}
+  .band.bb .wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12pt}
+  .band.bb .eyebrow{margin-bottom:5pt}
+  .band.bb h2{grid-column:1 / -1;grid-row:2;font-size:18pt}
+  .band.bb p.sub{grid-column:1 / span 5;grid-row:3;align-self:end;margin-top:5pt}
+  .band.bb .spark{grid-column:6 / -1;grid-row:3;align-self:end}
+  .band.bb .spark svg{height:40pt}
+  .band.bb .kpis{grid-column:1 / span 7;grid-row:4;margin-top:9pt}
+  .band.bb .qbox{grid-column:8 / -1;grid-row:4;align-self:end;margin-top:9pt !important}
+  .band.bb .quote{font-size:11.5pt;line-height:1.25}
+  .print-foot{margin-top:7pt}
+}
+@media screen and (max-width:760px){.kpis.three > :last-child:nth-child(odd){grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<div class="ribbon" id="ribbon" hidden>Made-up test data, for looking at the design only</div>
+<header class="bar" id="bar">
+  <a class="mark" id="home" href="#/">Design Talk <b>SOURCE</b></a>
+  <span class="crumb" id="crumb"></span>
+  <span class="sp"></span>
+  <div class="acts" id="acts"></div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="load"><div><p class="eyebrow">Design Talk SOURCE</p><p class="big pulse">Opening the day.</p></div></div>
+</main>
+<footer class="foot" id="foot" hidden></footer>
+<div class="tip" id="tip" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">This page needs JavaScript to show the results.</p></noscript>
+<script src="../config.js"></script>
+<script>
+(function () {
+"use strict";
+
+/* ---------- where the data comes from (same rules as the other SOURCE pages) ---------- */
+const CFG = window.DT_SOURCE || {};
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const LIVE = !LOCAL || /[?&]api=live(&|$)/.test(location.search);
+const API = LIVE ? CFG.api : "http://127.0.0.1:8769/rest/v1/rpc/";
+const KEY = LIVE ? CFG.key : "local-test";
+const PRE = window.__RECAP_PRELOAD || null;   /* only set when the organisers' files are made on their own PC */
+const STATIC = /[?&]static=1(&|$)/.test(location.search) || !!(PRE && PRE.still);
+const REDUCE = STATIC || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NAME = "dtsource.admin";
+const TZ = "America/Toronto";
+if (STATIC) document.documentElement.classList.add("static");
+
+/* ---------- small helpers ---------- */
+const $ = (q, r) => (r || document).querySelector(q);
+const SVGNS = "http://www.w3.org/2000/svg";
+function put(el, attrs, kids) {
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "text") el.textContent = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") { for (const p in v) el.style.setProperty(p, v[p]); }
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(4)) {
+    if (c == null || c === false || c === "") continue;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+/* Everything on the page is built with these two. Text always goes in as text, never as markup,
+   so nothing a designer typed on a tablet can turn into code here. */
+const h = (tag, attrs, ...kids) => put(document.createElement(tag), attrs, kids);
+const s = (tag, attrs, ...kids) => put(document.createElementNS(SVGNS, tag), attrs, kids);
+
+const nf = new Intl.NumberFormat("en-CA");
+const fmt = n => nf.format(n);
+const pct = x => Math.round(x * 100) + "%";
+const plural = (n, one, many) => fmt(n) + " " + (n === 1 ? one : (many || one + "s"));
+const num = (a, b) => a - b;
+function clock(m) {
+  m = Math.round(m);
+  const hh = Math.floor(m / 60) % 24, mm = m % 60;
+  return ((hh + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + " " + (hh < 12 ? "AM" : "PM");
+}
+const hourName = m => { const hh = Math.floor(m / 60) % 24; return ((hh + 11) % 12 + 1) + (hh < 12 ? " AM" : " PM"); };
+const span = (m, step) => clock(m) + " to " + clock(m + step);
+
+const partsFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+function tor(d) {
+  const o = {};
+  for (const p of partsFmt.formatToParts(d)) o[p.type] = p.value;
+  const H = +o.hour % 24;
+  return { day: o.year + "-" + o.month + "-" + o.day, y: +o.year, mo: +o.month, d: +o.day, H: H, M: +o.minute, S: +o.second, mins: H * 60 + (+o.minute), secs: +o.second };
+}
+const longDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(d);
+const shortDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, month: "long", day: "numeric", year: "numeric" }).format(d);
+const stamp = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, month: "short", day: "numeric" }).format(d).replace(".", "") + ", " + clock(tor(d).mins);
+/* Excel's day number for a Toronto wall-clock time, so times sort and filter properly in the spreadsheet. */
+const serial = tp => Date.UTC(tp.y, tp.mo - 1, tp.d, tp.H, tp.M, tp.S) / 86400000 + 25569;
+
+function upper(arr, t) { let lo = 0, hi = arr.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] <= t) lo = mid + 1; else hi = mid; } return lo; }
+function niceStep(top) { for (const st of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000]) if (top / st <= 4) return st; return top; }
+function niceTop(v) { const st = niceStep(Math.max(1, v)); return Math.max(st, Math.ceil(v / st) * st); }
+const r1 = v => Math.round(v * 10) / 10;
+
+/* ---------- motion: a spring you can interrupt (damping ratio + response) ---------- */
+const active = new Set(); let raf = 0, lastT = 0, instant = false;
+const finals = new Set();   /* ways to put every counting number at its final value at once (for paper) */
+function frame(t) { const dt = Math.min(.25, Math.max(.001, (t - lastT) / 1000)); lastT = t; for (const sp of [...active]) sp.step(dt); raf = active.size ? requestAnimationFrame(frame) : 0; }
+class Spring {
+  constructor(x, o, on) { this.x = x; this.t = x; this.v = 0; this.on = on; this.eps = o.eps || .001; this.k = Math.pow(2 * Math.PI / (o.response || .35), 2); this.c = 2 * (o.damping == null ? 1 : o.damping) * Math.sqrt(this.k); }
+  to(t) { this.t = t; if (REDUCE || instant) return this.jump(t); active.add(this); if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } return this; }
+  jump(x) { this.x = this.t = x; this.v = 0; active.delete(this); this.on(x); return this; }
+  step(dt) {
+    const n = Math.ceil(dt / .004), hh = dt / n;
+    for (let i = 0; i < n; i++) { this.v += (-this.k * (this.x - this.t) - this.c * this.v) * hh; this.x += this.v * hh; }
+    if (Math.abs(this.x - this.t) < this.eps && Math.abs(this.v) < this.eps * 30) { this.x = this.t; this.v = 0; active.delete(this); }
+    this.on(this.x);
+  }
+}
+/* A number that counts up to its value. */
+function counter(el, o) {
+  o = o || {};
+  const dec = o.dec || 0, tail = o.tail || "";
+  const show = x => { el.firstChild.nodeValue = dec ? x.toFixed(dec) : fmt(Math.round(x)); };
+  el.textContent = ""; el.append(document.createTextNode("0"));
+  if (tail) el.append(h("small", { text: tail }));
+  const sp = new Spring(0, { response: o.response || 1.15, damping: 1, eps: dec ? .004 : .3 }, show);
+  return { to: v => sp.to(v), jump: v => sp.jump(v) };
+}
+/* Things come in as they are scrolled to, once. */
+const seen = REDUCE || !("IntersectionObserver" in window) ? null : new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { seen.unobserve(e.target); waiting.delete(e.target); e.target.classList.add("in"); const f = e.target.__in; if (f) { e.target.__in = null; f(); } }
+}, { rootMargin: "0px 0px -7% 0px", threshold: .06 });
+function reveal(el, i, fn) {
+  el.setAttribute("data-rv", "");
+  if (i) el.style.setProperty("--i", i);
+  return watch(el, fn);
+}
+const waiting = new Set();
+function watch(el, fn) {
+  if (!seen) { el.classList.add("in"); if (fn) fn(); }
+  else { el.__in = fn || null; waiting.add(el); seen.observe(el); }
+  return el;
+}
+/* Brings in everything that has not been scrolled to yet (before printing). */
+function revealAll() {
+  for (const el of [...waiting]) {
+    waiting.delete(el);
+    if (!el.isConnected || el.classList.contains("in")) continue;
+    if (seen) seen.unobserve(el);
+    el.classList.add("in"); const f = el.__in; if (f) { el.__in = null; f(); }
+  }
+}
+
+/* ---------- one tooltip for the whole page ---------- */
+const tipEl = $("#tip");
+function tipShow(x, y, big, lines) {
+  tipEl.textContent = "";
+  put(tipEl, null, [big != null ? h("b", { text: big }) : null, [].concat(lines || []).map(t => t ? h("span", { text: t }) : null)]);
+  tipEl.classList.add("on");
+  const r = tipEl.getBoundingClientRect(), pad = 10;
+  let left = x + 14, top = y - r.height - 12;
+  if (left + r.width > innerWidth - pad) left = x - r.width - 14;
+  if (left < pad) left = pad;
+  if (top < pad) top = y + 18;
+  tipEl.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+}
+const tipHide = () => tipEl.classList.remove("on");
+function tipOn(el, fn) {
+  const go = e => { const v = fn(e); if (v) tipShow(e.clientX, e.clientY, v[0], v[1]); else tipHide(); };
+  el.addEventListener("pointerenter", go); el.addEventListener("pointermove", go);
+  el.addEventListener("pointerleave", tipHide); el.addEventListener("pointercancel", tipHide);
+  el.addEventListener("focus", () => { const v = fn(null), r = el.getBoundingClientRect(); if (v) tipShow(r.left + r.width / 2, r.top, v[0], v[1]); });
+  el.addEventListener("blur", tipHide);
+  return el;
+}
+addEventListener("scroll", tipHide, { passive: true });
+
+let toastT = 0;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+async function copyText(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = h("textarea", { style: { position: "fixed", opacity: "0" } }); ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e2) { /* nothing more to try */ }
+    ta.remove();
+  }
+  toast(done || "Copied");
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = h("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const fileSafe = t => String(t).replace(/[^A-Za-z0-9 +&().,'-]+/g, " ").replace(/ +/g, " ").trim();
+
+/* A smooth line through the points that never overshoots them. */
+function smooth(pts) {
+  const n = pts.length;
+  if (!n) return "";
+  if (n < 3) return "M" + pts.map(p => r1(p[0]) + "," + r1(p[1])).join("L");
+  const dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
+  let d = "M" + r1(pts[0][0]) + "," + r1(pts[0][1]);
+  for (let i = 0; i < n - 1; i++) {
+    const k = dx[i] / 3;
+    d += "C" + r1(pts[i][0] + k) + "," + r1(pts[i][1] + k * t[i]) + " " + r1(pts[i + 1][0] - k) + "," + r1(pts[i + 1][1] - k * t[i + 1]) + " " + r1(pts[i + 1][0]) + "," + r1(pts[i + 1][1]);
+  }
+  return d;
+}
+/* One blue from light to dark, for "how much". */
+const RAMP = [[232, 241, 249], [185, 212, 236], [127, 175, 219], [52, 120, 180], [27, 94, 155], [18, 64, 108]];
+function ramp(t) {
+  t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
+  return "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(",") + ")";
+}
+/* Draws a chart at the width it has, and again when that width changes. */
+const charts = new Set();
+function mount(host, draw) {
+  let w = 0;
+  const run = force => {
+    const now = printing ? PRINT_W : Math.round(host.getBoundingClientRect().width);
+    if (!now || (now === w && !force)) return;
+    w = now; host.textContent = ""; draw(now, host);
+  };
+  host.__run = run; charts.add(host);
+  if ("ResizeObserver" in window) new ResizeObserver(() => run(false)).observe(host);
+  requestAnimationFrame(() => run(false));
+  return host;
+}
+let printing = false;
+const PRINT_W = 700;
+function redrawAll() { for (const c of [...charts]) { if (!c.isConnected) charts.delete(c); else c.__run(true); } }
+
+/* ---------- a small Excel writer ----------
+   The workbook is made here in the browser, so the names and contact details never pass
+   through anybody else's script or server. Text is always stored as text (never as a formula). */
+const XL = (function () {
+  const enc = new TextEncoder();
+  const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {
+    const parts = [], cen = []; let off = 0;
+    const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    for (const f of files) {
+      const nm = enc.encode(f.name), data = enc.encode(f.text), sum = crc(data), n = data.length;
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, tm, true); lh.setUint16(12, dt, true); lh.setUint32(14, sum, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true);
+      lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), nm, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, tm, true); ch.setUint16(14, dt, true); ch.setUint32(16, sum, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true);
+      ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+      cen.push(new Uint8Array(ch.buffer), nm);
+      off += 30 + nm.length + n;
+    }
+    let size = 0; for (const c of cen) size += c.length;
+    const eo = new DataView(new ArrayBuffer(22));
+    eo.setUint32(0, 0x06054b50, true); eo.setUint16(8, files.length, true); eo.setUint16(10, files.length, true); eo.setUint32(12, size, true); eo.setUint32(16, off, true);
+    return new Blob(parts.concat(cen, [new Uint8Array(eo.buffer)]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  const xe = v => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = n => { let out = ""; n++; while (n > 0) { const r = (n - 1) % 26; out = String.fromCharCode(65 + r) + out; n = Math.floor((n - 1) / 26); } return out; };
+  const BAD = "[]:*?/" + String.fromCharCode(92);
+  function name(text, used) {
+    let base = Array.from(String(text)).map(c => BAD.includes(c) ? " " : c).join("").replace(/ +/g, " ").trim().slice(0, 31) || "Sheet";
+    if (base[0] === "'") base = base.slice(1) || "Sheet";
+    let out = base, n = 2;
+    while (used.has(out.toLowerCase())) { const tail = " (" + n + ")"; out = base.slice(0, 31 - tail.length) + tail; n++; }
+    used.add(out.toLowerCase());
+    return out;
+  }
+  /* Styles by number: 0 plain, 1 heading row, 2 title, 3 wrapped text, 4 whole number, 5 percent, 6 date and time, 7 small note, 8 bold, 9 time. */
+  const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="mmm d, h:mm AM/PM"/><numFmt numFmtId="165" formatCode="h:mm AM/PM"/></numFmts>' +
+    '<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="18"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF5E666E"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFC6DDF1"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left/><right/><top/><bottom style="thin"><color rgb="FF141414"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  function sheet(sh, first) {
+    const out = []; let maxC = 1;
+    sh.rows.forEach((row, ri) => {
+      if (!row) return;
+      const cells = [];
+      row.forEach((c, ci) => {
+        let v = c, st = 0;
+        if (c && typeof c === "object") { v = c.v; st = c.s || 0; }
+        if (v == null || v === "") { if (st) { cells.push('<c r="' + col(ci) + (ri + 1) + '" s="' + st + '"/>'); maxC = Math.max(maxC, ci + 1); } return; }
+        const ref = ' r="' + col(ci) + (ri + 1) + '"' + (st ? ' s="' + st + '"' : "");
+        if (typeof v === "number" && isFinite(v)) cells.push("<c" + ref + "><v>" + v + "</v></c>");
+        else cells.push("<c" + ref + ' t="inlineStr"><is><t xml:space="preserve">' + xe(v) + "</t></is></c>");
+        maxC = Math.max(maxC, ci + 1);
+      });
+      if (cells.length) out.push('<row r="' + (ri + 1) + '">' + cells.join("") + "</row>");
+    });
+    const cols = (sh.cols || []).map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join("");
+    const pane = sh.freeze ? '<pane ySplit="' + sh.freeze + '" topLeftCell="A' + (sh.freeze + 1) + '" activePane="bottomLeft" state="frozen"/>' : "";
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:' + col(maxC - 1) + Math.max(1, sh.rows.length) + '"/>' +
+      '<sheetViews><sheetView workbookViewId="0"' + (first ? ' tabSelected="1"' : "") + ">" + pane + '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' +
+      (cols ? "<cols>" + cols + "</cols>" : "") + "<sheetData>" + out.join("") + "</sheetData>" +
+      (sh.filter ? '<autoFilter ref="' + sh.filter + '"/>' : "") +
+      '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  }
+  function make(sheets) {
+    const used = new Set(), names = sheets.map(x => name(x.name, used));
+    const ns = "http://schemas.openxmlformats.org/";
+    const files = [
+      { name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="' + ns + 'package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        sheets.map((x, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("") + "</Types>" },
+      { name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + ns + 'package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="' + ns + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: "xl/workbook.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="' + ns + 'spreadsheetml/2006/main" xmlns:r="' + ns + 'officeDocument/2006/relationships">' +
+        "<bookViews><workbookView/></bookViews><sheets>" + names.map((n, i) => '<sheet name="' + xe(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join("") + "</sheets></workbook>" },
+      { name: "xl/_rels/workbook.xml.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + ns + 'package/2006/relationships">' +
+        sheets.map((x, i) => '<Relationship Id="rId' + (i + 1) + '" Type="' + ns + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join("") +
+        '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + ns + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { name: "xl/styles.xml", text: STYLES },
+    ].concat(sheets.map((x, i) => ({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", text: sheet(x, i === 0) })));
+    return zip(files);
+  }
+  /* A plain table: heading row, rows under it, frozen heading, filter arrows. "top" rows sit above it. */
+  function table(nameText, heads, rows, widths, top) {
+    const pre = top || [], all = pre.concat([heads.map(v => ({ v: v, s: 1 }))], rows), hr = pre.length + 1;
+    return { name: nameText, rows: all, cols: widths, freeze: hr, filter: "A" + hr + ":" + col(heads.length - 1) + Math.max(hr, all.length) };
+  }
+  return { make: make, table: table };
+})();
+
+/* ---------- the day ---------- */
+const SESSIONS = [
+  { s: "First Look", n: "First Look breakfast (8:30)", a: 495, b: 600 },
+  { s: "10:00", n: "10:00 session", a: 600, b: 690 },
+  { s: "11:30", n: "11:30 session", a: 690, b: 780 },
+  { s: "1:00", n: "1:00 session", a: 780, b: 870 },
+  { s: "2:30", n: "2:30 session", a: 870, b: 960 },
+  { s: "4:00", n: "4:00 session", a: 960, b: 1050 },
+  { s: "After Hours", n: "After Hours (5:30)", a: 1050, b: 1170 },
+];
+const sessionOf = m => { for (const x of SESSIONS) if (m >= x.a && m < x.b) return x; return null; };
+
+async function call(fn, body) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const res = await fetch(API + fn, { method: "POST", headers: { "Content-Type": "application/json", "apikey": KEY }, body: JSON.stringify(body || {}), signal: ctl.signal, cache: "no-store" });
+    if (res.status === 404) return { ok: false, missing: true };
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
+/* The moment the designer pressed Send, unless the tablet's clock is clearly wrong. Same rule as the spreadsheet export. */
+function whenOf(l, day) {
+  const got = l.received_at ? new Date(l.received_at) : null, tab = l.tablet_time ? new Date(l.tablet_time) : null;
+  if (tab && got && +tab <= +got + 600e3) {
+    if (+tab >= +got - 36 * 3600e3) return tab;
+    /* a tablet that stayed offline and sent its entries days later: its own clock still says when the designer pressed Send */
+    if (day && +tab >= +got - 30 * 86400e3 && tor(tab).day === day) return tab;
+  }
+  return got || tab || new Date();
+}
+
+/* What one person's answers say, in the few terms every brand's questions share. */
+function signals(p) {
+  const f = { neu: false, existing: false, pres: false, noacct: false, link: false, yes: [] };
+  for (const a of p.answers) {
+    const q = String(a.q || ""), v = a.a == null ? "" : String(a.a);
+    if (!v) continue;
+    if (a.t === "choice") {
+      if (/already work with/i.test(v)) f.existing = true;
+      else if (/set up an account|new relationship/i.test(v)) f.neu = true;
+      else if (/presentation/i.test(v)) f.pres = true;
+    } else if (a.t === "yesno") {
+      if (/^do you have an account/i.test(q)) { if (v === "No") f.noacct = true; else if (v === "Yes") f.existing = true; }
+      else if (/set up an account/i.test(q)) { if (v === "Yes") f.neu = true; }
+      else if (v === "Yes") f.yes.push(q);
+    } else if (a.t === "tick") {
+      if (/set up an account/i.test(q)) f.neu = true; else f.yes.push(q);
+    } else if (a.t === "link") f.link = true;
+  }
+  return f;
+}
+
+function questions(S) {
+  const qs = [];
+  S.items.forEach(it => {
+    if (it.t === "choice") qs.push({ t: "choice", q: (it.o || []).join(" / "), opts: (it.o || []).slice() });
+    else if (it.t === "yesno") qs.push({ t: "yesno", q: it.q || "", opts: ["Yes", "No"] });
+    else if (it.t === "tick") qs.push({ t: "tick", q: it.q || "", opts: ["Yes"] });
+    else if (it.t === "link") qs.push({ t: "link", q: it.q || "", opts: [] });
+  });
+  for (const p of S.people) for (const a of p.answers) {   /* an older wording some entries may still carry */
+    const q = String(a.q || "");
+    if (!q || qs.some(x => x.q === q)) continue;
+    qs.push({ t: a.t || "choice", q: q, opts: a.t === "yesno" ? ["Yes", "No"] : a.t === "tick" ? ["Yes"] : a.t === "choice" ? q.split(" / ") : [] });
+  }
+  for (const Q of qs) {
+    const cnt = new Map(); let blank = 0;
+    for (const p of S.people) {
+      const v = answerOf(p, Q.q);
+      if (!v) { blank++; continue; }
+      cnt.set(v, (cnt.get(v) || 0) + 1);
+      if (!Q.opts.includes(v)) Q.opts.push(v);
+    }
+    Q.rows = Q.opts.map(o => ({ label: o, n: cnt.get(o) || 0 }));
+    Q.blank = blank; Q.answered = S.people.length - blank;
+  }
+  return qs;
+}
+function answerOf(p, q) { const a = p.answers.find(x => String(x.q || "") === q); return a && a.a != null ? String(a.a) : ""; }
+
+function brandStats(D, b) {
+  const S = { key: b.key, name: b.name || b.key, items: Array.isArray(b.items) ? b.items : [], entries: 0 };
+  const map = new Map();
+  for (const r of D.rows) {
+    if (r.brand !== b.key) continue;
+    S.entries++;
+    let p = map.get(r.pk);
+    if (!p) { p = { pk: r.pk, entries: 0, projects: [], t0: r.t, email: "", phone: "" }; map.set(r.pk, p); }
+    p.entries++;
+    p.first = r.first; p.last = r.last; p.firm = r.firm; p.email = r.email || p.email; p.phone = r.phone || p.phone;
+    p.registered = r.registered; p.top = r.top; p.at = r.at; p.t = r.t; p.mins = r.mins; p.tp = r.tp; p.answers = r.answers;   /* the later answers win */
+    if (r.project && !p.projects.includes(r.project)) p.projects.push(r.project);
+  }
+  S.people = [...map.values()];
+  const all = JSON.stringify(S.items);
+  S.kind = /new relationship/i.test(all) ? "rel" : "acct";
+  S.asksNew = S.items.some(it => (it.t === "choice" && (it.o || []).some(o => /set up an account|new relationship/i.test(o))) ||
+    ((it.t === "yesno" || it.t === "tick") && /set up an account/i.test(it.q || "")));
+  for (const p of S.people) {
+    const f = p.f = signals(p);
+    p.name = (p.first + " " + p.last).trim() || "A designer";
+    p.score = (f.neu ? 3 : 0) + (p.projects.length ? 2 : 0) + (f.pres ? 2 : 0) + Math.min(2, f.yes.length) + (f.noacct && !f.neu ? 1 : 0);
+  }
+  S.n = S.people.length;
+  S.neu = S.people.filter(p => p.f.neu).length;
+  S.proj = S.people.filter(p => p.projects.length).length;
+  S.pres = S.people.filter(p => p.f.pres).length;
+  S.link = S.people.filter(p => p.f.link).length;
+  S.top = S.people.filter(p => p.top).length;
+  S.walk = S.people.filter(p => !p.registered).length;
+  S.qs = questions(S);
+  /* for brands whose questions are statements: the one most people said yes to */
+  S.best = null;
+  for (const Q of S.qs) {
+    if ((Q.t !== "yesno" && Q.t !== "tick") || /account/i.test(Q.q)) continue;
+    const y = (Q.rows.find(r => r.label === "Yes") || {}).n || 0;
+    if (y && (!S.best || y > S.best.n)) S.best = { q: Q.q, n: y };
+  }
+  S.t0s = S.people.map(p => p.t0).sort(num);
+  S.order = S.people.slice().sort((a, b) => b.score - a.score || a.t0 - b.t0);
+  S.order.forEach((p, i) => { p.rank = i + 1; });
+  return S;
+}
+function slots(times, d0, d1, step) {
+  const out = [];
+  for (let m = d0; m < d1; m += step) out.push({ m: m, n: 0 });
+  for (const t of times) { const i = Math.floor((t - d0) / step); if (i >= 0 && i < out.length) out[i].n++; }
+  return out;
+}
+function peakOf(bins) { let best = null; for (const b of bins) if (!best || b.n > best.n) best = b; return best && best.n ? best : null; }
+
+/* Turns what the server sent into the numbers every view uses. */
+function nameKey(first, last) { return (first + " " + last).toLowerCase().split(/[ \t\r\n]+/).filter(Boolean).join(" "); }
+function build(src) {
+  const start = new Date((src.event && src.event.starts_at) || Date.now()), st = tor(start);
+  const D = { mode: src.mode, level: src.level || "full", note: src.note || "", start: start, day: st.day, rows: [],
+    out: { tests: 0, voided: 0, offday: 0 }, stats: src.stats || null, links: src.links || null, linksOn: !!src.linksOn, made: src.now ? new Date(src.now) : new Date() };
+  for (const l of src.leads || []) {
+    if (l.is_test) { D.out.tests++; continue; }
+    if (l.voided) { D.out.voided++; continue; }
+    const at = l.at ? new Date(l.at) : whenOf(l, st.day), tp = tor(at);
+    if (tp.day !== st.day) { D.out.offday++; continue; }
+    const first = String(l.first_name || "").trim(), last = String(l.last_name || "").trim(), firm = String(l.firm || "").trim(), email = String(l.email || "").trim();
+    D.rows.push({ id: l.id, brand: l.brand_key || (src.brand && src.brand.key),
+      /* one person = the same email AND the same name. Two people who share an address stay two people, so no name is ever dropped from a brand's list. */
+      pk: l.p != null ? "p:" + l.p : (email ? "e:" + email.toLowerCase() + "|" + nameKey(first, last) : "n:" + (first + " " + last + " " + firm).toLowerCase()),
+      first: first, last: last, firm: firm, email: email, phone: String(l.phone || "").trim(), registered: !!l.registered, top: !!l.top_tier,
+      answers: Array.isArray(l.answers) ? l.answers : [], project: String(l.project || "").trim(), at: at, mins: tp.mins, t: tp.mins + tp.secs / 60, tp: tp });
+  }
+  D.rows.sort((a, b) => a.at - b.at);
+  const used = new Set(D.rows.map(r => r.brand));
+  const list = (src.brands || (src.brand ? [src.brand] : [])).filter(b => b && (b.active !== false || used.has(b.key)));
+  list.sort((a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(String(b.name)));
+  D.brands = list.map(b => brandStats(D, b));
+  D.byKey = new Map(D.brands.map(x => [x.key, x]));
+
+  if (src.mode === "brand") {
+    const fl = src.floor || {};
+    D.floor = { entries: fl.entries || 0, designers: fl.designers || 0, brands: fl.brands || 0, connections: fl.connections || 0,
+      bins15: (fl.slots || []).map(x => ({ m: x[0], n: x[1] })) };
+  } else {
+    const pairs = new Map(), ppl = new Map();
+    for (const r of D.rows) {
+      if (!D.byKey.has(r.brand)) continue;
+      const k = r.pk + "|" + r.brand;
+      if (!pairs.has(k)) pairs.set(k, r.t);
+      let p = ppl.get(r.pk);
+      if (!p) { p = { pk: r.pk, t0: r.t, brands: new Set(), email: "", phone: "", registered: false, top: false, projects: 0 }; ppl.set(r.pk, p); }
+      p.brands.add(r.brand); p.t1 = r.t; p.tp0 = p.tp0 || r.tp; p.tp1 = r.tp;
+      p.first = r.first || p.first || ""; p.last = r.last || p.last || ""; p.firm = r.firm || p.firm || "";
+      p.email = r.email || p.email; p.phone = r.phone || p.phone; p.registered = p.registered || r.registered; p.top = p.top || r.top;
+      if (r.project) p.projects++;
+    }
+    const people = [...ppl.values()];
+    people.forEach(p => { p.name = ((p.first || "") + " " + (p.last || "")).trim() || "A designer"; p.nb = p.brands.size; });
+    D.floor = { entries: D.rows.length, connections: pairs.size, designers: people.length, brands: D.brands.filter(b => b.n).length,
+      people: people, pairT: [...pairs.values()].sort(num), pplT: people.map(p => p.t0).sort(num) };
+    D.floor.bins15 = null;
+  }
+  /* The charts run from 8 AM to the half hour after the last entry (6:30 PM at least). */
+  const lastT = D.mode === "brand" ? Math.max(0, ...D.floor.bins15.map(b => b.m + 1), ...D.rows.map(r => r.t)) : Math.max(0, ...D.rows.map(r => r.t));
+  const firstT = D.mode === "brand" ? Math.min(480, ...D.floor.bins15.map(b => b.m)) : Math.min(480, ...D.rows.map(r => r.t));
+  D.d0 = Math.floor(firstT / 60) * 60;
+  D.d1 = Math.max(1110, Math.ceil((lastT + 1) / 30) * 30);
+  if (D.mode !== "brand") D.floor.bins15 = slots(D.floor.pairT, D.d0, D.d1, 15);
+  else D.floor.bins15 = slots(D.floor.bins15.flatMap(b => Array(b.n).fill(b.m)), D.d0, D.d1, 15);
+  return D;
+}
+
+/* ---------- charts (drawn by hand: one blue, thin marks, quiet axes) ---------- */
+function frameOf(svg, o, w, H, mt, ml, mr, ih, top) {
+  const iw = w - ml - mr, stp = niceStep(top), y = n => mt + ih - n / top * ih;
+  if (o.time) {
+    const x = m => ml + (m - o.time.d0) / (o.time.d1 - o.time.d0) * iw;
+    SESSIONS.forEach((ss, i) => {
+      const a = Math.max(ss.a, o.time.d0), b = Math.min(ss.b, o.time.d1);
+      if (b <= a) return;
+      if (i % 2 === 0) svg.append(s("rect", { class: "sess", x: r1(x(a)), y: mt - 22, width: r1(x(b) - x(a)), height: ih + 22 }));
+      if (x(b) - x(a) > (ss.s.length > 6 ? 88 : 46)) svg.append(s("text", { class: "sesslab", x: r1(x(a) + 6), y: mt - 8 }, ss.s));
+    });
+    const h0 = Math.ceil(o.time.d0 / 60) * 60, every = w < 560 ? 120 : 60;
+    for (let m = h0; m <= o.time.d1; m += 60) {
+      if ((m - h0) % every) continue;
+      svg.append(s("text", { x: r1(x(m)), y: H - 8, "text-anchor": m === o.time.d0 ? "start" : (m >= o.time.d1 ? "end" : "middle") }, hourName(m)));
+    }
+  }
+  for (let v = 0; v <= top + 1e-9; v += stp) {
+    svg.append(s("line", { class: v ? "grid" : "axis", x1: ml, x2: w - mr, y1: r1(y(v)), y2: r1(y(v)) }));
+    svg.append(s("text", { x: ml - 8, y: r1(y(v) + 4), "text-anchor": "end" }, v));
+  }
+  return y;
+}
+
+/* A line over the day, with the session blocks behind it. Hover or touch for any quarter hour. */
+function lineChart(o) {
+  const host = h("div", { class: "chart" });
+  let first = true;
+  mount(host, w => {
+    const narrow = w < 560, H = printing ? 250 : (narrow ? 240 : 330), mt = 34, mb = 28, ml = 34, mr = 10, iw = w - ml - mr, ih = H - mt - mb;
+    const top = niceTop(Math.max(1, ...o.bins.map(b => b.n)) * 1.1);
+    const svg = s("svg", { viewBox: "0 0 " + w + " " + H, role: "img", "aria-label": o.label });
+    const y = frameOf(svg, o, w, H, mt, ml, mr, ih, top);
+    const x = m => ml + (m - o.time.d0) / (o.time.d1 - o.time.d0) * iw, step = o.time.step;
+    const pts = [[x(o.time.d0), y(0)]].concat(o.bins.map(b => [x(b.m + step / 2), y(b.n)]), [[x(o.time.d1), y(0)]]);
+    const d = smooth(pts);
+    const line = s("path", { class: "line draw", d: d });
+    svg.append(s("path", { class: "area fade", d: d + "L" + r1(x(o.time.d1)) + "," + r1(y(0)) + "L" + r1(x(o.time.d0)) + "," + r1(y(0)) + "Z" }), line);
+    const pk = peakOf(o.bins);
+    if (pk) {
+      const px = x(pk.m + step / 2), py = y(pk.n), anchor = px < 120 ? "start" : (px > w - 120 ? "end" : "middle");
+      svg.append(s("circle", { class: "dot fade", cx: r1(px), cy: r1(py), r: 5 }));
+      svg.append(s("text", { class: "lab fade", x: r1(px), y: r1(py - 12), "text-anchor": anchor }, "Busiest: " + clock(pk.m) + ", " + fmt(pk.n)));
+    }
+    const cross = s("line", { class: "cross", y1: mt - 22, y2: mt + ih }), cdot = s("circle", { class: "dot", r: 5, opacity: 0 });
+    const hit = s("rect", { class: "hit", x: ml, y: mt - 22, width: iw, height: ih + 22 });
+    const at = e => {
+      const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * (w / r.width);
+      const i = Math.max(0, Math.min(o.bins.length - 1, Math.floor((mx - ml) / iw * o.bins.length)));
+      const b = o.bins[i], cx = x(b.m + step / 2);
+      cross.setAttribute("x1", r1(cx)); cross.setAttribute("x2", r1(cx)); cross.style.opacity = .35;
+      cdot.setAttribute("cx", r1(cx)); cdot.setAttribute("cy", r1(y(b.n))); cdot.setAttribute("opacity", 1);
+      tipShow(r.left + cx * (r.width / w), r.top + y(b.n) * (r.height / H), fmt(b.n), [o.unit(b.n), span(b.m, step)]);
+    };
+    hit.addEventListener("pointermove", at); hit.addEventListener("pointerdown", at);
+    hit.addEventListener("pointerleave", () => { cross.style.opacity = 0; cdot.setAttribute("opacity", 0); tipHide(); });
+    svg.append(cross, cdot, hit);
+    host.append(svg);
+    if (first && !REDUCE && line.getTotalLength) {
+      const len = line.getTotalLength();
+      line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
+      host.__play = () => { line.getBoundingClientRect(); line.style.strokeDashoffset = 0; host.__play = null; };
+      if (host.classList.contains("in")) host.__play();
+    }
+    first = false;
+  });
+  return watch(host, () => { if (host.__play) host.__play(); });
+}
+
+/* Thin columns: over the day (with the session blocks), or over a handful of named groups. */
+function colChart(o) {
+  const host = h("div", { class: "chart" });
+  mount(host, w => {
+    const narrow = w < 560, H = printing ? 172 : (o.height || (narrow ? 220 : 290)), mt = o.time ? 34 : 24, mb = 28, ml = 34, mr = 10, iw = w - ml - mr, ih = H - mt - mb;
+    const top = niceTop(Math.max(1, ...o.cols.map(c => c.n)) * 1.12);
+    const svg = s("svg", { viewBox: "0 0 " + w + " " + H, role: "img", "aria-label": o.label });
+    const y = frameOf(svg, o, w, H, mt, ml, mr, ih, top);
+    const n = o.cols.length, slot = iw / n, bw = Math.max(3, Math.min(24, slot - 2)), y0 = y(0);
+    o.cols.forEach((c, i) => {
+      const cx = ml + slot * (i + .5), yy = y(c.n), rr = Math.max(0, Math.min(3, bw / 2, y0 - yy));
+      let bar = null;
+      if (c.n) {
+        const a = r1(cx - bw / 2), b = r1(cx + bw / 2);
+        bar = s("path", { class: "col grow" + (c.hot ? " hot" : ""), style: { "--i": i },
+          d: "M" + a + "," + r1(y0) + "V" + r1(yy + rr) + "Q" + a + "," + r1(yy) + " " + r1(cx - bw / 2 + rr) + "," + r1(yy) + "H" + r1(cx + bw / 2 - rr) + "Q" + b + "," + r1(yy) + " " + b + "," + r1(yy + rr) + "V" + r1(y0) + "Z" });
+        svg.append(bar);
+      }
+      if (c.cap && c.n) svg.append(s("text", { class: "lab fade", x: r1(cx), y: r1(yy - 7), "text-anchor": "middle" }, c.capText || fmt(c.n)));
+      if (c.label) svg.append(s("text", { x: r1(cx), y: H - 8, "text-anchor": "middle" }, c.label));
+      const hit = s("rect", { class: "hit", x: r1(ml + slot * i), y: mt, width: r1(slot), height: ih + 2 });
+      tipOn(hit, () => [fmt(c.n), c.lines]);
+      if (bar) { hit.addEventListener("pointerenter", () => bar.classList.add("hot")); hit.addEventListener("pointerleave", () => { if (!c.hot) bar.classList.remove("hot"); }); }
+      svg.append(hit);
+    });
+    host.append(svg);
+  });
+  return watch(host);
+}
+
+/* The shape of the day beside (or softly behind) a headline. The chart further down has the numbers. */
+function shape(bins, d0, d1, step, marks) {
+  const W = 1000, H = 300, max = Math.max(1, ...bins.map(b => b.n));
+  const x = m => (m - d0) / (d1 - d0) * W, y = n => H - n / max * (H - 34);
+  const d = smooth([[0, H]].concat(bins.map(b => [x(b.m + step / 2), y(b.n)]), [[W, H]]));
+  const box = h("div", { class: "shape" + (marks ? "" : " soft"), "aria-hidden": "true" },
+    s("svg", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none" },
+      s("defs", null, s("linearGradient", { id: "silg", x1: 0, y1: 0, x2: 0, y2: 1 },
+        s("stop", { offset: "0", "stop-color": "#B3D0EA", "stop-opacity": ".85" }), s("stop", { offset: "1", "stop-color": "#C6DDF1", "stop-opacity": "0" }))),
+      s("path", { class: "a", d: d + "L" + W + "," + H + "L0," + H + "Z" }), s("path", { class: "l", d: d })));
+  const pk = marks ? peakOf(bins) : null;
+  if (pk) {
+    const px = x(pk.m + step / 2) / W * 100;
+    box.append(h("span", { class: "pk" + (px > 78 ? " r" : ""), style: { left: r1(px) + "%", top: r1(y(pk.n) / H * 100) + "%" } }, h("i"), h("b", { text: "Busiest at " + clock(pk.m) })),
+      h("span", { class: "t0", text: clock(d0) }), h("span", { class: "t1", text: clock(d1) }));
+  }
+  return box;
+}
+function spark(bins, d0, d1, step) {
+  const W = 1000, H = 150, max = Math.max(1, ...bins.map(b => b.n));
+  const x = m => (m - d0) / (d1 - d0) * W, y = n => H - 4 - n / max * (H - 16);
+  const d = smooth([[0, H - 4]].concat(bins.map(b => [x(b.m + step / 2), y(b.n)]), [[W, H - 4]]));
+  const hours = h("div", { class: "hours", "aria-hidden": "true" });
+  for (let m = Math.ceil(d0 / 120) * 120; m < d1; m += 120) hours.append(h("span", { style: { left: r1((m - d0) / (d1 - d0) * 100) + "%" } }, hourName(m)));
+  return h("div", { class: "spark" }, s("svg", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none", role: "img", "aria-label": "Connections across the whole floor through the day" },
+    s("path", { class: "a", d: d + "L" + W + "," + H + "L0," + H + "Z" }), s("path", { class: "l", d: d })), hours);
+}
+
+/* Every brand against every half hour. Darker means more designers. */
+function heatGrid(D) {
+  const step = 30, cols = [];
+  for (let m = D.d0; m < D.d1; m += step) cols.push(m);
+  const rows = D.brands.filter(b => b.n).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(b => ({ b: b, bins: slots(b.t0s, D.d0, D.d1, step) }));
+  const max = Math.max(1, ...rows.flatMap(r => r.bins.map(x => x.n)));
+  const el = h("div", { class: "heat", style: { "grid-template-columns": "minmax(84px,15rem) repeat(" + cols.length + ",minmax(5px,1fr))" } });
+  el.append(h("span"));
+  for (let i = 0; i < cols.length;) {
+    const m = cols[i], two = m % 60 === 0 && i + 1 < cols.length, hh = Math.floor(m / 60);
+    el.append(h("span", { class: "hh", style: two ? { "grid-column": "span 2" } : null }, m % 60 === 0 ? [String((hh + 11) % 12 + 1), h("span", { class: "hide-s" }, hh < 12 ? " AM" : " PM")] : ""));
+    i += two ? 2 : 1;
+  }
+  rows.forEach(r => {
+    el.append(h("span", { class: "hl", title: r.b.name }, r.b.name));
+    r.bins.forEach((x, ci) => {
+      const c = h("span", { class: "hc", style: { "--c": ci } });
+      if (x.n) c.style.background = ramp(x.n / max);
+      tipOn(c, () => [fmt(x.n), [r.b.name, span(x.m, step), x.n === 1 ? "designer" : "designers"]]);
+      el.append(c);
+    });
+  });
+  return { el: watch(el), max: max, rows: rows, step: step };
+}
+
+/* One question: a row per answer, each bar measured against everyone who connected with the brand. */
+function meterRow(label, n, total, i, none) {
+  const fl = h("i", { class: "fl", style: { "--i": i } });
+  const row = h("div", { class: "mt" + (none ? " none" : "") }, h("span", { class: "ml", text: label }), h("span", { class: "tk" }, fl),
+    h("span", { class: "mv" }, fmt(n), h("small", { text: total ? pct(n / total) : "" })));
+  row.__fill = () => { fl.style.width = (total ? n / total * 100 : 0) + "%"; };
+  return row;
+}
+function meters(Q, total, idx, count) {
+  const box = h("div", { class: "q" }, h("p", { class: "qn" }, "Asked on your tablet" + (count > 1 ? " · " + (idx + 1) + " of " + count : "")));
+  if (Q.t !== "choice") box.append(h("h3", { text: Q.q }));
+  const rows = Q.t === "tick" ? [{ label: "Ticked", n: (Q.rows[0] || {}).n || 0 }] : Q.rows;
+  rows.forEach((r, i) => box.append(meterRow(r.label, r.n, total, i)));
+  if (Q.blank) box.append(h("p", { class: "fine qb" }, Q.t === "tick" ? plural(Q.blank, "designer") + " did not tick this one."
+    : Q.blank === total ? (total === 1 ? "The designer left this one blank." : "All " + fmt(total) + " designers left this one blank.") : plural(Q.blank, "designer") + " left this one blank."));
+  return watch(box, () => box.querySelectorAll(".mt").forEach(r => r.__fill()));
+}
+/* Under each chart: the same numbers as a plain table, for anyone who would rather read them. */
+function withNumbers(chart, heads, rows) {
+  const tb = h("table", { class: "nums", hidden: true }, h("thead", null, h("tr", null, heads.map(t => h("th", { text: t })))),
+    h("tbody", null, rows.map(r => h("tr", null, r.map(c => h("td", { text: c }))))));
+  const btn = h("button", { class: "numbtn", type: "button", "aria-expanded": "false", onclick: () => {
+    tb.hidden = !tb.hidden; btn.textContent = tb.hidden ? "Show the numbers" : "Hide the numbers"; btn.setAttribute("aria-expanded", String(!tb.hidden)); } }, "Show the numbers");
+  return h("div", null, chart, btn, tb);
+}
+function segmented(labels, value, onChange) {
+  const thumb = h("span", { class: "thumb" }), el = h("div", { class: "seg", role: "group" }, thumb);
+  const sx = new Spring(0, { response: .32, damping: 1, eps: .05 }, v => { thumb.style.transform = "translateX(" + v + "px)"; });
+  const sw = new Spring(0, { response: .32, damping: 1, eps: .05 }, v => { thumb.style.width = v + "px"; });
+  const btns = labels.map(([key, text]) => h("button", { type: "button", "aria-pressed": String(key === value), onclick: () => { if (key === value) return; value = key; place(false); onChange(key); } }, text));
+  el.append(...btns);
+  function place(now) {
+    btns.forEach((b, i) => b.setAttribute("aria-pressed", String(labels[i][0] === value)));
+    const b = btns[labels.findIndex(l => l[0] === value)];
+    if (!b || !b.offsetWidth) return;
+    if (now) { sx.jump(b.offsetLeft); sw.jump(b.offsetWidth); } else { sx.to(b.offsetLeft); sw.to(b.offsetWidth); }
+  }
+  requestAnimationFrame(() => place(true));
+  if ("ResizeObserver" in window) new ResizeObserver(() => place(true)).observe(el);
+  return el;
+}
+/* Reordering rows without a jump: each row slides from where it was to where it now belongs. */
+function flip(list, mutate) {
+  const before = new Map([...list.children].map(el => [el, el.getBoundingClientRect().top]));
+  mutate();
+  if (REDUCE) return;
+  for (const el of list.children) {
+    const dy = (before.get(el) || 0) - el.getBoundingClientRect().top;
+    if (!dy) continue;
+    el.style.transition = "none"; el.style.transform = "translateY(" + dy + "px)";
+    el.getBoundingClientRect();
+    el.style.transition = "transform .7s cubic-bezier(.16,1,.3,1)"; el.style.transform = "";
+  }
+}
+
+/* ---------- shared pieces of a view ---------- */
+let ADMIN = "", DATA = null;
+const app = $("#app");
+const dot = " · ";
+function secHead(no, kicker, title, text, tools) {
+  return h("div", { class: "sec-head" }, h("p", { class: "eyebrow" }, no ? h("i", { text: no }) : null, no ? dot : null, kicker),
+    h("h2", { text: title }), tools ? h("div", { class: "tools" }, tools) : h("p", null, text));
+}
+function kpi(value, label, o) {
+  o = o || {};
+  const b = h("b"), c = counter(b, o);
+  const el = h("div", { class: "kpi" }, b, h("span", { text: label }));
+  el.__go = () => c.to(value); c.jump(REDUCE ? value : 0);
+  finals.add(() => c.jump(value));
+  return el;
+}
+function kpiRow(items, cls) {
+  const row = h("div", { class: "kpis" + (cls ? " " + cls : "") }, items);
+  return watch(row, () => items.forEach((k, i) => { if (REDUCE || instant) k.__go(); else setTimeout(k.__go, 140 * i); }));
+}
+function fact(big, small) { return h("div", { class: "fact" }, h("b", { text: big }), h("span", { text: small })); }
+function setBar(crumb, acts) { const c = $("#crumb"), a = $("#acts"); c.textContent = ""; a.textContent = ""; put(c, null, [crumb]); put(a, null, [acts]); }
+function setFoot(left, right) {
+  const f = $("#foot"); f.hidden = false; f.textContent = "";
+  f.append(h("div", { class: "wrap" }, h("p", { text: left }), h("p", { text: right }), footExtra ? footExtra() : null));
+}
+let footExtra = null;
+const icon = d => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": "1.5" }, s("path", { d: d }));
+const IC = { play: "M4.5 2.8v10.4l8.5-5.2z", down: "M8 2v8.5M4.2 7 8 10.8 11.8 7M2.5 13.5h11", page: "M4 1.8h5.2L12 4.6v9.6H4zM9 1.8v3h3" };
+const linkOf = (D, key) => (D.links || []).find(l => l.brand_key === key) || null;
+const linkUrl = l => location.origin + location.pathname + "#k=" + l.share_key;
+async function linkAction(D, action) {
+  let res = null;
+  try { res = await call("source_admin_brand_links", { p_admin: ADMIN, p_action: action }); } catch (e) { res = null; }
+  if (res && res.ok) { D.links = res.links; D.linksOn = true; return res; }
+  toast("That did not go through. Please try again.");
+  return null;
+}
+function linkStatus(l) {
+  if (!l) return "No link yet";
+  if (l.revoked) return "Link switched off";
+  const tail = l.level === "summary" ? ", numbers only" : "";
+  if (!l.opens) return "Link made, not opened yet" + tail;
+  return "Opened " + (l.opens === 1 ? "once" : fmt(l.opens) + " times") + ", last " + stamp(new Date(l.last_opened)) + tail;
+}
+function whyZero(D, b) {
+  const devs = ((D.stats && D.stats.devices) || []).filter(d => d.brand_key === b.key);
+  if (!devs.length) return "No tablet is set to this brand in the records. A tablet that was switched to another brand during the day shows under that brand instead.";
+  const last = devs.reduce((a, d) => new Date(d.last_seen) > new Date(a.last_seen) ? d : a), ls = new Date(last.last_seen), fs = new Date(last.first_seen);
+  const waiting = devs.reduce((a, d) => a + (d.queued || 0), 0);
+  if (ls < D.start) return "Its tablet last checked in on " + stamp(ls) + ", before the doors opened, and was not online during the event. If it was used offline, its entries are still on that tablet and will send by themselves the next time the page is opened on Wi-Fi.";
+  return "A device was set to this brand and online from " + stamp(fs) + " to " + stamp(ls) + ", but nothing was sent from it" + (waiting ? " (" + fmt(waiting) + " still waiting on it)." : " and nothing is waiting on it.");
+}
+
+/* ---------- the whole day (organisers) ---------- */
+function viewMaster(D) {
+  const F = D.floor;
+  document.title = "Design Talk SOURCE: the day in numbers";
+  const avg = F.designers ? F.connections / F.designers : 0;
+  const multi = F.people.filter(p => p.nb >= 2).length, most = Math.max(0, ...F.people.map(p => p.nb));
+  const neu = D.brands.reduce((a, b) => a + b.neu, 0), neuBrands = D.brands.filter(b => b.neu).length;
+  const projPairs = D.brands.reduce((a, b) => a + b.proj, 0), projPeople = F.people.filter(p => p.projects).length;
+  const pres = D.brands.reduce((a, b) => a + b.pres, 0);
+  const walk = F.people.filter(p => !p.registered).length, top = F.people.filter(p => p.top).length;
+  const rsvp = D.stats && D.stats.designers, time = { d0: D.d0, d1: D.d1, step: 15 };
+  const zero = D.brands.filter(b => !b.n);
+  const hidePeople = !!(PRE && PRE.nopeople);
+
+  setBar(null, [
+    REDUCE ? null : h("button", { class: "btn quiet hide-s", type: "button", onclick: () => theatre(D, null) }, icon(IC.play), "Replay the day"),
+    h("button", { class: "btn", type: "button", onclick: () => saveBlob(xlsxMaster(D), "SOURCE recap " + D.day + ".xlsx") }, icon(IC.down), "Excel"),
+    h("button", { class: "btn fill", type: "button", onclick: () => { paper(true); window.print(); } }, icon(IC.page), h("span", null, h("span", { class: "hide-s" }, "Save as "), "PDF")),
+  ]);
+
+  /* headline */
+  const fig = h("span", { class: "figure", role: "img", "aria-label": fmt(F.connections) + " connections" }), cFig = counter(fig, { response: 1.5 });
+  cFig.jump(REDUCE ? F.connections : 0); finals.add(() => cFig.jump(F.connections));
+  const kp = [
+    kpi(F.designers, "designers left their details with at least one brand"),
+    kpi(F.brands, F.brands === 1 ? "brand heard from them" : "brands heard from them"),
+    kpi(avg, "brands per designer, on average", { dec: 1 }),
+    kpi(projPairs, "times a designer named a project they are working on"),
+  ];
+  const hero = h("section", { class: "hero" }, h("div", { class: "aura" }),
+    h("div", { class: "wrap" },
+      h("div", { class: "hero-top" }, shape(F.bins15, D.d0, D.d1, 15, true),
+        reveal(h("p", { class: "eyebrow" }, "Design Talk SOURCE", dot, longDate(D.start)), 0),
+        reveal(fig, 1),
+        reveal(h("h1", { class: "lede" }, "connections between designers and brands, ", h("em", null, "in one day.")), 2),
+        reveal(h("p", { class: "small", style: { "margin-top": "14px", "max-width": "40ch" } }, "A connection is one designer leaving their details with one brand on its tablet." +
+          (F.entries > F.connections ? " " + fmt(F.entries) + " forms were sent in all: " + (F.entries - F.connections === 1 ? "1 was" : fmt(F.entries - F.connections) + " were") +
+            " a designer sending a second form to the same brand." : "")), 3),
+        REDUCE ? null : h("button", { class: "btn sm only-s", type: "button", onclick: () => theatre(D, null) }, icon(IC.play), "Replay the day")),
+      kpiRow(kp)));
+  watch(hero, () => cFig.to(F.connections));
+
+  /* the day */
+  const pk = peakOf(F.bins15);
+  const bySession = SESSIONS.map(ss => ({ ss: ss, n: F.pairT.filter(t => t >= ss.a && t < ss.b).length }));
+  const bestS = bySession.reduce((a, b) => b.n > a.n ? b : a, bySession[0]);
+  const half = slots(F.pairT, D.d0, D.d1, 30);
+  const day = h("section", { class: "blk" }, h("div", { class: "wrap" },
+    reveal(secHead("01", "The day", "When the floor was busiest", "Each point is a quarter of an hour. The shaded blocks are the sessions as they ran."), 0),
+    reveal(withNumbers(lineChart({ bins: F.bins15, time: time, label: "Connections through the day, by quarter hour", unit: n => n === 1 ? "connection" : "connections" }),
+      ["Half hour from", "Session", "Connections"], half.map(b => [clock(b.m), (sessionOf(b.m) || { n: "" }).n, fmt(b.n)])), 1),
+    reveal(h("div", { class: "facts" },
+      fact(bestS ? bestS.ss.n : "", "the busiest session, with " + plural(bestS ? bestS.n : 0, "connection")),
+      fact(F.pairT.length ? clock(Math.floor(F.pairT[0])) : "", "the first connection of the day"),
+      fact(F.pairT.length ? clock(Math.floor(F.pairT[F.pairT.length - 1])) : "", "the last one")), 2)));
+
+  /* the brands */
+  let measure = "n", shown = false;
+  const list = h("ol", { class: "lb" });
+  const rows = D.brands.map(b => {
+    const br = h("i", { class: "br" }), vl = h("span", { class: "vl" }), rk = h("span", { class: "rk" });
+    const a = h("a", { href: "#/b/" + encodeURIComponent(b.key) }, rk, h("span", { class: "nm", text: b.name }), h("span", { class: "tr" }, br, vl), h("span", { class: "go", "aria-hidden": "true" }, "→"));
+    tipOn(a, () => b.n ? [b.name, [plural(b.n, "designer"), b.asksNew ? plural(b.neu, "request") + " to start working together" : null, b.proj ? plural(b.proj, "project") + " named" : null]] : [b.name, ["No entries were recorded"]]);
+    return { b: b, li: h("li", { class: b.n ? null : "zero" }, a), br: br, vl: vl, rk: rk };
+  });
+  const val = r => measure === "neu" ? r.b.neu : measure === "proj" ? r.b.proj : r.b.n;
+  function rank(animate) {
+    const max = Math.max(1, ...rows.map(val));
+    const sorted = rows.slice().sort((x, y) => val(y) - val(x) || y.b.n - x.b.n || x.b.name.localeCompare(y.b.name));
+    const place = () => sorted.forEach(r => list.append(r.li));
+    if (animate) flip(list, place); else place();
+    sorted.forEach((r, i) => {
+      r.rk.textContent = String(i + 1); r.br.style.setProperty("--i", animate ? 0 : i);
+      r.vl.textContent = measure === "neu" && !r.b.asksNew ? "not asked" : fmt(val(r));
+      r.br.style.width = shown ? "calc((100% - 6.5ch) * " + (val(r) / max).toFixed(4) + ")" : "0";
+    });
+  }
+  rank(false);
+  watch(list, () => { shown = true; rank(false); });
+  const brandsSec = h("section", { class: "blk" }, h("div", { class: "wrap" },
+    reveal(secHead("02", "The brands", "Who designers connected with", null, [
+      h("span", { class: "small" }, "Rank by"),
+      segmented([["n", "Designers"], ["neu", "New accounts"], ["proj", "Projects named"]], measure, v => { measure = v; rank(true); })]), 0),
+    reveal(h("div", null, list, h("p", { class: "fine", style: { "margin-top": "12px" } },
+      "One designer counts once per brand. New accounts counts designers who asked to set up an account or start a new relationship. Choose a brand to open its page.")), 1)));
+
+  /* the floor, half hour by half hour */
+  const heat = heatGrid(D);
+  const heatSec = h("section", { class: "blk" }, h("div", { class: "wrap" },
+    reveal(secHead("03", "The floor", "Half hour by half hour", "Every brand against every half hour of the day. The darker the square, the more designers connected with that brand then."), 0),
+    reveal(h("div", null, withNumbers(heat.el, ["Brand", "Busiest half hour", "Designers then"],
+      heat.rows.map(r => { const p = peakOf(r.bins); return [r.b.name, p ? span(p.m, 30) : "", p ? fmt(p.n) : "0"]; })),
+      h("div", { class: "scale", "aria-hidden": "true" }, "1", h("i"), fmt(heat.max) + " designers in half an hour")), 1)));
+
+  /* the designers */
+  const dist = [];
+  for (let i = 1; i <= 9; i++) dist.push({ label: String(i), n: F.people.filter(p => p.nb === i).length });
+  dist.push({ label: "10+", n: F.people.filter(p => p.nb >= 10).length });
+  const tall = dist.reduce((a, b) => b.n > a.n ? b : a, dist[0]);
+  dist.forEach(c => { c.cap = c === tall; c.lines = [(c.n === 1 ? "designer" : "designers") + " connected with " + (c.label === "10+" ? "10 or more brands" : c.label === "1" ? "1 brand" : c.label + " brands")]; });
+  const designers = h("section", { class: "blk" }, h("div", { class: "wrap" },
+    reveal(secHead("04", "The designers", "How far each designer went", "How many brands each designer left their details with. Read left to right: one brand, two brands, and so on."), 0),
+    reveal(withNumbers(colChart({ cols: dist, label: "Designers by the number of brands they connected with", height: 260 }), ["Brands", "Designers"], dist.map(c => [c.label, fmt(c.n)])), 1),
+    reveal(h("div", { class: "facts" },
+      fact(F.designers ? pct(multi / F.designers) : "0%", "connected with two or more brands (" + fmt(multi) + " of " + fmt(F.designers) + ")"),
+      fact(fmt(most) + (most === 1 ? " brand" : " brands"), "the most by one designer"),
+      fact(fmt(F.designers - walk) + " + " + fmt(walk), "were on the RSVP list" + (rsvp ? " of " + fmt(rsvp) : "") + ", plus designers added at a booth")), 2)));
+
+  /* what they asked for */
+  const bk = [
+    kpi(neuBrands, neuBrands === 1 ? "brand received at least one of those requests" : "brands received at least one of those requests"),
+    kpi(projPairs, "times a designer named a project, " + plural(projPeople, "designer") + " in all"),
+    pres ? kpi(pres, pres === 1 ? "request for a presentation" : "requests for a presentation") : null,
+    kpi(top, top === 1 ? "designer on the top tier list took part" : "designers on the top tier list took part"),
+  ].filter(Boolean);
+  const asked = D.brands.filter(b => b.neu).sort((a, b) => b.neu - a.neu || a.name.localeCompare(b.name)).slice(0, 6);
+  const askedMax = Math.max(1, ...asked.map(b => b.neu));
+  const mini = h("ol", { class: "mini" }, asked.map((b, i) => h("li", null, h("span", { text: b.name }), h("span", { class: "tk" }, h("i", { style: { "--i": i } })), h("b", { text: fmt(b.neu) }))));
+  watch(mini, () => mini.querySelectorAll("i").forEach((el, i) => { el.style.width = (asked[i].neu / askedMax * 100).toFixed(2) + "%"; }));
+  const band = h("section", { class: "band" }, h("div", { class: "wrap" },
+    h("div", { class: "split" },
+      h("div", null,
+        reveal(h("p", { class: "eyebrow" }, "What designers asked for"), 0),
+        reveal(h("h2", null, fmt(neu) + (neu === 1 ? " request" : " requests") + " to start working together."), 1),
+        reveal(h("p", { class: "sub" }, "Each one is a designer telling a brand they want to set up an account or begin a new relationship. Every request is on that brand's page, with the designer's details."), 2)),
+      asked.length ? reveal(h("div", null, h("p", { class: "mini-h" }, "The brands designers asked for most"), mini), 2) : null),
+    kpiRow(bk, bk.length === 3 ? "three" : "")));
+
+  /* brand pages and links */
+  const linksBox = h("div");
+  function drawLinks() {
+    linksBox.textContent = "";
+    const have = D.brands.filter(b => b.n), missing = have.filter(b => !linkOf(D, b.key));
+    if (!D.linksOn) linksBox.append(h("p", { class: "callout", style: { margin: "0 0 20px" } }, h("b", null, "Private links are not switched on yet. "),
+      "Until they are, open a brand's page from here and send its PDF or Excel file by email."));
+    else if (missing.length) linksBox.append(h("p", { style: { margin: "0 0 20px" } }, h("button", { class: "btn fill", type: "button", onclick: async e => {
+      e.currentTarget.disabled = true;
+      const res = await linkAction(D, { do: "create", brands: missing.map(b => b.key) });
+      if (res) toast(plural(res.made, "link") + " made"); drawLinks(); } },
+      "Make a private link for " + (missing.length === have.length ? "every brand" : plural(missing.length, "more brand")))));
+    linksBox.append(h("div", { class: "links" }, D.brands.map(b => {
+      const l = linkOf(D, b.key);
+      return h("div", { class: "lk" }, h("span", { class: "ln", text: b.name }),
+        h("span", { class: "ls" }, b.n ? plural(b.n, "designer") + (D.linksOn ? dot + linkStatus(l) : "") : "No entries"),
+        h("span", { class: "la" }, h("a", { class: "lnk", href: "#/b/" + encodeURIComponent(b.key) }, "Open page"),
+          l && !l.revoked ? h("button", { class: "lnk", type: "button", onclick: () => copyText(linkUrl(l), "Link for " + b.name + " copied") }, "Copy link") : null));
+    })));
+  }
+  drawLinks();
+  const pagesSec = h("section", { class: "blk only-screen" }, h("div", { class: "wrap" },
+    reveal(secHead("05", "Brand pages", "A page for every brand", "What its designers said, who to start with, the full list, and an Excel and PDF of its own. A private link shows a brand its own page and nothing else."), 0),
+    reveal(linksBox, 1)));
+
+  /* people (names): on screen for organisers, left out of the PDF unless asked for */
+  const busy = F.people.slice().sort((a, b) => b.nb - a.nb || a.t0 - b.t0).slice(0, 15);
+  const inc = h("input", { type: "checkbox", onchange: e => document.body.classList.toggle("pdf-people", e.currentTarget.checked) });
+  const peopleSec = hidePeople ? null : h("section", { class: "blk people-sec" }, h("div", { class: "wrap" },
+    reveal(secHead("06", "The people", "The most connected designers", "The fifteen designers who left their details with the most brands. Everyone is in the Excel file."), 0),
+    reveal(h("div", null,
+      h("p", { class: "small no-print", style: { margin: "0 0 12px" } }, h("label", null, inc, " Include this list when saving as PDF (it has names in it)")),
+      h("div", { class: "tbl-wrap" }, h("table", { class: "tbl" },
+        h("thead", null, h("tr", null, ["Designer", "Brands", "Projects named", "On the RSVP list", "Top tier"].map(t => h("th", { text: t })))),
+        h("tbody", null, busy.map(p => h("tr", null,
+          h("td", null, h("span", { class: "nm", text: p.name }), h("span", { class: "fm", text: p.firm })),
+          h("td", { class: "t", text: fmt(p.nb) }), h("td", { class: "t", text: p.projects ? fmt(p.projects) : "" }),
+          h("td", { class: "t", text: p.registered ? "Yes" : "Added at a booth" }), h("td", { class: "t", text: p.top ? "Yes" : "" }))))))), 1)));
+
+  const zeroSec = zero.length ? h("section", { class: "blk only-screen" }, h("div", { class: "wrap" },
+    reveal(secHead(hidePeople ? "06" : "07", "For the record", zero.length === 1 ? "One brand has no entries" : fmt(zero.length) + " brands have no entries", "What the tablets' own check-ins say about each one. Nothing is stuck on the server."), 0),
+    reveal(h("ul", { class: "why" }, zero.map(b => h("li", null, h("b", { text: b.name }), h("span", { text: whyZero(D, b) })))), 1))) : null;
+
+  const left = "One designer counts once per brand, with their latest answers. Times are Toronto time. " + fmt(F.entries) + " entries were counted" +
+    (F.entries !== F.connections ? " (" + plural(F.entries - F.connections, "designer") + " sent their details to the same brand twice)" : "") + ". Left out: " +
+    plural(D.out.tests, "test") + (D.out.voided ? ", " + fmt(D.out.voided) + " set aside" : "") + (D.out.offday ? ", " + fmt(D.out.offday) + " made outside the event day" : "") + ".";
+  const right = "Design Talk SOURCE" + dot + "organisers only" + dot + "read " + stamp(D.made);
+  const tail = h("div", { class: "tail" }, band, h("div", { class: "wrap" }, h("p", { class: "print-foot", text: left + " " + right })));
+  app.replaceChildren(...[hero, day, brandsSec, heatSec, designers, tail, pagesSec, peopleSec, zeroSec].filter(Boolean));
+  setFoot(left, right);
+}
+
+/* ---------- one brand ---------- */
+function reasons(S, p) {
+  const out = [];
+  if (p.f.neu) out.push(S.kind === "rel" ? "New relationship" : "Wants an account");
+  if (p.projects.length) out.push("Named a project");
+  if (p.f.pres) out.push("Asked for a presentation");
+  return out;
+}
+/* A faithful list of what one designer tapped, in the brand's own wording. */
+function saidLines(S, p) {
+  const out = [];
+  for (const Q of S.qs) {
+    const v = answerOf(p, Q.q);
+    if (!v) continue;
+    if (Q.t === "choice" || Q.t === "link") out.push(v);
+    else if (Q.t === "tick") out.push(Q.q);
+    else out.push(Q.q + ": " + v);
+  }
+  return out;
+}
+const okEmail = e => /^[A-Za-z0-9._+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(e || "");
+const telOf = p => { const d = String(p || "").replace(/[^0-9+]/g, ""); return d.replace(/[^0-9]/g, "").length >= 7 ? d : ""; };
+function contact(p) {
+  const tel = telOf(p.phone);
+  return [okEmail(p.email) ? h("a", { class: "lnk", href: "mailto:" + encodeURI(p.email), text: p.email }) : (p.email ? h("span", { text: p.email }) : null),
+    p.phone ? (tel ? h("a", { class: "lnk", href: "tel:" + tel, text: p.phone }) : h("span", { text: p.phone })) : null];
+}
+
+function orgStrip(D, S, redraw) {
+  const l = linkOf(D, S.key), act = action => async () => { if (await linkAction(D, action)) redraw(); };
+  const wrap = h("div", { class: "wrap" }, h("b", null, "Organiser view"), h("span", null, "This is the page " + S.name + " will see."));
+  const silent = S.n ? S.qs.filter(Q => !Q.answered && (Q.rows.length || Q.blank)) : [];
+  if (silent.length) wrap.append(h("span", { class: "small", style: { flex: "1 1 100%" } },
+    (silent.length === 1 ? "One question on this tablet was left blank by every designer, so it is not on their page: " : "These questions were left blank by every designer, so they are not on their page: ") +
+    silent.map(Q => "\u201C" + Q.q + "\u201D").join("; ") + ". The Excel file keeps the column."));
+  if (!D.linksOn) wrap.append(h("span", { class: "small" }, "Private links are not switched on yet. Save this page as a PDF or an Excel file to send it."));
+  else if (!l) wrap.append(h("button", { class: "btn sm fill", type: "button", onclick: act({ do: "create", brands: [S.key] }) }, "Make a private link"));
+  else {
+    let armed = 0;
+    const renew = h("button", { class: "btn sm", type: "button", onclick: async () => {
+      if (Date.now() - armed > 5000) { armed = Date.now(); renew.textContent = "Sure? The old link stops working"; setTimeout(() => { renew.textContent = "New link"; }, 5000); return; }
+      if (await linkAction(D, { do: "renew", brand: S.key })) redraw(); } }, "New link");
+    const ta = h("textarea", { maxlength: "600", rows: "2", placeholder: "A line from you at the top of their page (optional). Your own words.", "aria-label": "A line from you at the top of their page" });
+    ta.value = l.note || "";
+    wrap.append(h("span", { class: "small", text: linkStatus(l) }),
+      h("div", { class: "org-acts" },
+        l.revoked ? null : h("button", { class: "btn sm fill", type: "button", onclick: () => copyText(linkUrl(l), "Link for " + S.name + " copied") }, "Copy link"),
+        h("button", { class: "btn sm", type: "button", onclick: act({ do: "level", brand: S.key, level: l.level === "full" ? "summary" : "full" }) }, l.level === "full" ? "Hide names on their page" : "Show names on their page"),
+        h("button", { class: "btn sm", type: "button", onclick: act({ do: l.revoked ? "restore" : "revoke", brand: S.key }) }, l.revoked ? "Switch link back on" : "Switch link off"),
+        renew),
+      h("div", { class: "org-note" }, ta,
+        h("button", { class: "btn sm", type: "button", onclick: async () => { if (await linkAction(D, { do: "note", brand: S.key, note: ta.value })) { toast("Saved"); redraw(); } } }, "Save the line")));
+  }
+  return h("div", { class: "org only-screen" }, wrap);
+}
+
+function viewBrand(D, S, o) {
+  o = o || {};
+  const F = D.floor, link = o.organiser ? linkOf(D, S.key) : null;
+  const level = (PRE && PRE.level) || (o.organiser ? (link ? link.level : "full") : D.level), full = level === "full";
+  const note = String(o.organiser ? (link ? link.note : "") : D.note || "").trim();
+  document.title = S.name + " at Design Talk SOURCE";
+  const time = { d0: D.d0, d1: D.d1, step: 30 }, share = F.designers ? S.n / F.designers : 0;
+  const bins = slots(S.t0s, D.d0, D.d1, 30), pk = peakOf(bins);
+  const redraw = () => { const y = scrollY; viewBrand(D, S, o); scrollTo(0, y); };
+
+  setBar(o.organiser ? h("a", { href: "#/" }, "← All brands") : null, [
+    REDUCE || !S.n ? null : h("button", { class: "btn quiet hide-s", type: "button", onclick: () => theatre(D, S, full) }, icon(IC.play), "Replay your day"),
+    S.n ? h("button", { class: "btn", type: "button", onclick: () => saveBlob(xlsxBrand(D, S, full), "SOURCE results " + fileSafe(S.name) + ".xlsx") }, icon(IC.down), "Excel") : null,
+    h("button", { class: "btn fill", type: "button", onclick: () => { paper(true); window.print(); } }, icon(IC.page), h("span", null, h("span", { class: "hide-s" }, "Save as "), "PDF")),
+  ]);
+
+  const parts = [];
+  if (o.organiser && !(PRE && PRE.still)) parts.push(orgStrip(D, S, redraw));
+
+  /* headline */
+  const fig = h("span", { class: "figure", role: "img", "aria-label": plural(S.n, "designer") }), cFig = counter(fig, { response: 1.3 });
+  cFig.jump(REDUCE ? S.n : 0); finals.add(() => cFig.jump(S.n));
+  const cand = [];
+  if (S.asksNew && S.neu) cand.push(kpi(S.neu, S.kind === "rel" ? "are interested in a new relationship with you" : "asked to set up an account with you"));
+  if (S.proj) cand.push(kpi(S.proj, "named a project they are working on"));
+  if (share >= .1) cand.push(kpi(Math.round(share * 100), "of the " + fmt(F.designers) + " designers who took part connected with you", { tail: "%" }));
+  if (S.pres) cand.push(kpi(S.pres, "asked for a presentation"));
+  if (S.best) cand.push(kpi(S.best.n, "said yes to: " + S.best.q));
+  if (S.link) cand.push(kpi(S.link, "were shown your sign-up page at the booth"));
+  const ex = S.kind === "acct" ? S.people.filter(p => p.f.existing).length : 0;
+  if (ex) cand.push(kpi(ex, "already work with you and came by"));
+  if (cand.length < 3) cand.push(kpi(F.designers, "designers took part in SOURCE"));
+  if (cand.length < 3) cand.push(kpi(F.connections, "connections were made across the floor"));
+  const kp = cand.slice(0, 4);
+  const hero = h("section", { class: "hero" }, h("div", { class: "aura" }),
+    h("div", { class: "wrap" },
+      h("div", { class: "hero-top" }, S.n ? shape(bins, D.d0, D.d1, 30, false) : null,
+      reveal(h("p", { class: "eyebrow" }, "Design Talk SOURCE", dot, shortDate(D.start), dot, "Your results"), 0),
+      reveal(h("h1", { class: "brandname", text: S.name }), 1),
+      S.n ? reveal(h("div", { class: "hero-grid" }, fig,
+        h("div", null, h("p", { class: "lede" }, S.n === 1 ? "designer connected with you " : "designers connected with you ", h("em", null, "at SOURCE.")),
+          h("p", { class: "small", style: { "max-width": "40ch" } }, S.n === 1 ? "They were told on the tablet that you would follow up." : "Each of them was told on the tablet that you would follow up."),
+          REDUCE ? null : h("button", { class: "btn sm only-s", type: "button", onclick: () => theatre(D, S, full) }, icon(IC.play), "Replay your day"))), 2)
+        : reveal(h("p", { class: "lede", style: { "max-width": "26ch" } }, "No entries were recorded on your tablet during the event."), 2)),
+      note ? reveal(h("blockquote", { class: "note" }, h("p", { text: note }), h("cite", null, "A note from Design Talk")), 3) : null,
+      S.n ? kpiRow(kp, kp.length === 3 ? "three" : "") : null));
+  watch(hero, () => cFig.to(S.n));
+  parts.push(hero);
+
+  if (!S.n && o.organiser) parts.push(h("section", { class: "blk only-screen" }, h("div", { class: "wrap" }, h("p", { class: "callout", text: whyZero(D, S) }))));
+
+  let no = 0;
+  const next = () => String(++no).padStart(2, "0");
+
+  /* what they said */
+  /* a question nobody answered has nothing to show here; the organiser strip names it and the Excel file keeps its column */
+  const qs = S.qs.filter(Q => Q.answered > 0);
+  if (S.n && qs.length) parts.push(h("section", { class: "blk" }, h("div", { class: "wrap" },
+    reveal(secHead(next(), "In their words", "What designers told you", "The answers they tapped on your tablet. Each bar is out of the " + plural(S.n, "designer") + " who connected with you."), 0),
+    h("div", null, qs.map((Q, i) => meters(Q, S.n, i, qs.length))))));
+
+  /* their day */
+  if (S.n) {
+    const cols = bins.map(b => ({ n: b.n, hot: pk && b === pk, cap: pk && b === pk, lines: [(b.n === 1 ? "designer" : "designers"), span(b.m, 30)] }));
+    const bestS = SESSIONS.map(ss => ({ ss: ss, n: S.t0s.filter(t => t >= ss.a && t < ss.b).length })).reduce((a, b) => b.n > a.n ? b : a);
+    /* "a designer every N minutes": only said when there were enough designers for an average to mean something */
+    const gap = S.n >= 8 ? (S.t0s[S.t0s.length - 1] - S.t0s[0]) / (S.n - 1) : 0, every = gap >= 1.5 && gap <= 45 ? Math.round(gap) : 0;
+    parts.push(h("section", { class: "blk" }, h("div", { class: "wrap" },
+      reveal(secHead(next(), "Your day", "When they came to you", "Each column is half an hour. The shaded blocks are the sessions as they ran."), 0),
+      reveal(withNumbers(colChart({ cols: cols, time: time, label: "Designers who connected with " + S.name + ", by half hour" }),
+        ["Half hour from", "Session", "Designers"], bins.map(b => [clock(b.m), (sessionOf(b.m) || { n: "" }).n, fmt(b.n)])), 1),
+      reveal(h("div", { class: "facts" },
+        fact(pk ? span(pk.m, 30) : "", "your busiest half hour, with " + plural(pk ? pk.n : 0, "designer")),
+        fact(bestS.n ? bestS.ss.n : "", "your busiest session, with " + plural(bestS.n, "designer")),
+        every ? fact("Every " + every + " minutes", "a designer connected with you, on average, from " + clock(Math.floor(S.t0s[0])) + " to " + clock(Math.floor(S.t0s[S.t0s.length - 1])))
+          : fact(clock(Math.floor(S.t0s[0])) + " to " + clock(Math.floor(S.t0s[S.t0s.length - 1])), "from your first connection to your last")), 2))));
+  }
+
+  if (S.n && full) {
+    /* where to start */
+    const firstUp = S.order.filter(p => p.score >= 2).slice(0, 6);
+    if (firstUp.length) parts.push(h("section", { class: "blk" }, h("div", { class: "wrap" },
+      reveal(secHead(next(), "Where to start", "Start with these", "A suggested order, worked out only from what each designer told you: asked for an account, named a project, asked for a presentation. Everyone is in the full list below."), 0),
+      h("div", { class: "cards" }, firstUp.map((p, i) => reveal(h("article", { class: "pc" },
+        h("span", { class: "po" }, "No. " + p.rank + dot + clock(p.mins)), h("span", { class: "pn", text: p.name }), h("span", { class: "pf", text: p.firm }),
+        h("div", { class: "chips" }, reasons(S, p).map(t => h("span", { class: "chip", text: t }))),
+        p.projects.length ? h("span", { class: "pp", text: "Project: " + p.projects.join("; ") }) : null,
+        h("div", { class: "pa" }, contact(p))), i % 3))))));
+
+    /* everyone */
+    const tbody = h("tbody"), count = h("span", { class: "small" });
+    let sort = "rank", query = "";
+    const rowOf = p => h("tr", { "data-find": (p.name + " " + p.firm + " " + p.projects.join(" ")).toLowerCase() },
+      h("td", null, h("span", { class: "nm", text: p.name }), h("span", { class: "fm", text: p.firm })),
+      h("td", null, contact(p).filter(Boolean).map(x => h("div", null, x))),
+      h("td", null, saidLines(S, p).map(t => h("div", { text: t }))),
+      h("td", { text: p.projects.join("; ") }),
+      h("td", { class: "t", text: clock(p.mins) }));
+    const draw = () => {
+      const list = S.people.slice().sort(sort === "time" ? (a, b) => a.t0 - b.t0 : sort === "name" ? (a, b) => (a.last + a.first).localeCompare(b.last + b.first) : (a, b) => a.rank - b.rank);
+      tbody.replaceChildren(...list.map(rowOf)); filter();
+    };
+    const filter = () => {
+      let n = 0;
+      for (const tr of tbody.children) { const hit = !query || tr.getAttribute("data-find").includes(query); tr.classList.toggle("off", !hit); if (hit) n++; }
+      count.textContent = query ? fmt(n) + " of " + fmt(S.n) : "";
+    };
+    draw();
+    const emails = [...new Set(S.people.map(p => p.email).filter(okEmail))];
+    parts.push(h("section", { class: "blk" }, h("div", { class: "wrap" },
+      reveal(secHead(next(), "The full list", "Everyone who connected with you", plural(S.n, "designer") + ", with what each one told you. The Excel file has the same list, ready to sort and filter."), 0),
+      reveal(h("div", null,
+        h("div", { class: "find" },
+          h("input", { type: "search", placeholder: "Find a name, company or project", "aria-label": "Find a name, company or project", oninput: e => { query = e.currentTarget.value.trim().toLowerCase(); filter(); } }),
+          segmented([["rank", "Suggested order"], ["time", "Time"], ["name", "A to Z"]], sort, v => { sort = v; draw(); }),
+          emails.length ? h("button", { class: "btn sm", type: "button", onclick: () => copyText(emails.join(", "), plural(emails.length, "email") + " copied") }, "Copy all emails") : null, count),
+        h("div", { class: "tbl-wrap" }, h("table", { class: "tbl" },
+          h("thead", null, h("tr", null, ["Designer", "Contact", "What they told you", "Project they are working on", "Time"].map(t => h("th", { text: t })))), tbody))), 1))));
+  } else if (S.n) {
+    parts.push(h("section", { class: "blk" }, h("div", { class: "wrap" },
+      h("p", { class: "callout" }, h("b", null, "Names and contact details are not on this page. "), "Design Talk sends them to you separately."))));
+  }
+
+  /* the whole floor */
+  const fk = [kpi(F.designers, "designers took part"), kpi(F.connections, "connections between designers and brands"),
+    kpi(F.designers ? F.connections / F.designers : 0, "brands per designer, on average", { dec: 1 })];
+  const band = h("section", { class: "band bb" }, h("div", { class: "wrap" },
+    reveal(h("p", { class: "eyebrow" }, "The whole floor"), 0),
+    reveal(h("h2", null, "You were part of a busy day."), 1),
+    reveal(h("p", { class: "sub" }, fmt(F.designers) + " designers, " + plural(F.brands, "brand") + " and " + fmt(F.connections) + " connections in one day. This is how the floor moved, hour by hour."), 2),
+    reveal(spark(F.bins15, D.d0, D.d1, 15), 3), kpiRow(fk, "three"),
+    S.n ? reveal(h("div", { class: "qbox", style: { "margin-top": "clamp(30px,5vw,60px)" } },
+      h("p", { class: "quote" }, "“" + S.name + " has your details and will follow up with you.”"),
+      h("p", { class: "fine" }, "What every designer saw on your tablet after they pressed Send.")), 0) : null));
+  const left = (full && S.n ? "This page holds designers' contact details. Please keep it within your own team. " : "") +
+    "One designer counts once, with their latest answers. Times are Toronto time. Counts are for the event day only.";
+  const right = "Design Talk SOURCE" + dot + shortDate(D.start);
+  parts.push(h("div", { class: "tail" }, band, h("div", { class: "wrap" }, h("p", { class: "print-foot", text: left + " " + right }))));
+
+  app.replaceChildren(...parts.filter(Boolean));
+  setFoot(left, right);
+}
+
+/* ---------- replay the day ----------
+   The whole day played back in about half a minute: the clock runs, the numbers climb, and either the
+   brands race (the whole floor) or designers arrive one by one (one brand). */
+function theatre(D, S, full) {
+  if (REDUCE || $(".th")) return;
+  const F = D.floor, floor = !S;
+  const times = floor ? F.pairT : S.t0s;
+  if (!times.length) return;
+  const t0 = Math.max(D.d0, Math.floor(times[0]) - 12), t1 = Math.min(D.d1, Math.ceil(times[times.length - 1]) + 8);
+  const step = floor ? 15 : 30, bins = slots(times, D.d0, D.d1, step), peak = Math.max(1, ...bins.map(b => b.n));
+  const SECONDS = 34;
+  let t = t0, speed = 1, playing = true, over = false, last = 0, rafId = 0;
+
+  const clockTxt = document.createTextNode(""), clockAm = h("small"), clockEl = h("div", { class: "clock" }, clockTxt, clockAm);
+  const sess = h("p", { class: "sess" });
+  const mk = label => { const b = h("b", { text: "0" }); return { el: h("div", null, b, h("span", { text: label })), b: b, v: -1 }; };
+  const tallies = floor
+    ? [mk("connections"), mk("designers"), mk("brands")]
+    : [mk(S.n === 1 ? "designer" : "designers"), S.asksNew && S.neu ? mk(S.kind === "rel" ? "new relationships" : "account requests") : null, S.proj ? mk("projects named") : null].filter(Boolean);
+  const neuT = floor ? null : S.people.filter(p => p.f.neu).map(p => p.t0).sort(num);
+  const projT = floor ? null : S.people.filter(p => p.projects.length).map(p => p.t0).sort(num);
+  const firsts = floor ? D.brands.filter(b => b.n).map(b => b.t0s[0]).sort(num) : null;
+
+  /* right-hand side */
+  let side, race = null, feed = null, queue = null, qi = 0;
+  const ROWS = innerWidth < 820 ? 8 : 12, rowH = innerWidth < 820 ? 26 : 30;
+  if (floor) {
+    race = D.brands.filter(b => b.n).map(b => {
+      const br = h("i", { class: "br" }), vl = h("span", { class: "vl", text: "0" });
+      return { b: b, n: -1, br: br, vl: vl, li: h("li", { style: { opacity: "0" } }, h("span", { class: "nm", text: b.name }), h("span", { class: "tr" }, br, vl)) };
+    });
+    side = h("ol", { class: "race", style: { height: Math.min(ROWS, race.length) * rowH + "px" } }, race.map(r => r.li));
+  } else {
+    queue = S.people.slice().sort((a, b) => a.t0 - b.t0);
+    side = feed = h("ol", { class: "tick", "aria-hidden": "true" });
+  }
+
+  const done = h("p", { class: "done" }, floor ? fmt(F.connections) + " connections. One day." : plural(S.n, "designer") + ". One day.");
+  const lineBox = h("div", { class: "th-line" });
+  const playBtn = h("button", { class: "btn sm", type: "button", onclick: () => { if (over) restart(); else setPlaying(!playing); } }, "Pause");
+  const speedBtn = h("button", { class: "btn sm", type: "button", onclick: () => { speed = speed === 1 ? 2 : 1; speedBtn.textContent = "Speed " + speed + "x"; } }, "Speed 1x");
+  const closeBtn = h("button", { class: "btn sm", type: "button", onclick: close }, "Close");
+  const el = h("div", { class: "th", role: "dialog", "aria-modal": "true", "aria-label": floor ? "Replay of the day" : "Replay of your day" },
+    h("div", { class: "th-top" }, h("span", { class: "mark" }, "Design Talk ", h("b", null, "SOURCE")), h("span", { class: "sp" }), playBtn, speedBtn, closeBtn),
+    h("div", { class: "th-main" },
+      h("div", { class: "th-left" }, h("p", { class: "lead", text: floor ? longDate(D.start) : S.name }), sess, clockEl, h("div", { class: "tally" }, tallies.map(x => x.el))),
+      side),
+    lineBox, done);
+
+  /* the day's curve along the bottom: faint for the whole day, filled in up to the playhead */
+  let W = 0, clipRect = null, head = null;
+  const xOf = m => 4 + (m - D.d0) / (D.d1 - D.d0) * (W - 8);
+  function drawLine() {
+    W = Math.max(320, Math.round(lineBox.getBoundingClientRect().width)) || 900;
+    const H = innerHeight < 620 ? 86 : 132, base = H - 22, y = n => base - n / peak * (base - 8);
+    const d = smooth([[xOf(D.d0), y(0)]].concat(bins.map(b => [xOf(b.m + step / 2), y(b.n)]), [[xOf(D.d1), y(0)]]));
+    clipRect = s("rect", { x: 0, y: 0, width: 0, height: H });
+    head = s("line", { class: "head", y1: 0, y2: base });
+    const svg = s("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" },
+      s("defs", null, s("clipPath", { id: "thclip" }, clipRect)),
+      s("line", { class: "axis", x1: 4, x2: W - 4, y1: base, y2: base }), s("path", { class: "ghost", d: d }),
+      s("g", { "clip-path": "url(#thclip)" }, s("path", { class: "area", d: d + "L" + r1(xOf(D.d1)) + "," + base + "L" + r1(xOf(D.d0)) + "," + base + "Z" }), s("path", { class: "line", d: d })), head);
+    const every = W < 620 ? 120 : 60;
+    for (let m = Math.ceil(D.d0 / every) * every; m <= D.d1; m += every)
+      svg.append(s("text", { x: r1(xOf(m)), y: H - 5, "text-anchor": m === D.d0 ? "start" : (m >= D.d1 ? "end" : "middle") }, hourName(m)));
+    lineBox.replaceChildren(svg);
+    paint(true);
+  }
+
+  function setTally(x, v) { if (x && x.v !== v) { x.v = v; x.b.textContent = fmt(v); } }
+  function paint(force) {
+    const c = clock(t), cut = c.lastIndexOf(" ");
+    clockTxt.nodeValue = c.slice(0, cut); clockAm.textContent = c.slice(cut + 1);
+    const ss = sessionOf(t);
+    sess.textContent = ss ? ss.n : (t < SESSIONS[0].a ? "Doors opening" : "");
+    if (clipRect) { const x = r1(xOf(t)); clipRect.setAttribute("width", x); head.setAttribute("x1", x); head.setAttribute("x2", x); }
+    if (floor) {
+      setTally(tallies[0], upper(F.pairT, t)); setTally(tallies[1], upper(F.pplT, t)); setTally(tallies[2], upper(firsts, t));
+      let changed = !!force;
+      for (const r of race) { const n = upper(r.b.t0s, t); if (n !== r.n) { r.n = n; changed = true; } }
+      if (changed) {
+        const max = Math.max(1, ...race.map(r => r.n));
+        race.slice().sort((a, b) => b.n - a.n || a.b.name.localeCompare(b.b.name)).forEach((r, i) => {
+          const show = r.n > 0 && i < ROWS;
+          r.li.style.transform = "translateY(" + Math.min(i, ROWS) * rowH + "px)"; r.li.style.opacity = show ? "1" : "0";
+          r.vl.textContent = fmt(r.n); r.br.style.width = "calc((100% - 5ch) * " + (r.n / max).toFixed(4) + ")";
+        });
+      }
+    } else {
+      let i = 0;
+      setTally(tallies[i++], upper(S.t0s, t));
+      if (S.asksNew && S.neu) setTally(tallies[i++], upper(neuT, t));
+      if (S.proj) setTally(tallies[i++], upper(projT, t));
+      while (qi < queue.length && queue[qi].t0 <= t) {
+        const p = queue[qi++];
+        feed.append(h("li", null, h("time", { text: clock(p.mins) }), h("b", { text: full ? p.name : "A designer" }), h("span", { text: full ? p.firm : "connected with you" })));
+        while (feed.children.length > 9) feed.firstChild.remove();
+      }
+    }
+  }
+  function tickFrame(now) {
+    rafId = 0;
+    if (!playing) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    t = Math.min(t1, t + dt * speed * (t1 - t0) / SECONDS);
+    paint(false);
+    if (t >= t1) { over = true; playing = false; playBtn.textContent = "Play again"; done.classList.add("on"); return; }
+    rafId = requestAnimationFrame(tickFrame);
+  }
+  function setPlaying(on) {
+    playing = on; playBtn.textContent = on ? "Pause" : "Play";
+    if (on && !rafId) { last = performance.now(); rafId = requestAnimationFrame(tickFrame); }
+  }
+  function restart() {
+    over = false; t = t0; qi = 0; done.classList.remove("on");
+    if (feed) feed.textContent = "";
+    if (race) race.forEach(r => { r.n = -1; });
+    tallies.forEach(x => { x.v = -1; });
+    paint(true); setPlaying(true);
+  }
+  const onKey = e => {
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === " " && e.target === document.body) { e.preventDefault(); if (over) restart(); else setPlaying(!playing); }
+    else if (e.key === "Tab") {   /* keep the keyboard inside the overlay while it is open */
+      const btns = [playBtn, speedBtn, closeBtn], i = btns.indexOf(document.activeElement);
+      e.preventDefault(); btns[(i + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus();
+    }
+  };
+  const onHide = () => { if (document.hidden && playing) setPlaying(false); };
+  const onSize = () => drawLine();
+  const before = document.activeElement;
+  function close() {
+    playing = false; if (rafId) cancelAnimationFrame(rafId);
+    removeEventListener("keydown", onKey, true); removeEventListener("resize", onSize); document.removeEventListener("visibilitychange", onHide);
+    document.documentElement.style.overflow = "";
+    el.classList.remove("on"); setTimeout(() => el.remove(), 460);
+    if (before && before.focus) before.focus();
+  }
+  document.body.append(el);
+  document.documentElement.style.overflow = "hidden";
+  addEventListener("keydown", onKey, true); addEventListener("resize", onSize); document.addEventListener("visibilitychange", onHide);
+  drawLine();
+  requestAnimationFrame(() => { el.classList.add("on"); closeBtn.focus(); setTimeout(() => setPlaying(true), 500); });
+  playing = false;
+}
+
+/* ---------- Excel ---------- */
+const T = v => ({ v: v, s: 2 }), B = v => ({ v: v, s: 8 }), N = v => ({ v: v, s: 4 }), P = v => ({ v: v, s: 5 }), W = v => ({ v: v, s: 3 }), I = v => ({ v: v, s: 7 }), HD = v => ({ v: v, s: 1 });
+const timeCell = tp => ({ v: serial(tp), s: 9 });
+const yes = v => v ? "Yes" : "";
+const qHead = Q => Q.t === "choice" ? Q.opts.slice(0, 4).join(" / ") : Q.q;
+const cellFor = (Q, p) => { const v = answerOf(p, Q.q); return Q.t === "tick" ? (v ? "Yes" : "") : v; };
+const wantsText = S => S.kind === "rel" ? "Interested in a new relationship" : "Asked to set up an account";
+
+/* One row per designer for one brand. "org" adds the two columns only the organisers see. */
+function brandSheet(S, org, sheetName) {
+  const qs = S.qs.filter(Q => Q.rows.length || Q.blank);
+  const heads = ["Order", "First name", "Last name", "Company", "Email", "Phone"].concat(qs.map(qHead), ["Project they are working on", "Time", "Why they are near the top"], org ? ["On the RSVP list", "Top tier"] : []);
+  const rows = S.order.map(p => [N(p.rank), p.first, p.last, p.firm, p.email, p.phone].concat(qs.map(Q => W(cellFor(Q, p))), [W(p.projects.join("; ")), timeCell(p.tp), W(reasons(S, p).join(", "))], org ? [yes(p.registered), yes(p.top)] : []));
+  const widths = [7, 15, 18, 30, 32, 17].concat(qs.map(() => 34), [34, 11, 30], org ? [14, 9] : []);
+  return XL.table(sheetName, heads, rows, widths);
+}
+function brandSummaryRows(D, S) {
+  const F = D.floor, bins = slots(S.t0s, D.d0, D.d1, 30), pk = peakOf(bins), rows = [];
+  rows.push([T(S.name + " at Design Talk SOURCE")], [I(longDate(D.start) + ". One designer counts once, with their latest answers. Times are Toronto time.")], []);
+  rows.push([HD("Your day"), HD("Number")]);
+  rows.push(["Designers who connected with you", N(S.n)]);
+  if (S.asksNew) rows.push([S.kind === "rel" ? "Interested in a new relationship with you" : "Asked to set up an account with you", N(S.neu)]);
+  rows.push(["Named a project they are working on", N(S.proj)]);
+  if (S.pres) rows.push(["Asked for a presentation", N(S.pres)]);
+  if (S.link) rows.push(["Shown your sign-up page at the booth", N(S.link)]);
+  if (F.designers) rows.push(["Share of all the designers who took part", P(S.n / F.designers)]);
+  if (pk) rows.push(["Your busiest half hour", span(pk.m, 30) + " (" + plural(pk.n, "designer") + ")"]);
+  if (S.n) rows.push(["First and last connection", clock(Math.floor(S.t0s[0])) + " to " + clock(Math.floor(S.t0s[S.t0s.length - 1]))]);
+  const qs = S.qs.filter(Q => Q.rows.length || Q.blank);
+  if (S.n && qs.length) {
+    rows.push([], [HD("What designers told you"), HD("Answer"), HD("Designers"), HD("Share of your designers")]);
+    for (const Q of qs) {
+      const list = Q.t === "tick" ? [{ label: "Ticked", n: (Q.rows[0] || {}).n || 0 }] : Q.rows;
+      list.forEach((r, i) => rows.push([W(i ? "" : (Q.t === "choice" ? "Which one describes them" : Q.q)), W(r.label), N(r.n), P(r.n / S.n)]));
+      if (Q.blank) rows.push(["", Q.t === "tick" ? "Not ticked" : "No answer", N(Q.blank), P(Q.blank / S.n)]);
+    }
+  }
+  rows.push([], [HD("The whole floor"), HD("Number")]);
+  rows.push(["Designers who took part", N(F.designers)], ["Brands they connected with", N(F.brands)], ["Connections between designers and brands", N(F.connections)]);
+  return rows;
+}
+function xlsxBrand(D, S, full) {
+  const sheets = [{ name: "Summary", rows: brandSummaryRows(D, S), cols: [46, 52, 12, 22] }];
+  if (full && S.n) sheets.push(brandSheet(S, false, "Designers"));
+  return XL.make(sheets);
+}
+
+function xlsxMaster(D) {
+  const F = D.floor, people = F.people;
+  const neu = D.brands.reduce((a, b) => a + b.neu, 0), proj = D.brands.reduce((a, b) => a + b.proj, 0), pres = D.brands.reduce((a, b) => a + b.pres, 0);
+  const walk = people.filter(p => !p.registered).length, top = people.filter(p => p.top).length, rsvp = D.stats && D.stats.designers;
+  const sum = [[T("Design Talk SOURCE: the day in numbers")], [I(longDate(D.start) + ". One designer counts once per brand, with their latest answers. Times are Toronto time.")], [],
+    [HD("The day"), HD("Number")],
+    ["Connections (one designer leaving their details with one brand)", N(F.connections)],
+    ["Designers who took part", N(F.designers)],
+    ["Brands that heard from designers", N(F.brands)],
+    ["Brands per designer, on average", { v: F.designers ? Math.round(F.connections / F.designers * 100) / 100 : 0, s: 0 }],
+    ["Designers who connected with two or more brands", N(people.filter(p => p.nb >= 2).length)],
+    ["Requests to set up an account or start a new relationship", N(neu)],
+    ["Times a designer named a project", N(proj)],
+    ["Requests for a presentation", N(pres)],
+    ["Designers on the RSVP list who took part" + (rsvp ? " (of " + fmt(rsvp) + " on the list)" : ""), N(F.designers - walk)],
+    ["Designers added at a booth", N(walk)],
+    ["Designers on the top tier list who took part", N(top)],
+    [], [HD("How this was counted"), HD("Number")],
+    ["Entries counted", N(F.entries)],
+    ["Left out: tests", N(D.out.tests)], ["Left out: set aside by an organiser", N(D.out.voided)], ["Left out: made outside the event day", N(D.out.offday)]];
+  const brandRows = D.brands.slice().sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(b => {
+    const pk = peakOf(slots(b.t0s, D.d0, D.d1, 30));
+    return [b.name, N(b.n), N(b.entries), b.asksNew ? N(b.neu) : "not asked", N(b.proj), N(b.pres), N(b.top), N(b.walk),
+      b.n ? clock(Math.floor(b.t0s[0])) : "", b.n ? clock(Math.floor(b.t0s[b.t0s.length - 1])) : "", pk ? span(pk.m, 30) : "", pk ? N(pk.n) : ""];
+  });
+  const conn = [];
+  for (const b of D.brands) for (const p of b.people) conn.push([b.name, p.first, p.last, p.firm, p.email, p.phone, yes(p.registered), yes(p.top), b.asksNew ? yes(p.f.neu) : "", W(p.projects.join("; ")), W(saidLines(b, p).join("; ")), timeCell(p.tp), p.t]);
+  conn.sort((a, b) => a[12] - b[12]); conn.forEach(r => r.pop());
+  const names = new Map(D.brands.map(b => [b.key, b.name]));
+  const ppl = people.slice().sort((a, b) => b.nb - a.nb || a.t0 - b.t0).map(p => [p.first, p.last, p.firm, p.email, p.phone, yes(p.registered), yes(p.top), N(p.nb),
+    W([...p.brands].map(k => names.get(k) || k).sort().join(", ")), p.projects ? N(p.projects) : "", timeCell(p.tp0), timeCell(p.tp1)]);
+  const half = slots(F.pairT, D.d0, D.d1, 30), arrive = slots(F.pplT, D.d0, D.d1, 30);
+  const sheets = [
+    { name: "Summary", rows: sum, cols: [62, 14] },
+    XL.table("Brands", ["Brand", "Designers", "Entries", "New account or relationship requests", "Projects named", "Presentation requests", "Top tier designers", "Added at a booth", "First", "Last", "Busiest half hour", "Designers then"],
+      brandRows, [34, 11, 9, 18, 11, 13, 11, 11, 11, 11, 22, 11]),
+    XL.table("All connections", ["Brand", "First name", "Last name", "Company", "Email", "Phone", "On the RSVP list", "Top tier", "Wants an account or a new relationship", "Project", "What they said", "Time"],
+      conn, [30, 15, 18, 30, 32, 17, 12, 9, 18, 30, 50, 11]),
+    XL.table("Designers", ["First name", "Last name", "Company", "Email", "Phone", "On the RSVP list", "Top tier", "Brands", "Which brands", "Projects named", "First connection", "Last connection"],
+      ppl, [15, 18, 30, 32, 17, 12, 9, 9, 60, 11, 12, 12]),
+    XL.table("By time", ["Half hour from", "Session", "Connections", "Designers making their first connection"],
+      half.map((b, i) => [clock(b.m), (sessionOf(b.m) || { n: "" }).n, N(b.n), N(arrive[i].n)]), [16, 30, 13, 22]),
+  ];
+  for (const b of D.brands.slice().sort((a, b) => a.name.localeCompare(b.name))) if (b.n) sheets.push(brandSheet(b, true, b.name));
+  return XL.make(sheets);
+}
+
+/* ---------- paper ---------- */
+function paper(on) {
+  if (on === printing) return;
+  if (on) { instant = true; revealAll(); for (const f of [...finals]) f(); for (const sp of [...active]) sp.jump(sp.t); tipHide(); }
+  else instant = false;
+  printing = on; redrawAll();
+}
+addEventListener("beforeprint", () => paper(true));
+addEventListener("afterprint", () => paper(false));
+
+/* ---------- getting in ---------- */
+let MODE = "", BKEY = "", masterY = 0, lastWasBrand = false;
+const store = {
+  get() { try { return sessionStorage.getItem(NAME) || localStorage.getItem(NAME) || ""; } catch (e) { return ""; } },
+  set(code, keep) { try { sessionStorage.setItem(NAME, code); if (keep) localStorage.setItem(NAME, code); } catch (e) { /* private browsing: the code simply is not kept */ } },
+  clear() { try { sessionStorage.removeItem(NAME); localStorage.removeItem(NAME); } catch (e) { /* nothing was kept */ } },
+};
+function loading(text) {
+  app.replaceChildren(h("div", { class: "load" }, h("div", null, h("p", { class: "eyebrow" }, "Design Talk SOURCE"), h("p", { class: "big pulse", text: text }))));
+}
+function notice(title, text) {
+  document.title = "Design Talk SOURCE";
+  setBar(null, null); $("#foot").hidden = true; $("#home").removeAttribute("href");
+  app.replaceChildren(h("section", { class: "msg" }, h("div", null, h("p", { class: "eyebrow" }, "Design Talk SOURCE"), h("h1", { text: title }), h("p", { text: text }))));
+}
+function gate(msg) {
+  document.title = "Design Talk SOURCE: organisers";
+  setBar(null, null); $("#foot").hidden = true;
+  const input = h("input", { type: "password", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", placeholder: "Organiser code", "aria-label": "Organiser code" });
+  const keep = h("input", { type: "checkbox" });
+  const form = h("form", { onsubmit: e => { e.preventDefault(); const code = input.value.trim(); if (code) openAdmin(code, keep.checked); } }, input, h("button", { class: "btn fill", type: "submit" }, "Open"));
+  app.replaceChildren(h("section", { class: "gate" }, h("div", { class: "aura" }), h("div", { class: "card" },
+    h("p", { class: "eyebrow" }, "Design Talk SOURCE"), h("h1", null, "The day in numbers."),
+    h("p", null, "This page is for the organisers. If a brand's results were sent to you, please open the link from that email instead."),
+    form, h("label", { class: "small" }, keep, "Keep this device signed in"),
+    msg ? h("p", { class: "err", role: "alert", text: msg }) : null)));
+  input.focus();
+}
+async function openAdmin(code, keep) {
+  loading("Opening the day.");
+  let exp = null, stats = null, links = null;
+  try {
+    [exp, stats, links] = await Promise.all([
+      call("source_admin_export", { p_admin: code }),
+      call("source_admin_stats", { p_admin: code }).catch(() => null),
+      call("source_admin_brand_links", { p_admin: code }).catch(() => null),
+    ]);
+  } catch (e) { return gate("The results could not be reached. Please check the connection and try again."); }
+  if (!exp || exp.ok !== true) { store.clear(); return gate("That code was not accepted."); }
+  ADMIN = code; store.set(code, keep); MODE = "admin";
+  DATA = build({ mode: "admin", event: exp.event, brands: exp.brands, leads: exp.leads, now: exp.now,
+    stats: stats && stats.ok ? stats : null, links: links && links.ok ? links.links : null, linksOn: !!(links && links.ok) });
+  route(false);
+}
+async function openBrand(key) {
+  loading("Opening your results.");
+  let res = null;
+  try { res = await call("source_brand_report", { p_key: key }); }
+  catch (e) { return notice("Your results could not be reached.", "Please check your connection and open the link again."); }
+  if (!res || res.ok !== true) return notice("This link is not active.", "It may have been replaced or switched off. Please ask Design Talk for a new one.");
+  MODE = "brand";
+  DATA = build({ mode: "brand", level: res.level, note: res.note, event: res.event, brand: res.brand, leads: res.leads, floor: res.floor, now: res.now });
+  route(false);
+}
+function lock() {
+  store.clear(); ADMIN = ""; DATA = null; MODE = "";
+  history.replaceState(null, "", location.pathname + location.search);
+  gate();
+}
+footExtra = () => MODE === "admin" && !PRE ? h("p", { class: "screen" }, h("button", { class: "lnk", type: "button", onclick: lock }, "Lock this page on this device")) : null;
+
+/* ---------- which view ---------- */
+function brandFromHash() {
+  const m = /^#\/b\/([^/?&#]+)/.exec(location.hash);
+  if (!m || !DATA) return null;
+  try { return DATA.byKey.get(decodeURIComponent(m[1])) || null; } catch (e) { return null; }
+}
+function route(animated) {
+  if (!DATA) return;
+  const apply = () => {
+    finals.clear(); tipHide();
+    if (MODE === "brand") { $("#home").removeAttribute("href"); viewBrand(DATA, DATA.brands[0], {}); return; }
+    const S = brandFromHash();
+    if (S) { if (!lastWasBrand) masterY = scrollY; viewBrand(DATA, S, { organiser: true }); scrollTo(0, 0); lastWasBrand = true; }
+    else { viewMaster(DATA); scrollTo(0, lastWasBrand ? masterY : 0); lastWasBrand = false; }
+  };
+  if (animated && !REDUCE && document.startViewTransition) document.startViewTransition(apply); else apply();
+  if (animated) app.focus({ preventScroll: true });
+}
+addEventListener("hashchange", () => {
+  if (/(?:^|[#&])(?:k|admin)=/.test(location.hash)) { location.reload(); return; }
+  if (MODE === "admin") route(true);
+});
+addEventListener("scroll", () => $("#bar").classList.toggle("stuck", scrollY > 6), { passive: true });
+
+/* ---------- start ---------- */
+(function start() {
+  $("#ribbon").hidden = PRE ? !PRE.fake : LIVE;
+  if (PRE) {
+    /* Files made on the organisers' own PC: the data is handed to the page, nothing is fetched. */
+    MODE = PRE.src.mode === "brand" ? "brand" : "admin";
+    DATA = build(PRE.src);
+    route(false);
+    window.__recap = {
+      paper: paper,
+      counts: () => ({ entries: DATA.rows.length, connections: DATA.floor.connections, designers: DATA.floor.designers, brands: DATA.floor.brands,
+        left: DATA.out, perBrand: DATA.brands.map(b => [b.key, b.n, b.entries, b.neu, b.proj]) }),
+      xlsx: async (key, level) => {
+        const blob = key ? xlsxBrand(DATA, DATA.byKey.get(key), level !== "summary") : xlsxMaster(DATA);
+        const u = new Uint8Array(await blob.arrayBuffer()); let out = "";
+        for (let i = 0; i < u.length; i += 8192) out += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+        return btoa(out);
+      },
+    };
+    return;
+  }
+  const hash = location.hash, k = /(?:^|[#&])k=([A-Za-z0-9]+)/.exec(hash), a = /(?:^|[#&])admin=([^&]+)/.exec(hash);
+  if (k) { BKEY = k[1]; openBrand(BKEY); return; }
+  if (a) {
+    history.replaceState(null, "", location.pathname + location.search + "#/");   /* take the code out of the address bar */
+    let code = a[1]; try { code = decodeURIComponent(code); } catch (e) { /* use it as typed */ }
+    openAdmin(code, false); return;
+  }
+  const kept = store.get();
+  if (kept) openAdmin(kept, false); else gate();
+})();
+
+})();
+</script>
+</body>
+</html>
